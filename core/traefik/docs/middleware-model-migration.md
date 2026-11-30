@@ -433,5 +433,6 @@ tunnel and a CrowdSec decision behaved as before. It does not cover section 5.
   except through the former `rl-spa`.
 - The window between render and recreate when the bouncer is switched off,
   and the entrypoint list on a running Traefik.
-- The thirteen host checks of Phase 3 (`core/traefik/README.md`, "Behind
-  Cloudflare", "Not verified on a host") — unchanged by the cut.
+- The host checks of Phase 3 that the `cloudflare` run of 2026-11-04 left open
+  (`core/traefik/README.md`, "Behind Cloudflare", "Host verification") —
+  unchanged by the cut.

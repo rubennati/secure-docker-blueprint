@@ -221,6 +221,11 @@ CrowdSec, dnsmasq, OnlyOffice and whoami have no new release.
   expanded to nothing. `config/config.yaml` is now the secret file: owner-only,
   gitignored and mounted read-only. `config.example.yaml` has an ntfy example.
 - **Dockhand's README named PostgreSQL 16.15**; the pin is 16.16.
+- **The Cloudflare host checks read as all open** (`core/traefik/README.md`,
+  `.ai/decisions.md` DEC-060). The `cloudflare` mode with the rendered `proxied`
+  ruleset passed on a host on 2026-11-04. Each of the ten checks now says
+  measured, in part, or open. Still open: a Worker or second zone, WARP, the
+  migration guard on a pre-switch host, a closed route over the proxy.
 
 ## [0.9.10] — 2026-11-26 — Security releases of November 2026
 
