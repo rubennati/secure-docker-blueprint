@@ -176,8 +176,9 @@ CrowdSec, dnsmasq, OnlyOffice and whoami have no new release.
 - **Releases come from a monthly maintenance round** (`docs/maintenance.md`,
   `docs/in-use.md`, `ROADMAP.md`, `SECURITY.md`).
   - Pins move once a month, at a cut-off on the first Monday, in one pull request
-    with one image scan. An upstream release published later waits for the next
-    round.
+    without an image scan of its own: the scan runs weekly, and its data is taken
+    over once per round. Findings for a new pin appear after its release. An
+    upstream release published later waits for the next round.
   - A CRITICAL or HIGH flaw reachable in the shipped configuration of a stack in
     `docs/in-use.md` is fixed out of turn.
   - A round that changed something an operator would take ends in a patch tag; a
@@ -221,6 +222,10 @@ CrowdSec, dnsmasq, OnlyOffice and whoami have no new release.
   expanded to nothing. `config/config.yaml` is now the secret file: owner-only,
   gitignored and mounted read-only. `config.example.yaml` has an ntfy example.
 - **Dockhand's README named PostgreSQL 16.15**; the pin is 16.16.
+- **A moved companion image kept the old image's findings**
+  (`scripts/ci/lifecycle-report.py`). Only the primary pin was compared. The README
+  now names a moved database or cache as not scanned yet, and the stack shows no
+  total until it is scanned.
 - **The Cloudflare host checks read as all open** (`core/traefik/README.md`,
   `.ai/decisions.md` DEC-060). The `cloudflare` mode with the rendered `proxied`
   ruleset passed on a host on 2026-11-04. Each of the ten checks now says
