@@ -32,14 +32,16 @@ before an application move. In this order:
    `SOCKET_PROXY_IMAGE=tecnativa/docker-socket-proxy:3.4@sha256:027f9fa5ee70be5836eeaa10ce889d7a83f34a8db16a7f412818b92997e0beab`.
    Run `render.sh` and `validate.sh`, then
    `docker compose pull && docker compose up -d`. Every router is down for the few
-   seconds of the restart. With AppSec on, check afterwards that `/.env` answers
-   `403`: from v1.8.2 a rejected AppSec key no longer blocks requests.
+   seconds of the restart. From v1.8.2 a rejected AppSec key no longer blocks
+   requests, so with AppSec on, check it once afterwards: on a route that opens for
+   you, `/.env` must answer `403`. Repeated matches can ban your address.
 3. **Every stack with a PostgreSQL pin** moved in v0.9.10. After the restart run
    `docker compose exec <db> reindexdb -U <user> --all --concurrently`. Here that
    means Dockhand (16.16), Paperless-ngx (18.7) and Immich (step 9).
 4. **Dockhand.** If authentication is still off, turn it on first (README,
    *Authentication*): `/api/auth/session` must answer `"authEnabled":true`. Then set
-   `APP_TAG=v1.0.60` and `SOCKET_PROXY_TAG` to the value in `.env.example`, and run `docker compose pull && docker compose up -d`; the
+   `APP_TAG=v1.0.60` and `SOCKET_PROXY_TAG` to the value in `.env.example`, and run
+   `docker compose pull && docker compose up -d`; the
    container is recreated with `ORIGIN`.
 5. **Gatus.** Values in `.env` never reached the container. Write the alert tokens
    and webhook URLs into `config/config.yaml` itself, then `chmod 600` it.
@@ -51,7 +53,8 @@ before an application move. In this order:
    second hostname goes into `PAPERLESS_ALLOWED_HOSTS`. Tika 3.4 refuses an Office
    file over 50 MiB; to keep larger ones, set `TIKA_MAX_ATTACHMENT_BYTES` in `.env`
    and run `docker compose up -d --force-recreate tika`.
-8. **Tymeslot 1.52.0.** Set `APP_TAG` to the value in `.env.example`. Behind a CDN, set `TRUSTED_PROXIES` to its ranges.
+8. **Tymeslot 1.52.0.** Set `APP_TAG` to the value in `.env.example`. Behind a CDN,
+   set `TRUSTED_PROXIES` to its ranges.
    Payments (off by default) need the Stripe Connect settings of 1.43.
 9. **Immich v3.4.2.** Set `APP_TAG` and `REDIS_TAG`, pull and run `up -d`. The
    database stays on PostgreSQL 14 until it moves: first set `DB_TAG` to the 14.25

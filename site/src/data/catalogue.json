@@ -1,7 +1,7 @@
 {
   "apps/adminer": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 0,
     "decision_facts": {},
     "decision_facts_checked": null,
@@ -32,7 +32,7 @@
   },
   "apps/agentgateway": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 0,
     "decision_facts": {},
     "decision_facts_checked": null,
@@ -63,7 +63,7 @@
   },
   "apps/bookstack": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 1,
     "decision_facts": {},
     "decision_facts_checked": null,
@@ -96,7 +96,7 @@
   },
   "apps/caldiy": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 3,
     "decision_facts": {},
     "decision_facts_checked": null,
@@ -112,7 +112,7 @@
       "summary": "3 services · PostgreSQL + Redis"
     },
     "gap": null,
-    "high": 269,
+    "high": 270,
     "last_release": "2026-03-01",
     "name": "Cal.diy",
     "newest": null,
@@ -130,7 +130,7 @@
   },
   "apps/calnode": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 3,
     "decision_facts": {},
     "decision_facts_checked": null,
@@ -161,7 +161,7 @@
   },
   "apps/calrs": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 0,
     "decision_facts": {},
     "decision_facts_checked": null,
@@ -192,7 +192,7 @@
   },
   "apps/ciso-assistant": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 2,
     "decision_facts": {
       "commercial_model": {
@@ -225,10 +225,10 @@
     },
     "gap": null,
     "high": 90,
-    "last_release": "2026-11-21",
+    "last_release": "2026-11-29",
     "name": "CISO Assistant",
-    "newest": "v4.3.4",
-    "newest_date": "2026-11-21",
+    "newest": "v4.3.5",
+    "newest_date": "2026-11-29",
     "path": "apps/ciso-assistant",
     "pinned_date": "2026-11-08",
     "quiet": false,
@@ -242,7 +242,7 @@
   },
   "apps/collabora": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 0,
     "decision_facts": {},
     "decision_facts_checked": null,
@@ -273,7 +273,7 @@
   },
   "apps/dashy": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 0,
     "decision_facts": {},
     "decision_facts_checked": null,
@@ -289,8 +289,8 @@
     "high": 0,
     "last_release": "2026-11-22",
     "name": "Dashy",
-    "newest": "4.10.3",
-    "newest_date": "2026-11-27",
+    "newest": "4.10.4",
+    "newest_date": "2026-11-30",
     "path": "apps/dashy",
     "pinned_date": "2026-11-22",
     "quiet": false,
@@ -304,7 +304,7 @@
   },
   "apps/defectdojo": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 1,
     "decision_facts": {},
     "decision_facts_checked": null,
@@ -338,7 +338,7 @@
   },
   "apps/dependency-track": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 1,
     "decision_facts": {},
     "decision_facts_checked": null,
@@ -371,7 +371,7 @@
   },
   "apps/dfir-iris": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 31,
     "decision_facts": {},
     "decision_facts_checked": null,
@@ -404,7 +404,7 @@
   },
   "apps/dify": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 45,
     "decision_facts": {
       "commercial_model": {
@@ -450,7 +450,7 @@
   },
   "apps/docker-mailserver": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 0,
     "decision_facts": {
       "commercial_model": {
@@ -498,7 +498,7 @@
   },
   "apps/docling-serve": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 0,
     "decision_facts": {},
     "decision_facts_checked": null,
@@ -529,7 +529,7 @@
   },
   "apps/easyappointments": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 5,
     "decision_facts": {},
     "decision_facts_checked": null,
@@ -562,7 +562,7 @@
   },
   "apps/euro-office": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 0,
     "decision_facts": {},
     "decision_facts_checked": null,
@@ -593,7 +593,7 @@
   },
   "apps/ghost": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 2,
     "decision_facts": {},
     "decision_facts_checked": null,
@@ -626,7 +626,7 @@
   },
   "apps/greenmail": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 1,
     "decision_facts": {},
     "decision_facts_checked": null,
@@ -657,7 +657,7 @@
   },
   "apps/heimdall": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 0,
     "decision_facts": {},
     "decision_facts_checked": null,
@@ -688,7 +688,7 @@
   },
   "apps/hemmelig": {
     "archived": true,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 7,
     "decision_facts": {},
     "decision_facts_checked": null,
@@ -701,7 +701,7 @@
       "summary": "1 service"
     },
     "gap": null,
-    "high": 33,
+    "high": 34,
     "last_release": "2026-09-25",
     "name": "Hemmelig",
     "newest": null,
@@ -719,7 +719,7 @@
   },
   "apps/heyform": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 14,
     "decision_facts": {
       "commercial_model": {
@@ -770,7 +770,7 @@
   },
   "apps/homarr": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 0,
     "decision_facts": {},
     "decision_facts_checked": null,
@@ -784,10 +784,10 @@
     },
     "gap": null,
     "high": 1,
-    "last_release": "2026-11-20",
+    "last_release": "2026-11-28",
     "name": "Homarr",
-    "newest": null,
-    "newest_date": null,
+    "newest": "v2.15.0",
+    "newest_date": "2026-11-28",
     "path": "apps/homarr",
     "pinned_date": "2026-11-20",
     "quiet": false,
@@ -796,12 +796,12 @@
     "tested": "2026-11-08",
     "tested_version": "2.12.0",
     "upstream": "https://github.com/homarr-labs/homarr/pkgs/container/homarr",
-    "upstream_status": "current",
+    "upstream_status": "behind",
     "version": "2.14.0"
   },
   "apps/homepage": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 0,
     "decision_facts": {},
     "decision_facts_checked": null,
@@ -832,7 +832,7 @@
   },
   "apps/httpbin": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 4,
     "decision_facts": {},
     "decision_facts_checked": "2026-09-21",
@@ -863,7 +863,7 @@
   },
   "apps/immich": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 5,
     "decision_facts": {
       "commercial_model": {
@@ -910,7 +910,7 @@
   },
   "apps/it-tools": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 2,
     "decision_facts": {},
     "decision_facts_checked": null,
@@ -941,7 +941,7 @@
   },
   "apps/librephotos": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 1,
     "decision_facts": {},
     "decision_facts_checked": null,
@@ -957,10 +957,10 @@
     },
     "gap": null,
     "high": 43,
-    "last_release": "2026-11-09",
+    "last_release": "2026-11-29",
     "name": "LibrePhotos",
-    "newest": null,
-    "newest_date": null,
+    "newest": "1.7.0",
+    "newest_date": "2026-11-29",
     "path": "apps/librephotos",
     "pinned_date": "2026-11-09",
     "quiet": false,
@@ -969,12 +969,12 @@
     "tested": "2026-11-08",
     "tested_version": "1.5.1",
     "upstream": "https://www.librephotos.com/",
-    "upstream_status": "current",
+    "upstream_status": "behind",
     "version": "1.6.0"
   },
   "apps/litellm": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 1,
     "decision_facts": {
       "use_restrictions": {
@@ -996,10 +996,10 @@
     },
     "gap": null,
     "high": 26,
-    "last_release": "2026-11-27",
+    "last_release": "2026-11-29",
     "name": "LiteLLM",
-    "newest": "v1.108.20",
-    "newest_date": "2026-11-27",
+    "newest": "v1.108.21",
+    "newest_date": "2026-11-28",
     "path": "apps/litellm",
     "pinned_date": "2026-11-21",
     "quiet": false,
@@ -1013,7 +1013,7 @@
   },
   "apps/lycheeorg": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 2,
     "decision_facts": {},
     "decision_facts_checked": null,
@@ -1047,7 +1047,7 @@
   },
   "apps/mailpit": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 0,
     "decision_facts": {},
     "decision_facts_checked": null,
@@ -1061,7 +1061,7 @@
     },
     "gap": null,
     "high": 0,
-    "last_release": "2026-11-17",
+    "last_release": "2026-11-30",
     "name": "Mailpit",
     "newest": null,
     "newest_date": null,
@@ -1078,7 +1078,7 @@
   },
   "apps/mailserver-jeboehm": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 2,
     "decision_facts": {
       "commercial_model": {
@@ -1112,10 +1112,10 @@
     },
     "gap": null,
     "high": 101,
-    "last_release": "2026-11-24",
+    "last_release": "2026-11-29",
     "name": "mailserver",
-    "newest": "8.1.12",
-    "newest_date": "2026-11-24",
+    "newest": "8.1.14",
+    "newest_date": "2026-11-29",
     "path": "apps/mailserver-jeboehm",
     "pinned_date": "2026-11-07",
     "quiet": false,
@@ -1129,7 +1129,7 @@
   },
   "apps/monicahq": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 4,
     "decision_facts": {},
     "decision_facts_checked": null,
@@ -1162,7 +1162,7 @@
   },
   "apps/n8n": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 0,
     "decision_facts": {
       "commercial_model": {
@@ -1193,10 +1193,10 @@
     },
     "gap": null,
     "high": 22,
-    "last_release": "2026-11-27",
+    "last_release": "2026-11-30",
     "name": "n8n",
-    "newest": "2.49.8",
-    "newest_date": "2026-11-27",
+    "newest": "2.49.9",
+    "newest_date": "2026-11-30",
     "path": "apps/n8n",
     "pinned_date": "2026-11-20",
     "quiet": false,
@@ -1210,7 +1210,7 @@
   },
   "apps/nextcloud": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 1,
     "decision_facts": {},
     "decision_facts_checked": "2026-09-21",
@@ -1244,7 +1244,7 @@
   },
   "apps/nocodb": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 0,
     "decision_facts": {
       "use_restrictions": {
@@ -1281,7 +1281,7 @@
   },
   "apps/obot": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 1,
     "decision_facts": {
       "commercial_model": {
@@ -1313,7 +1313,7 @@
       "summary": "3 services · PostgreSQL"
     },
     "gap": null,
-    "high": 39,
+    "high": 32,
     "last_release": "2026-11-19",
     "name": "obot",
     "newest": null,
@@ -1331,7 +1331,7 @@
   },
   "apps/ollama": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 0,
     "decision_facts": {},
     "decision_facts_checked": null,
@@ -1362,7 +1362,7 @@
   },
   "apps/onlyoffice": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 0,
     "decision_facts": {},
     "decision_facts_checked": null,
@@ -1393,7 +1393,7 @@
   },
   "apps/open-webui": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 7,
     "decision_facts": {
       "commercial_model": {
@@ -1431,12 +1431,12 @@
     "tested": "2026-11-08",
     "tested_version": null,
     "upstream": "https://github.com/open-webui/open-webui/pkgs/container/open-webui",
-    "upstream_status": "current",
+    "upstream_status": "undetermined",
     "version": "0.13.0"
   },
   "apps/opencanary": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 10,
     "decision_facts": {},
     "decision_facts_checked": null,
@@ -1449,7 +1449,7 @@
       "summary": "1 service"
     },
     "gap": null,
-    "high": 276,
+    "high": 277,
     "last_release": "2026-09-21",
     "name": "OpenCanary",
     "newest": null,
@@ -1467,7 +1467,7 @@
   },
   "apps/opnform": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 1,
     "decision_facts": {},
     "decision_facts_checked": null,
@@ -1501,7 +1501,7 @@
   },
   "apps/paperless-gpt": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 0,
     "decision_facts": {
       "use_restrictions": {
@@ -1538,7 +1538,7 @@
   },
   "apps/paperless-ngx": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 6,
     "decision_facts": {},
     "decision_facts_checked": null,
@@ -1572,7 +1572,7 @@
   },
   "apps/photoprism": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 6,
     "decision_facts": {
       "commercial_model": {
@@ -1617,7 +1617,7 @@
   },
   "apps/photoview": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 5,
     "decision_facts": {},
     "decision_facts_checked": null,
@@ -1632,7 +1632,7 @@
       "summary": "2 services · MariaDB"
     },
     "gap": null,
-    "high": 55,
+    "high": 58,
     "last_release": "2024-06-23",
     "name": "Photoview",
     "newest": null,
@@ -1650,7 +1650,7 @@
   },
   "apps/privatebin": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 0,
     "decision_facts": {},
     "decision_facts_checked": null,
@@ -1681,7 +1681,7 @@
   },
   "apps/qdrant": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 0,
     "decision_facts": {},
     "decision_facts_checked": null,
@@ -1714,7 +1714,7 @@
   },
   "apps/seafile": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 41,
     "decision_facts": {},
     "decision_facts_checked": null,
@@ -1748,7 +1748,7 @@
   },
   "apps/seafile-pro": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 62,
     "decision_facts": {
       "commercial_model": {
@@ -1777,7 +1777,7 @@
       "summary": "11 services · Elasticsearch + MariaDB + Redis"
     },
     "gap": null,
-    "high": 1484,
+    "high": 1485,
     "last_release": null,
     "name": "Seafile Pro",
     "newest": "14.0.11",
@@ -1795,7 +1795,7 @@
   },
   "apps/shlink": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 2,
     "decision_facts": {
       "use_restrictions": {
@@ -1834,7 +1834,7 @@
   },
   "apps/stalwart": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 0,
     "decision_facts": {
       "commercial_model": {
@@ -1865,10 +1865,10 @@
     },
     "gap": null,
     "high": 16,
-    "last_release": "2026-11-26",
+    "last_release": "2026-11-30",
     "name": "Stalwart",
-    "newest": "v1.2.1",
-    "newest_date": "2026-11-26",
+    "newest": "v1.2.2",
+    "newest_date": "2026-11-30",
     "path": "apps/stalwart",
     "pinned_date": "2026-11-16",
     "quiet": false,
@@ -1882,7 +1882,7 @@
   },
   "apps/threat-dragon": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 2,
     "decision_facts": {},
     "decision_facts_checked": null,
@@ -1913,7 +1913,7 @@
   },
   "apps/tymeslot": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 1,
     "decision_facts": {},
     "decision_facts_checked": null,
@@ -1929,12 +1929,12 @@
     },
     "gap": null,
     "high": 33,
-    "last_release": "2026-11-27",
+    "last_release": "2026-11-30",
     "name": "Tymeslot",
     "newest": null,
     "newest_date": null,
     "path": "apps/tymeslot",
-    "pinned_date": "2026-11-27",
+    "pinned_date": "2026-11-30",
     "quiet": false,
     "restored": true,
     "role": "Meeting scheduling with booking pages, calendar sync and video links",
@@ -1942,11 +1942,11 @@
     "tested_version": "1.41.0",
     "upstream": "https://hub.docker.com/r/luka1thb/tymeslot",
     "upstream_status": "current",
-    "version": "1.51.0-slim"
+    "version": "1.52.0-slim"
   },
   "apps/unifi": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 12,
     "decision_facts": {},
     "decision_facts_checked": null,
@@ -1979,7 +1979,7 @@
   },
   "apps/vaultwarden": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 3,
     "decision_facts": {},
     "decision_facts_checked": null,
@@ -2012,7 +2012,7 @@
   },
   "apps/velociraptor": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 0,
     "decision_facts": {},
     "decision_facts_checked": null,
@@ -2043,7 +2043,7 @@
   },
   "apps/vllm": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 5,
     "decision_facts": {},
     "decision_facts_checked": null,
@@ -2074,7 +2074,7 @@
   },
   "apps/whoami": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 0,
     "decision_facts": {},
     "decision_facts_checked": null,
@@ -2105,7 +2105,7 @@
   },
   "apps/wikijs": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 6,
     "decision_facts": {
       "use_restrictions": {
@@ -2127,10 +2127,10 @@
     },
     "gap": null,
     "high": 175,
-    "last_release": "2026-11-23",
+    "last_release": "2026-11-29",
     "name": "Wiki.js",
-    "newest": "3.6.1",
-    "newest_date": "2026-11-23",
+    "newest": "3.7.0",
+    "newest_date": "2026-11-29",
     "path": "apps/wikijs",
     "pinned_date": "2026-11-22",
     "quiet": false,
@@ -2144,7 +2144,7 @@
   },
   "apps/windmill": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 2,
     "decision_facts": {
       "edition_gating": {
@@ -2166,10 +2166,10 @@
     },
     "gap": null,
     "high": 97,
-    "last_release": "2026-11-27",
+    "last_release": "2026-11-30",
     "name": "Windmill",
-    "newest": "1.887.0",
-    "newest_date": "2026-11-27",
+    "newest": "1.893.0",
+    "newest_date": "2026-11-30",
     "path": "apps/windmill",
     "pinned_date": "2026-11-06",
     "quiet": false,
@@ -2183,7 +2183,7 @@
   },
   "apps/wordpress": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 3,
     "decision_facts": {},
     "decision_facts_checked": null,
@@ -2216,7 +2216,7 @@
   },
   "apps/yopass": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 0,
     "decision_facts": {},
     "decision_facts_checked": null,
@@ -2274,7 +2274,7 @@
   },
   "backup/kopia": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 2,
     "decision_facts": {
       "use_restrictions": {
@@ -2311,7 +2311,7 @@
   },
   "backup/rclone-web": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 0,
     "decision_facts": {},
     "decision_facts_checked": "2026-09-21",
@@ -2342,7 +2342,7 @@
   },
   "backup/urbackup": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 4,
     "decision_facts": {},
     "decision_facts_checked": null,
@@ -2373,7 +2373,7 @@
   },
   "business/akaunting": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 4,
     "decision_facts": {
       "commercial_model": {
@@ -2423,8 +2423,8 @@
   },
   "business/chatwoot": {
     "archived": false,
-    "checked": "2026-11-28",
-    "critical": 1,
+    "checked": "2026-11-30",
+    "critical": 2,
     "decision_facts": {
       "edition_gating": {
         "checked": "2026-09-21",
@@ -2450,7 +2450,7 @@
       "summary": "4 services · PostgreSQL + Redis"
     },
     "gap": null,
-    "high": 35,
+    "high": 36,
     "last_release": "2026-11-28",
     "name": "Chatwoot",
     "newest": "v4.20.2",
@@ -2468,7 +2468,7 @@
   },
   "business/documenso": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 1,
     "decision_facts": {
       "commercial_model": {
@@ -2513,7 +2513,7 @@
   },
   "business/dolibarr": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 3,
     "decision_facts": {},
     "decision_facts_checked": null,
@@ -2528,7 +2528,7 @@
       "summary": "2 services · MariaDB"
     },
     "gap": null,
-    "high": 158,
+    "high": 159,
     "last_release": "2026-11-25",
     "name": "Dolibarr",
     "newest": "24.0.4",
@@ -2546,7 +2546,7 @@
   },
   "business/erpnext": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 8,
     "decision_facts": {
       "commercial_model": {
@@ -2575,10 +2575,10 @@
     },
     "gap": null,
     "high": 424,
-    "last_release": "2026-11-20",
+    "last_release": "2026-11-30",
     "name": "ERPNext",
     "newest": "v16.61.0",
-    "newest_date": "2026-11-27",
+    "newest_date": "2026-11-30",
     "path": "business/erpnext",
     "pinned_date": "2026-11-23",
     "quiet": false,
@@ -2592,7 +2592,7 @@
   },
   "business/facturascripts": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 3,
     "decision_facts": {
       "commercial_model": {
@@ -2632,8 +2632,8 @@
   },
   "business/invoiceninja": {
     "archived": false,
-    "checked": "2026-11-28",
-    "critical": 4,
+    "checked": "2026-11-30",
+    "critical": 2,
     "decision_facts": {
       "use_restrictions": {
         "checked": "2026-09-21",
@@ -2654,25 +2654,25 @@
       "summary": "4 services · MySQL + Redis"
     },
     "gap": null,
-    "high": 81,
+    "high": 34,
     "last_release": "2026-11-27",
     "name": "Invoice Ninja",
-    "newest": "5.14.1",
-    "newest_date": "2026-11-27",
+    "newest": null,
+    "newest_date": null,
     "path": "business/invoiceninja",
-    "pinned_date": "2026-11-20",
+    "pinned_date": "2026-11-27",
     "quiet": false,
     "restored": true,
     "role": "Invoicing, quotes and payments",
     "tested": "2026-11-08",
     "tested_version": "5.13.53",
     "upstream": "https://github.com/invoiceninja/dockerfiles",
-    "upstream_status": "behind",
-    "version": "5.13.56"
+    "upstream_status": "current",
+    "version": "5.14.1"
   },
   "business/kimai": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 1,
     "decision_facts": {
       "commercial_model": {
@@ -2700,10 +2700,10 @@
     },
     "gap": null,
     "high": 59,
-    "last_release": "2026-11-23",
+    "last_release": "2026-11-28",
     "name": "Kimai",
-    "newest": "2.73.0",
-    "newest_date": "2026-11-23",
+    "newest": "2.74.0",
+    "newest_date": "2026-11-28",
     "path": "business/kimai",
     "pinned_date": "2026-11-20",
     "quiet": false,
@@ -2717,7 +2717,7 @@
   },
   "business/leantime": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 3,
     "decision_facts": {
       "commercial_model": {
@@ -2767,7 +2767,7 @@
   },
   "business/listmonk": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 2,
     "decision_facts": {},
     "decision_facts_checked": null,
@@ -2783,7 +2783,7 @@
     },
     "gap": null,
     "high": 60,
-    "last_release": "2026-11-10",
+    "last_release": "2026-11-28",
     "name": "Listmonk",
     "newest": null,
     "newest_date": null,
@@ -2800,7 +2800,7 @@
   },
   "business/matomo": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 3,
     "decision_facts": {
       "commercial_model": {
@@ -2828,12 +2828,12 @@
     },
     "gap": null,
     "high": 91,
-    "last_release": null,
+    "last_release": "2026-11-23",
     "name": "Matomo",
     "newest": "6.0.0-apache",
-    "newest_date": "2026-11-24",
+    "newest_date": "2026-11-23",
     "path": "business/matomo",
-    "pinned_date": "2026-11-09",
+    "pinned_date": "2026-10-22",
     "quiet": false,
     "restored": false,
     "role": "Web analytics under your control",
@@ -2845,7 +2845,7 @@
   },
   "business/openproject": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 2,
     "decision_facts": {
       "commercial_model": {
@@ -2891,7 +2891,7 @@
   },
   "business/opensign": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 35,
     "decision_facts": {},
     "decision_facts_checked": null,
@@ -2906,13 +2906,13 @@
       "summary": "3 services · MongoDB"
     },
     "gap": null,
-    "high": 1177,
-    "last_release": "2026-11-20",
+    "high": 1180,
+    "last_release": "2026-11-28",
     "name": "OpenSign",
     "newest": null,
     "newest_date": null,
     "path": "business/opensign",
-    "pinned_date": "2026-11-20",
+    "pinned_date": "2026-11-28",
     "quiet": false,
     "restored": false,
     "role": "Document signing with qualified-certificate support",
@@ -2924,7 +2924,7 @@
   },
   "business/plane": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 2,
     "decision_facts": {
       "commercial_model": {
@@ -2978,7 +2978,7 @@
   },
   "business/plausible": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 1,
     "decision_facts": {
       "commercial_model": {
@@ -3029,7 +3029,7 @@
   },
   "business/solidinvoice": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 0,
     "decision_facts": {},
     "decision_facts_checked": null,
@@ -3060,7 +3060,7 @@
   },
   "business/twenty": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 1,
     "decision_facts": {
       "edition_gating": {
@@ -3105,7 +3105,7 @@
   },
   "business/vikunja": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 1,
     "decision_facts": {
       "commercial_model": {
@@ -3150,8 +3150,8 @@
   },
   "business/zammad": {
     "archived": false,
-    "checked": "2026-11-28",
-    "critical": 1,
+    "checked": "2026-11-30",
+    "critical": 2,
     "decision_facts": {},
     "decision_facts_checked": null,
     "domain": "Business operations",
@@ -3168,11 +3168,11 @@
       "summary": "9 services · Elasticsearch + Memcached + PostgreSQL + Redis"
     },
     "gap": null,
-    "high": 60,
+    "high": 64,
     "last_release": null,
     "name": "Zammad",
-    "newest": "7.3.0-0011",
-    "newest_date": "2026-11-27",
+    "newest": "7.3.0-0015",
+    "newest_date": "2026-11-30",
     "path": "business/zammad",
     "pinned_date": "2026-11-20",
     "quiet": false,
@@ -3186,7 +3186,7 @@
   },
   "core/acme-certs": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 0,
     "decision_facts": {},
     "decision_facts_checked": null,
@@ -3217,7 +3217,7 @@
   },
   "core/authelia": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 1,
     "decision_facts": {},
     "decision_facts_checked": "2026-09-26",
@@ -3251,7 +3251,7 @@
   },
   "core/authentik": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 2,
     "decision_facts": {
       "commercial_model": {
@@ -3297,7 +3297,7 @@
   },
   "core/crowdsec": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 0,
     "decision_facts": {},
     "decision_facts_checked": null,
@@ -3328,7 +3328,7 @@
   },
   "core/dnsmasq": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 0,
     "decision_facts": {},
     "decision_facts_checked": null,
@@ -3359,7 +3359,7 @@
   },
   "core/dockhand": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 1,
     "decision_facts": {
       "commercial_model": {
@@ -3391,7 +3391,7 @@
       "summary": "3 services · PostgreSQL"
     },
     "gap": null,
-    "high": 39,
+    "high": 32,
     "last_release": "2026-11-28",
     "name": "Dockhand",
     "newest": null,
@@ -3409,7 +3409,7 @@
   },
   "core/hawser": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 0,
     "decision_facts": {},
     "decision_facts_checked": null,
@@ -3440,7 +3440,7 @@
   },
   "core/headscale": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 0,
     "decision_facts": {
       "commercial_model": {
@@ -3513,7 +3513,7 @@
   },
   "core/infisical": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 1,
     "decision_facts": {
       "use_restrictions": {
@@ -3553,7 +3553,7 @@
   },
   "core/jumpserver": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 5,
     "decision_facts": {
       "commercial_model": {
@@ -3596,7 +3596,7 @@
   },
   "core/keycloak": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 1,
     "decision_facts": {},
     "decision_facts_checked": null,
@@ -3629,7 +3629,7 @@
   },
   "core/orion-belt": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 1,
     "decision_facts": {
       "use_restrictions": {
@@ -3651,10 +3651,10 @@
     },
     "gap": null,
     "high": 32,
-    "last_release": "2026-11-15",
+    "last_release": "2026-11-29",
     "name": "Orion Belt",
-    "newest": null,
-    "newest_date": null,
+    "newest": "1.6.0",
+    "newest_date": "2026-11-29",
     "path": "core/orion-belt",
     "pinned_date": "2026-11-15",
     "quiet": false,
@@ -3663,12 +3663,12 @@
     "tested": "2026-11-08",
     "tested_version": "1.4.0",
     "upstream": "https://github.com/orion-belt-dev/orion-belt",
-    "upstream_status": "current",
+    "upstream_status": "behind",
     "version": "1.5.0"
   },
   "core/portainer": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 0,
     "decision_facts": {
       "commercial_model": {
@@ -3711,7 +3711,7 @@
   },
   "core/portainer-agent": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 0,
     "decision_facts": {},
     "decision_facts_checked": null,
@@ -3742,7 +3742,7 @@
   },
   "core/shellhub": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 1,
     "decision_facts": {},
     "decision_facts_checked": null,
@@ -3776,7 +3776,7 @@
   },
   "core/step-ca": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 4,
     "decision_facts": {
       "commercial_model": {
@@ -3819,7 +3819,7 @@
   },
   "core/teleport": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 0,
     "decision_facts": {
       "use_restrictions": {
@@ -3856,7 +3856,7 @@
   },
   "core/traefik": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 0,
     "decision_facts": {
       "commercial_model": {
@@ -3881,7 +3881,7 @@
       "summary": "2 services"
     },
     "gap": null,
-    "high": 7,
+    "high": 0,
     "last_release": "2026-11-23",
     "name": "Traefik Reverse Proxy",
     "newest": null,
@@ -3899,7 +3899,7 @@
   },
   "core/warpgate": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 0,
     "decision_facts": {},
     "decision_facts_checked": null,
@@ -3913,10 +3913,10 @@
     },
     "gap": null,
     "high": 1,
-    "last_release": "2026-11-19",
+    "last_release": "2026-11-30",
     "name": "Warpgate",
-    "newest": null,
-    "newest_date": null,
+    "newest": "0.31.0",
+    "newest_date": "2026-11-30",
     "path": "core/warpgate",
     "pinned_date": "2026-11-19",
     "quiet": false,
@@ -3925,12 +3925,12 @@
     "tested": "2026-11-08",
     "tested_version": "0.30.4",
     "upstream": "https://github.com/warp-tech/warpgate",
-    "upstream_status": "current",
+    "upstream_status": "behind",
     "version": "0.30.6"
   },
   "core/zot": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 0,
     "decision_facts": {},
     "decision_facts_checked": null,
@@ -3961,7 +3961,7 @@
   },
   "monitoring/beszel": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 0,
     "decision_facts": {},
     "decision_facts_checked": null,
@@ -3974,7 +3974,7 @@
       "summary": "3 services"
     },
     "gap": null,
-    "high": 8,
+    "high": 1,
     "last_release": "2026-11-12",
     "name": "Beszel",
     "newest": "0.21.2",
@@ -3992,7 +3992,7 @@
   },
   "monitoring/beszel-agent": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 0,
     "decision_facts": {},
     "decision_facts_checked": null,
@@ -4005,7 +4005,7 @@
       "summary": "2 services"
     },
     "gap": null,
-    "high": 8,
+    "high": 1,
     "last_release": "2026-11-12",
     "name": "Beszel Agent",
     "newest": "0.21.2",
@@ -4023,7 +4023,7 @@
   },
   "monitoring/changedetection": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 1,
     "decision_facts": {},
     "decision_facts_checked": null,
@@ -4036,11 +4036,11 @@
       "summary": "1 service"
     },
     "gap": null,
-    "high": 8,
-    "last_release": "2026-11-19",
+    "high": 9,
+    "last_release": "2026-11-30",
     "name": "changedetection.io",
-    "newest": "0.70.4",
-    "newest_date": "2026-11-19",
+    "newest": "0.71.1",
+    "newest_date": "2026-11-30",
     "path": "monitoring/changedetection",
     "pinned_date": "2026-11-05",
     "quiet": false,
@@ -4054,7 +4054,7 @@
   },
   "monitoring/checkmate": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 4,
     "decision_facts": {
       "commercial_model": {
@@ -4086,7 +4086,7 @@
       "summary": "2 services · MongoDB"
     },
     "gap": null,
-    "high": 54,
+    "high": 55,
     "last_release": "2026-11-19",
     "name": "Checkmate",
     "newest": "v4.1.0",
@@ -4104,8 +4104,8 @@
   },
   "monitoring/ciao": {
     "archived": false,
-    "checked": "2026-11-28",
-    "critical": 5,
+    "checked": "2026-11-30",
+    "critical": 6,
     "decision_facts": {
       "use_restrictions": {
         "checked": "2026-09-23",
@@ -4141,7 +4141,7 @@
   },
   "monitoring/gatus": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 0,
     "decision_facts": {},
     "decision_facts_checked": null,
@@ -4172,7 +4172,7 @@
   },
   "monitoring/gotify": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 2,
     "decision_facts": {
       "use_restrictions": {
@@ -4209,7 +4209,7 @@
   },
   "monitoring/grafana-prometheus": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 0,
     "decision_facts": {
       "commercial_model": {
@@ -4257,7 +4257,7 @@
   },
   "monitoring/healthchecks": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 2,
     "decision_facts": {},
     "decision_facts_checked": null,
@@ -4288,7 +4288,7 @@
   },
   "monitoring/langfuse": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 1,
     "decision_facts": {
       "commercial_model": {
@@ -4324,10 +4324,10 @@
     },
     "gap": null,
     "high": 29,
-    "last_release": "2026-11-26",
+    "last_release": "2026-11-30",
     "name": "Langfuse",
-    "newest": "4.88.0",
-    "newest_date": "2026-11-26",
+    "newest": "4.90.0",
+    "newest_date": "2026-11-30",
     "path": "monitoring/langfuse",
     "pinned_date": "2026-11-19",
     "quiet": false,
@@ -4341,7 +4341,7 @@
   },
   "monitoring/ntfy": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 0,
     "decision_facts": {
       "use_restrictions": {
@@ -4378,7 +4378,7 @@
   },
   "monitoring/scrutiny": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 0,
     "decision_facts": {
       "commercial_model": {
@@ -4426,7 +4426,7 @@
   },
   "monitoring/uptime-kuma": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 8,
     "decision_facts": {},
     "decision_facts_checked": null,
@@ -4439,7 +4439,7 @@
       "summary": "1 service"
     },
     "gap": null,
-    "high": 383,
+    "high": 387,
     "last_release": "2026-11-17",
     "name": "Uptime Kuma",
     "newest": null,
@@ -4457,7 +4457,7 @@
   },
   "monitoring/zabbix": {
     "archived": false,
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "critical": 9,
     "decision_facts": {
       "commercial_model": {

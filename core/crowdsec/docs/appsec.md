@@ -268,8 +268,8 @@ From plugin v1.8.2 `crowdsecAppsecFailureBlock` decides for every unexpected App
 status. A `401`, the answer to a rejected key, counts as one; before v1.8.2 it always
 blocked. With `false` a rejected key lets requests pass uninspected, and the plugin
 logs `appsecQuery:unexpectedStatus statusCode:401` at INFO in the Traefik container log.
-Bans still apply. After a key change, check that AppSec
-still answers a test match such as `/.env` with 403.
+Bans still apply. After a key change, check AppSec once: on a route that opens for
+you, a request for `/.env` must answer 403. Repeated matches can ban your address.
 
 The AppSec flags cover AppSec only. The decision stream has its own: the plugin's
 `updateMaxFailure`, whose default 0 blocks **every** request from the first failed decision
