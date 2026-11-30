@@ -55,6 +55,15 @@ Tailscale client → Traefik (TLS, 443) → tymeslot-app :4000 (Bandit, LiveView
 
 ## Version notes
 
+- Moved to `1.52.0-slim` on 2026-11-30 (released the same day), index digest
+  `sha256:f1ded0be4b7308f3d21a0675f82f0c26461393594966536839f37fce6275cbf4`. Erlang
+  distribution is no longer reachable from outside the container: in a running 1.52.0
+  container, its port and epmd's (4369) listen on localhost only. The image builds on a
+  dated Debian base and writes an Erlang crash dump to `/app/data`. Upstream's own
+  compose files now set `read_only` and drop capabilities, as this stack already did.
+  There are no new migrations: the local stack had 367 before and after, and kept an
+  existing user row. With this stack's `docker-compose.yml`, a new installation became
+  healthy, and again after a restart, and the login page answered 200. No advisory.
 - Moved to `1.51.0-slim` on 2026-11-27 (released the same day), index digest
   `sha256:5ecd760d0918681a4506a230ab2d1abc1aa2d80e686b424603c6ce53ad8f73c9`, read from
   the registry. 1.50.0 and 1.51.0 fix group bookings, refunds and disputes in

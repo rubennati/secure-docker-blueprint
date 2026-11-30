@@ -46,16 +46,19 @@ http:
     # Which address the bouncer compares with the decisions follows
     # TRAEFIK_FORWARDED_PROXY in .env. The plugin reads X-Forwarded-For, takes
     # the last entry outside forwardedHeadersTrustedIPs, and falls back to the
-    # connection only when nothing is left. It never checks who sent the
-    # header — the entrypoint does: Traefik deletes X-Forwarded-For from every
-    # sender outside forwardedHeaders.trustedIPs. So with `none` the header
+    # connection only when nothing is left. The entrypoint decides who may
+    # send the header: Traefik deletes X-Forwarded-For from every sender
+    # outside forwardedHeaders.trustedIPs. From v1.8.2 the plugin checks the
+    # sender as well, but only with a list in forwardedHeadersTrustedIPs; without
+    # one it reads the header from any connection. So with `none` the header
     # never arrives and the connecting address is compared; with `cloudflare`
     # render.sh adds forwardedHeadersTrustedIPs (the ranges of
     # ops/cloudflare-ips.txt), a direct client is still compared by its
     # connection, and a request from Cloudflare by the client Cloudflare
     # appended last. forwardedHeadersCustomName is never set: Traefik deletes
-    # only X-Forwarded-* and X-Real-Ip, so CF-Connecting-IP or any other header
-    # would be read from any sender. A sender whose own address lies inside
+    # only X-Forwarded-* and X-Real-Ip, so without the plugin's list, or with a
+    # plugin older than v1.8.2, CF-Connecting-IP or any other header would be
+    # read from any sender. A sender whose own address lies inside
     # the trusted ranges — Cloudflare's egress space 172.64.0.0/13 is in the
     # list; whether a WARP client arrives from inside it Cloudflare does not
     # document — is compared as the edge and can place an entry before it
@@ -111,7 +114,11 @@ ${CROWDSEC_BOUNCER_FORWARDED_YAML}
     # you also set the *Block options below to true.
     #
     # Both failure modes stay fail-open here on purpose: an AppSec outage must
-    # not take every application down with it. Setting either to true is a
+    # not take every application down with it. From plugin v1.8.2
+    # crowdsecAppsecFailureBlock decides for every unexpected AppSec status, a
+    # 401 for a rejected key included; older releases always blocked those. With
+    # false such a request passes uninspected and the plugin logs the status at
+    # INFO. The decisions (bans) still apply. Setting either to true is a
     # deployment decision for a host whose traffic has been tested against
     # the rules — see core/crowdsec/docs/appsec.md for the
     # per-application false positives already known.

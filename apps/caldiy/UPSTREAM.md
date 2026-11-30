@@ -44,7 +44,7 @@ Consume **only** a reviewed tag or digest from `release` — never `latest`.
 
 - `ghcr.io/rubennati/cal.diy:v6.2.0-9` — built from the `rubennati/cal.diy` (cal.forte) fork's `release` branch
 - `postgres:18.7` as primary backend
-- `redis:8.10.3-alpine` for session cache and job queue (required by upstream)
+- `redis:8.12.0-alpine` for session cache and job queue (required by upstream)
 - Custom entrypoint (`config/entrypoint.sh`) injects all secrets from Docker Secret files
   at runtime — Cal.diy has no native `_FILE` support for any of its secrets
 
@@ -145,6 +145,12 @@ For a self-hosting blueprint that explicitly targets OSS-first deployments, Cal.
   https://github.com/redis/redis/releases/tag/8.10.3,
   https://github.com/redis/docker-library-redis/blob/release/8.10/alpine/docker-entrypoint.sh,
   https://github.com/calcom/cal.diy/blob/main/docker-compose.yml
+- Moved `redis` to `8.12.0-alpine` on 2026-11-30 (released 2026-11-22), a new minor of
+  the same major. The release notes list new commands, more compact encodings and bug
+  fixes, and no breaking change. Redis does not load data files written by a newer
+  version, so a rollback needs the backup of the Redis data. 8.12.0 read an 8.10.3 data
+  directory unchanged: several key types, a TTL, RDB and AOF. Source:
+  https://github.com/redis/redis/releases/tag/8.12.0
 
 ## Upgrade checklist
 

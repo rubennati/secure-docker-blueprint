@@ -19,7 +19,7 @@
 
 - `docker.langfuse.com/langfuse/langfuse:4.83.0` and `…/langfuse-worker:4.83.0`.
   Upstream's compose file uses the floating `:4`; not used here.
-- `postgres:18.7`, `clickhouse/clickhouse-server:26.10.3.7`, `redis:8.10.3-alpine` and
+- `postgres:18.7`, `clickhouse/clickhouse-server:26.10.3.7`, `redis:8.12.0-alpine` and
   `pgsty/silo:RELEASE.2026-11-12T00-00-00Z` — the same five components as upstream's compose, pinned.
   Upstream's object store is `cgr.dev/chainguard/minio` with no tag; Silo is a
   maintained MinIO fork with release tags (see "Object store: Silo instead of MinIO").
@@ -234,6 +234,12 @@ stack since the withdrawal started empty.
   https://github.com/redis/redis/releases/tag/8.10.3,
   https://github.com/redis/docker-library-redis/blob/release/8.10/alpine/docker-entrypoint.sh,
   https://langfuse.com/self-hosting/deployment/infrastructure/cache
+- Moved `redis` to `8.12.0-alpine` on 2026-11-30 (released 2026-11-22), a new minor of
+  the same major. The release notes list new commands, more compact encodings and bug
+  fixes, and no breaking change. Redis does not load data files written by a newer
+  version, so a rollback needs the backup of the Redis data. 8.12.0 read an 8.10.3 data
+  directory unchanged: several key types, a TTL, RDB and AOF. Source:
+  https://github.com/redis/redis/releases/tag/8.12.0
 
 ## Upgrade checklist
 

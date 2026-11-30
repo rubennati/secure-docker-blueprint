@@ -20,7 +20,7 @@
 
 - Official `ghcr.io/goauthentik/server` image, same image for `server` and `worker` (different `command`)
 - `postgres:18.7-alpine` as primary database
-- `redis:8.10.3-alpine` as session cache + Celery broker
+- `redis:8.12.0-alpine` as session cache + Celery broker
 - Native `file://` secret loading (no entrypoint wrapper needed)
 
 ## What we changed and why
@@ -42,7 +42,7 @@
 
 - Authentik releases use date-based versioning: `YYYY.MM.patch`. Majors (`2024.x` → `2025.x`) can include schema migrations.
 - `postgres:18.7-alpine` — safe to update within Postgres 18. A new major is not automatic (dump/restore or `pg_upgrade` required).
-- `redis:8.10.3-alpine` — safe to update within 8.x.
+- `redis:8.12.0-alpine` — safe to update within 8.x.
 - Moved to `2026.8.5` on 2026-11-05. Breaking in 2026.8: forwarded request headers
   (`X-Forwarded-Proto`, `-Host`, `-For`) are honoured only from a trusted proxy
   network, hence `AUTHENTIK_LISTEN__TRUSTED_PROXY_CIDRS` in `docker-compose.yml`;
@@ -103,6 +103,12 @@
   https://github.com/redis/redis/releases/tag/8.10.3,
   https://github.com/redis/docker-library-redis/blob/release/8.10/alpine/docker-entrypoint.sh,
   https://docs.goauthentik.io/releases/2025.10/
+- Moved `redis` to `8.12.0-alpine` on 2026-11-30 (released 2026-11-22), a new minor of
+  the same major. The release notes list new commands, more compact encodings and bug
+  fixes, and no breaking change. Redis does not load data files written by a newer
+  version, so a rollback needs the backup of the Redis data. 8.12.0 read an 8.10.3 data
+  directory unchanged: several key types, a TTL, RDB and AOF. Source:
+  https://github.com/redis/redis/releases/tag/8.12.0
 
 ## Upgrade checklist
 

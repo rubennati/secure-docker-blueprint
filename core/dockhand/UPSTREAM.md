@@ -98,7 +98,10 @@
 ## Related images to keep in sync
 
 - `postgres:16.16-alpine` — upgrade within minor versions is safe; major upgrades (15 → 16) require a manual `pg_upgrade` procedure, not covered here
-- `tecnativa/docker-socket-proxy` — safe to update within the same major version
+- `tecnativa/docker-socket-proxy` — `3.4`, pinned by digest since 2026-11-30, because
+  upstream deprecated its version tags (details in `core/traefik/UPSTREAM.md`). With this
+  stack's settings the endpoints answer as on v0.5.0, and Dockhand v1.0.60 starts healthy
+  on it
 
 ## Useful commands
 
