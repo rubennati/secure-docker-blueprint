@@ -540,9 +540,9 @@ fi
 if [ "${CROWDSEC_BOUNCER_ENABLED}" = true ]; then
   # The key file, as root without capabilities reads it (ops/scripts/bouncer-key.sh).
   bouncer_key_check "${ROOT_DIR}" || exit 1
-  version="${CROWDSEC_BOUNCER_PLUGIN_VERSION:-v1.7.1}"
+  version="${CROWDSEC_BOUNCER_PLUGIN_VERSION:-v1.8.2}"
   if ! printf '%s' "${version}" | grep -qE '^v[0-9]+\.[0-9]+\.[0-9]+$'; then
-    echo "ERROR: CROWDSEC_BOUNCER_PLUGIN_VERSION must be a release tag like v1.7.1 (got '${version}')."
+    echo "ERROR: CROWDSEC_BOUNCER_PLUGIN_VERSION must be a release tag like v1.8.2 (got '${version}')."
     echo "       Releases: https://github.com/maxlerebourg/crowdsec-bouncer-traefik-plugin/releases"
     exit 1
   fi

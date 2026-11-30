@@ -253,7 +253,7 @@ The middleware as rendered already carries the fail-open flags:
 ```yaml
 crowdsecAppsecEnabled: true
 crowdsecAppsecHost: crowdsec:7422
-crowdsecAppsecFailureBlock: false        # fail-open on AppSec errors
+crowdsecAppsecFailureBlock: false        # fail-open on any unexpected AppSec status
 crowdsecAppsecUnreachableBlock: false    # fail-open if AppSec unreachable
 ```
 
@@ -263,6 +263,13 @@ plain `docker compose up -d` does not recreate Traefik for it, `--force-recreate
 Measured (2026-11-01): the shipped rule sets answered a virtual-patching match
 (`/.env`) with 403 on both address families; with the engine stopped the same request
 passed — the fail-open flags at work.
+
+From plugin v1.8.2 `crowdsecAppsecFailureBlock` decides for every unexpected AppSec
+status. A `401`, the answer to a rejected key, counts as one; before v1.8.2 it always
+blocked. With `false` a rejected key lets requests pass uninspected, and the plugin
+logs `appsecQuery:unexpectedStatus statusCode:401` at INFO in the Traefik container log.
+Bans still apply. After a key change, check that AppSec
+still answers a test match such as `/.env` with 403.
 
 The AppSec flags cover AppSec only. The decision stream has its own: the plugin's
 `updateMaxFailure`, whose default 0 blocks **every** request from the first failed decision
@@ -296,7 +303,7 @@ to know what to expect.
 Only after AppSec has been stable and you understand the false-positive rate:
 
 ```yaml
-crowdsecAppsecFailureBlock: true        # block if AppSec returns an error
+crowdsecAppsecFailureBlock: true        # block on any unexpected AppSec status
 crowdsecAppsecUnreachableBlock: true    # block if AppSec endpoint unreachable
 ```
 

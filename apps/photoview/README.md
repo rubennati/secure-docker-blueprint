@@ -9,7 +9,7 @@ Project, source, licence and origin: [`UPSTREAM.md`](UPSTREAM.md).
 | Service | Image | Purpose |
 |---------|-------|---------|
 | `photoview-app` | `photoview/photoview:2.4.0` | Web UI + GraphQL API + media indexer |
-| `db` | `mariadb:12.3.3` | Index, albums, users, face data |
+| `db` | `mariadb:12.3.4` | Index, albums, users, face data |
 
 ## Try it locally
 

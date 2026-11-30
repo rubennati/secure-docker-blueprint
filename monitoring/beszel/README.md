@@ -13,7 +13,7 @@ port, and no host port is published for it.
 |---------|-------|------|
 | `beszel-hub` | `henrygd/beszel:0.21.1` | Web UI + SQLite metric store |
 | `agent` | `henrygd/beszel-agent:0.21.1` | Collects host and container metrics |
-| `socket-proxy` | `tecnativa/docker-socket-proxy:v0.5.0` | The only container that holds the Docker socket |
+| `socket-proxy` | `tecnativa/docker-socket-proxy:3.4` | The only container that holds the Docker socket |
 
 ```text
 operator browser ──HTTPS──▶ Traefik ──▶ beszel-hub          (app-internal + proxy-public)

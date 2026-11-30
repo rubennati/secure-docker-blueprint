@@ -9,7 +9,7 @@ Project, source, licence and origin: [`UPSTREAM.md`](UPSTREAM.md).
 | Service | Image | Purpose |
 |---------|-------|---------|
 | `matomo-app` | `matomo:5.14.2-apache` | Tracking endpoint + reporting UI |
-| `db` | `mariadb:12.3.3` | Raw visits, aggregated reports, users, settings |
+| `db` | `mariadb:12.3.4` | Raw visits, aggregated reports, users, settings |
 
 ## Try it locally
 

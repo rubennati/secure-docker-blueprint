@@ -14,7 +14,7 @@ Five services:
 |---------|-------|---------|
 | `paperless-app` | `ghcr.io/paperless-ngx/paperless-ngx` | Django web app + Celery workers + consumer |
 | `db` | `postgres:18.6` | Primary data store (documents, tags, correspondents, users) |
-| `redis` | `redis:8.10.3-alpine` | Celery broker + worker heartbeat |
+| `redis` | `redis:8.12.0-alpine` | Celery broker + worker heartbeat |
 | `gotenberg` | `gotenberg/gotenberg` | Converts HTML/Office documents to PDF |
 | `tika` | `apache/tika` | Text extraction from Office files and mail bodies |
 

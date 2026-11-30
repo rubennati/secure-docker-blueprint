@@ -9,7 +9,7 @@ Project, source, licence and origin: [`UPSTREAM.md`](UPSTREAM.md).
 | Service | Image | Purpose |
 |---------|-------|---------|
 | `monica-app` | `monica:4.1.2-apache` | Laravel app + Apache + PHP |
-| `db` | `mariadb:11.4.13` | Primary store (contacts, relationships, activities, journal) |
+| `db` | `mariadb:11.4.14` | Primary store (contacts, relationships, activities, journal) |
 
 ## Try it locally
 

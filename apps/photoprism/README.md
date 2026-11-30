@@ -9,7 +9,7 @@ Project, source, licence and origin: [`UPSTREAM.md`](UPSTREAM.md).
 | Service | Image | Purpose |
 |---------|-------|---------|
 | `photoprism-app` | `photoprism/photoprism:261029` | Web UI + API + ONNX models + WebDAV |
-| `db` | `mariadb:12.3.3` | Primary store (index, albums, users, sidecar metadata) |
+| `db` | `mariadb:12.3.4` | Primary store (index, albums, users, sidecar metadata) |
 
 ## Try it locally
 

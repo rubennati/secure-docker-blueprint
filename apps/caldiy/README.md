@@ -14,7 +14,7 @@ Project, source, licence and origin: [`UPSTREAM.md`](UPSTREAM.md).
 |---------|-------|---------|
 | `caldiy-app` | `ghcr.io/rubennati/cal.diy:v6.2.0-9` | Next.js web app + scheduling engine |
 | `db` | `postgres:18.6` | Users, event types, bookings, team memberships |
-| `redis` | `redis:8.10.3-alpine` | Session cache + job queue |
+| `redis` | `redis:8.12.0-alpine` | Session cache + job queue |
 
 The image is built from [`rubennati/cal.diy`](https://github.com/rubennati/cal.diy) — the security-first, review-gated **cal.forte** fork that publishes reviewed, versioned images to GHCR (never `latest`). Upstream does not publish a reliable pre-built image. See [UPSTREAM.md](UPSTREAM.md).
 

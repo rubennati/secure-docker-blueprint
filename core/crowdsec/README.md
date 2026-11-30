@@ -132,10 +132,11 @@ with `TRAEFIK_FORWARDED_PROXY=cloudflare` in `core/traefik/.env`, `render.sh`
 writes Cloudflare's published ranges into both middlewares. The plugin then
 compares the last `X-Forwarded-For` entry outside those ranges — the client
 Cloudflare appended — and a direct client by its connection, because Traefik's
-entrypoint deleted that header from a sender outside the ranges. The plugin
-itself never checks who sent the header; a custom header such as
-`CF-Connecting-IP` would be read from any client, since Traefik deletes only
-`X-Forwarded-*`. A sender whose own address lies inside the ranges (Cloudflare's
+entrypoint deleted that header from a sender outside the ranges. From v1.8.2 the
+plugin checks the sender as well, against the same ranges. Without a list, or
+with an older plugin, it reads the header from any sender: a custom header such
+as `CF-Connecting-IP` would then be taken from any client, since Traefik deletes
+only `X-Forwarded-*` and `X-Real-Ip`. A sender whose own address lies inside the ranges (Cloudflare's
 egress space `172.64.0.0/13` is; WARP clients are not documented either way) is
 compared as the edge (`core/traefik/README.md`, "Behind Cloudflare").
 If a source has to be exempt, prefer a CrowdSec AllowList, which is evaluated by
@@ -658,7 +659,7 @@ stops pulling. Both are the one bouncer; the stale line can be removed with
 
    ```env
    CROWDSEC_BOUNCER_ENABLED=true
-   CROWDSEC_BOUNCER_PLUGIN_VERSION=v1.7.1
+   CROWDSEC_BOUNCER_PLUGIN_VERSION=v1.8.2
    COMPOSE_FILE=<as before>:crowdsec-bouncer.yml
    ```
 

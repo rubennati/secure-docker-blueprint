@@ -11,7 +11,7 @@ Two services:
 | Service | Image | Purpose |
 |---------|-------|---------|
 | `bookstack-app` | `lscr.io/linuxserver/bookstack:version-v26.09.3` (digest-pinned) | BookStack web app (LSIO build with Apache + PHP 8) |
-| `db` | `mariadb:12.3.3` | Primary data store (pages, users, revisions, attachments metadata) |
+| `db` | `mariadb:12.3.4` | Primary data store (pages, users, revisions, attachments metadata) |
 
 Attachments and images live in `./volumes/config/www/uploads/` (inside the LSIO `/config` mount).
 

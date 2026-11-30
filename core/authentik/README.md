@@ -14,7 +14,7 @@ Five services (four long-running plus a one-shot init):
 | `server` | `ghcr.io/goauthentik/server` (cmd `server`) | Web UI + REST API, the only container exposed through Traefik |
 | `worker` | Same image (cmd `worker`) | Background jobs: email, LDAP/directory sync, policy evaluation |
 | `db` | `postgres:18.6-alpine` | Primary data store (users, groups, tokens, events) |
-| `redis` | `redis:8.10.3-alpine` | Session cache + Celery broker for the worker |
+| `redis` | `redis:8.12.0-alpine` | Session cache + Celery broker for the worker |
 
 `server` and `worker` share the same image — only the command differs. Both need access to `db` and `redis`; only `server` needs access to the outside world (for initial setup flows and user logins).
 

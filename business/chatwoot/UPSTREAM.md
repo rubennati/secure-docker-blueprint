@@ -24,7 +24,7 @@ The origin comes from the governing-law clause of Chatwoot's terms of service
   compose names.
 - `pgvector/pgvector:0.8.7-pg16` — upstream's production compose uses
   `pgvector/pgvector:pg16`.
-- `redis:8.10.3-alpine` — upstream's uses `redis:alpine`.
+- `redis:8.12.0-alpine` — upstream's uses `redis:alpine`.
 - Local file storage, upstream's default.
 
 ## What we changed and why
@@ -150,6 +150,12 @@ enterprise features; backup and restore; an upgrade across versions.
   https://github.com/redis/redis/releases/tag/8.10.3,
   https://github.com/redis/docker-library-redis/blob/release/8.10/alpine/docker-entrypoint.sh,
   https://developers.chatwoot.com/self-hosted
+- Moved `redis` to `8.12.0-alpine` on 2026-11-30 (released 2026-11-22), a new minor of
+  the same major. The release notes list new commands, more compact encodings and bug
+  fixes, and no breaking change. Redis does not load data files written by a newer
+  version, so a rollback needs the backup of the Redis data. 8.12.0 read an 8.10.3 data
+  directory unchanged: several key types, a TTL, RDB and AOF. Source:
+  https://github.com/redis/redis/releases/tag/8.12.0
 
 ## Upgrade checklist
 

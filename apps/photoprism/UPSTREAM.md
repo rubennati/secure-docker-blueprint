@@ -18,7 +18,7 @@
 ## What we use
 
 - Upstream `photoprism/photoprism`
-- Official `mariadb:12.3.3` as backend
+- Official `mariadb:12.3.4` as backend
 - Docker Secrets for MariaDB password + root password
 - Bind-mount `./volumes/database`, `./volumes/storage`
 - Configurable `ORIGINALS_PATH` for photo source
@@ -117,10 +117,12 @@ Restore DB dump and `volumes/storage/`, revert `APP_TAG`.
   row another transaction changed after its snapshot fails with error 1020
   instead of overwriting it; the new default collation `utf8mb4_uca1400_ai_ci`
   does not apply, as the stack sets `utf8mb4_unicode_ci` explicitly.
-- **MariaDB `12.3.3` stays** (2026-11-26). 12.3.4 (2026-11-16) is released but not on
-  Docker Hub; `12.3.3` was rebuilt there on 2026-11-20, and that new digest of the
-  same tag is the update Dockhand and similar tools report. `docker compose pull`
-  takes it. Move the pin when the `12.3.4` tag appears
+- MariaDB moved to `12.3.4` on 2026-11-30 (released 2026-11-16, on Docker Hub since
+  2026-11-28): 13 CVEs, three of them HIGH (CVE-2026-101796 and CVE-2026-101679 with
+  CVSS 7.5, CVE-2026-101775 with 7.4). It changes how InnoDB evicts pages from the
+  buffer pool (MDEV-33966); no setting of this stack changes. On data from 12.3.3 the
+  server reported that no upgrade was needed, and a photo and the login
+  were kept; a wrong password was refused
   (https://mariadb.org/mariadb/all-releases/).
 
 ## Useful commands

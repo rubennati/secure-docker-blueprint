@@ -27,15 +27,19 @@ before an application move. In this order:
    same release as the other hosts in a maintenance window
    (`docs/host-baseline.md`, *Updating Docker on a host*).
 2. **Traefik** to `v3.8.0`. If the CrowdSec bouncer is on, move its key first:
-   v0.9.10, *The CrowdSec bouncer key*. Then set `TRAEFIK_IMAGE`, run `render.sh` and
-   `validate.sh`, and run `docker compose pull && docker compose up -d`. Every router
-   is down for the few seconds of the restart.
+   v0.9.10, *The CrowdSec bouncer key*, and set
+   `CROWDSEC_BOUNCER_PLUGIN_VERSION=v1.8.2`. Set `TRAEFIK_IMAGE=traefik:v3.8.0` and
+   `SOCKET_PROXY_IMAGE=tecnativa/docker-socket-proxy:3.4@sha256:027f9fa5ee70be5836eeaa10ce889d7a83f34a8db16a7f412818b92997e0beab`.
+   Run `render.sh` and `validate.sh`, then
+   `docker compose pull && docker compose up -d`. Every router is down for the few
+   seconds of the restart. With AppSec on, check afterwards that `/.env` answers
+   `403`: from v1.8.2 a rejected AppSec key no longer blocks requests.
 3. **Every stack with a PostgreSQL pin** moved in v0.9.10. After the restart run
    `docker compose exec <db> reindexdb -U <user> --all --concurrently`. Here that
    means Dockhand (16.16), Paperless-ngx (18.7) and Immich (step 9).
 4. **Dockhand.** If authentication is still off, turn it on first (README,
    *Authentication*): `/api/auth/session` must answer `"authEnabled":true`. Then set
-   `APP_TAG=v1.0.60` and run `docker compose pull && docker compose up -d`; the
+   `APP_TAG=v1.0.60` and `SOCKET_PROXY_TAG` to the value in `.env.example`, and run `docker compose pull && docker compose up -d`; the
    container is recreated with `ORIGIN`.
 5. **Gatus.** Values in `.env` never reached the container. Write the alert tokens
    and webhook URLs into `config/config.yaml` itself, then `chmod 600` it.
@@ -47,7 +51,7 @@ before an application move. In this order:
    second hostname goes into `PAPERLESS_ALLOWED_HOSTS`. Tika 3.4 refuses an Office
    file over 50 MiB; to keep larger ones, set `TIKA_MAX_ATTACHMENT_BYTES` in `.env`
    and run `docker compose up -d --force-recreate tika`.
-8. **Tymeslot 1.51.0.** Behind a CDN, set `TRUSTED_PROXIES` to its ranges.
+8. **Tymeslot 1.52.0.** Set `APP_TAG` to the value in `.env.example`. Behind a CDN, set `TRUSTED_PROXIES` to its ranges.
    Payments (off by default) need the Stripe Connect settings of 1.43.
 9. **Immich v3.4.2.** Set `APP_TAG` and `REDIS_TAG`, pull and run `up -d`. The
    database stays on PostgreSQL 14 until it moves: first set `DB_TAG` to the 14.25
@@ -56,15 +60,43 @@ before an application move. In this order:
    and reindex as in step 3, then move to 18 by the README's *Upgrading
    PostgreSQL* — a dump and restore, not a tag change. Do not put the 18 digest into
    `.env` without that procedure: the database will not start.
-10. **Hawser, ntfy, Seafile, Vaultwarden, Photoprism.** Run
-    `docker compose pull && docker compose up -d`. For Vaultwarden and Photoprism
-    this pulls the MariaDB 12.3.3 rebuild, the update Dockhand reports. For Seafile
-    it pulls the 10.11.19 rebuild.
+10. **Invoice Ninja 5.14.1.** Back up the database: three migrations run. Set
+    `APP_TAG=5.14.1` and `REDIS_TAG=8.12.0-alpine`, then run
+    `docker compose pull && docker compose up -d`.
+11. **MariaDB and Redis.** Back up both first; Redis does not load files written by a
+    newer version, so the way back needs that backup. Set the database tag to
+    `12.3.4`, `11.8.10`, `11.4.14` or `10.11.20`, within the line the stack already
+    runs, and Redis to `8.12.0-alpine`. The variables are `DB_TAG` and `REDIS_TAG`;
+    Seafile (Community Edition) uses `DB_IMAGE` and `REDIS_IMAGE`. Then run
+    `docker compose pull && docker compose up -d`.
+12. **Hawser, ntfy, Seafile, Vaultwarden, Photoprism.** Set the tags from
+    `.env.example`, step 11's among them, and run
+    `docker compose pull && docker compose up -d`.
 
 CrowdSec, dnsmasq, OnlyOffice and whoami have no new release.
 
 ### Security
 
+- **MariaDB `12.3.4`, `11.8.10`, `11.4.14` and `10.11.20`** (17 stacks). 13 CVEs,
+  three of them HIGH, the highest CVSS 7.5.
+  - In each line the server started on the previous release's data and needed no
+    upgrade. 20,000 rows kept their checksum, and `mariadb-check` found nothing.
+  - Vaultwarden, Photoprism, Seafile (Community Edition) and Kimai were upgraded as
+    applications. 11.8, which only ERPNext uses, was tested on the database alone.
+- **CrowdSec bouncer plugin `v1.8.2`** (`core/traefik`, `core/crowdsec`). With a list of
+  trusted senders, it reads the client header only from those. This configuration was
+  not exposed: Traefik already deletes `X-Forwarded-For` from every other sender.
+  - **A rejected AppSec key no longer blocks.** `crowdsecAppsecFailureBlock: false` now
+    covers the `401` too: requests pass uninspected, and the plugin logs
+    `statusCode:401`. v1.7.1 answered them with `403`. Bans still apply.
+  - In a lab with CrowdSec v1.8.2, bans and AppSec blocked. A forged `X-Forwarded-For`
+    changed nothing in either proxy mode. `cloudflare` ran with a lab address as the
+    trusted sender, not with real Cloudflare traffic.
+- **docker-socket-proxy `3.4`, pinned by digest** (`core/traefik`, `core/dockhand`,
+  `apps/obot`, `monitoring/beszel`, `monitoring/beszel-agent`). Upstream deprecated the
+  version tags. HAProxy moves from 3.4.2 to 3.4.7. With the settings of Dockhand,
+  Obot and Beszel, every API path tested answers as on v0.5.0. With Traefik's, only
+  the paths its configuration allows answer, and every write is refused.
 - **Immich `v3.4.2`, Valkey `9.2.1`, PostgreSQL `18.7`** (`apps/immich`).
   - v3.4.0 fixes GHSA-7j23-rprg-3g5q (high, an OAuth state cookie leading to account
     takeover) and five further advisories. Its Content Security Policy drops
@@ -196,9 +228,19 @@ CrowdSec, dnsmasq, OnlyOffice and whoami have no new release.
   - Migrations 0028–0030 rebuild the tag tree. Documents, text and tags were there
     afterwards, and a new upload was consumed.
   - Gotenberg stays at 8.40.0, the last release of 8: Paperless does not support 9.
-- **Tymeslot `1.51.0`** (`apps/tymeslot`). From 1.41.0, 43 migrations ran on data
-  and the user was kept. 1.50 and 1.51 fix bookings and payments and change no
-  setting this stack uses.
+- **Tymeslot `1.52.0`** (`apps/tymeslot`). From 1.41.0 to 1.51.0, 43 migrations ran on
+  data and the user was kept. 1.50 and 1.51 fix bookings and payments and change no
+  setting this stack uses. 1.52 keeps Erlang distribution inside the container and adds
+  no migration; a new installation runs with the production compose file's read-only
+  file system and dropped capabilities.
+- **Invoice Ninja `5.14.1`** (`business/invoiceninja`). Three migrations ran; the client,
+  invoices and PDF were kept. It joins `docs/in-use.md`.
+- **Redis `8.12.0`** (17 stacks), a new minor with no breaking change listed. It read an
+  8.10.3 data directory unchanged. Invoice Ninja, Seafile (Community Edition) and
+  Paperless-ngx ran on it with existing data.
+- **Gotenberg's open advisories are listed** (`apps/paperless-ngx/UPSTREAM.md`). Three
+  cover 8.40.0 and have no fix in 8. The HIGH one is in the Markdown routes, which
+  Paperless does not call.
 - **Hawser `0.2.54`** (`core/hawser`). Proxy environment variables and the managed
   `.env` removal.
 - **Dockhand `v1.0.60`** (`core/dockhand`). No schema migration. A stack recreate no

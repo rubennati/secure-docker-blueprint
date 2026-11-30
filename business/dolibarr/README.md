@@ -9,7 +9,7 @@ Project, source, licence and origin: [`UPSTREAM.md`](UPSTREAM.md).
 | Service | Image | Purpose |
 |---------|-------|---------|
 | `dolibarr-app` | `dolibarr/dolibarr:24.0.2` | PHP/Apache app with Dolibarr pre-installed |
-| `db` | `mariadb:12.3.3` | Primary store (customers, invoices, products, accounting entries) |
+| `db` | `mariadb:12.3.4` | Primary store (customers, invoices, products, accounting entries) |
 
 ## Try it locally
 
