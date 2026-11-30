@@ -477,8 +477,9 @@ the image scan and the stack status run weekly and by hand
   `scripts/ci/upstream-status.py` writes per stack the pin and its release date,
   the newest upstream release, an archived or quiet upstream and the findings at
   the pin: to the pinned issue labelled `stack-status` on `main`, and to the
-  `stack-status` artifact as `upstream-status.json`, which the
-  [Version Chain](../maintenance.md#version-chain) commits. It decides nothing.
+  `stack-status` artifact as `upstream-status.json`, which a
+  maintenance round commits from the latest weekly run
+  ([Version Chain](../maintenance.md#version-chain), step 7). It decides nothing.
 
 Locally built images (`*-local:*`) are not pulled and therefore not scanned
 ([`custom-application.md`](custom-application.md#what-verifies-this-and-what-does-not)).

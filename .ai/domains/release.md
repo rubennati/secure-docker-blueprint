@@ -34,9 +34,9 @@ itself stays unversioned — this gate constrains the tag, not the content.
 7. Every stack in [`docs/in-use.md`](../../docs/in-use.md) checked as of the round's
    cut-off — new version, security fix, breaking change, lab upgrade test — with the
    version and the date; a later upstream release waits for the next round
-8. `upstream-status.json` and `LIFECYCLE.md` from the round's scan, refreshed only when
-   the tag comes more than a week later; the stacks whose pin moved past their tested
-   version read for likely breakage
+8. `upstream-status.json` and `LIFECYCLE.md` as the round committed them, without a new
+   image scan; the stacks whose pin moved past their tested version read for likely
+   breakage
 9. Secret scan by dispatch on `dev`
 10. Tag, then `gh release create vX.Y.Z --draft` with the tag's `CHANGELOG.md` section
 11. After the release pull request is merged, `main` back into `dev` through a pull

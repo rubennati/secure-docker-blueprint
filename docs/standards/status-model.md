@@ -49,9 +49,9 @@ Everything else is in the stack folder, which is the detail page:
   where an image's versions are released elsewhere than its source.
 - **Newest means the same kind of tag as the pin.** A tag that cannot be compared
   is shown as not determinable, never as current.
-- **Upstream data is written into the repository** at every pin move and before
-  every release, by `scripts/ci/upstream-status.py`, with the date it was checked.
-  Between those, the weekly issue labelled `stack-status` is the early warning
+- **Upstream data is written into the repository** once per maintenance round, from
+  the latest weekly image scan, with the date it was checked. A pin or image moved
+  since reads as not checked or not scanned yet. Between rounds, the weekly issue labelled `stack-status` is the early warning
   ([DEC-079](../../.ai/decisions.md#dec-079)).
 - **A finding is information.** It fails no job
   ([DEC-079](../../.ai/decisions.md#dec-079)); it is fixed by moving the pin or

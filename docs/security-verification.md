@@ -355,12 +355,10 @@ document restates their coverage, severity or exit behavior — it points here.
 
 - Runs on the weekly schedule on `main` and on manual dispatch, on any
   branch ([DEC-081](../.ai/decisions.md#dec-081)). A pin move and a release
-  are scanned by hand on their branch
-  ([`maintenance.md`](maintenance.md), Version Chain step 7, Release Chain
-  step 4); the weekly run finds the CVEs published since against pins that
-  did not move. On a pull request and a push the job shows as skipped: a
-  finding blocks nothing (DEC-079), so a scan there would repeat the run by
-  hand on the same tree. The README badge shows the workflow's latest run on
+  start no scan ([`maintenance.md`](maintenance.md), Version Chain step 7):
+  a finding blocks nothing (DEC-079), and the weekly run finds new CVEs. The
+  findings of a new pin appear with the first weekly run after it reaches
+  `main`. On a pull request and a push the job shows as skipped. The README badge shows the workflow's latest run on
   `main`; after a merge that is the IaC scan of the tree that landed.
 - Image references come from `scripts/ci/list-images.sh`, which reads the same
   discovery `check-structure.py --list` uses — every compose file in the
