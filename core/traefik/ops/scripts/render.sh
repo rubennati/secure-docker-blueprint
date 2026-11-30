@@ -43,7 +43,7 @@ case "${CROWDSEC_BOUNCER_ENABLED}" in
     exit 1
     ;;
 esac
-export CROWDSEC_BOUNCER_PLUGIN_VERSION="${CROWDSEC_BOUNCER_PLUGIN_VERSION:-v1.7.1}"
+export CROWDSEC_BOUNCER_PLUGIN_VERSION="${CROWDSEC_BOUNCER_PLUGIN_VERSION:-v1.8.2}"
 
 # AppSec inspection is a second switch inside the same plugin: true places
 # threat-crowdsec-appsec at the entrypoint instead of threat-crowdsec. It needs
@@ -199,9 +199,10 @@ rendered_trusts_ranges() {  # <traefik.yml>
 #               sender outside the ranges, so the bouncer compares a direct
 #               client by its connection and, on a request from Cloudflare,
 #               the last X-Forwarded-For entry outside the ranges — the client
-#               Cloudflare appended. CF-Connecting-IP is never used here: the
-#               plugin reads its header from any sender, and Traefik does not
-#               delete that one. config/host/cloudflare-ranges.nft carries the
+#               Cloudflare appended. From v1.8.2 the plugin also reads the
+#               header only when the connection comes from these ranges.
+#               CF-Connecting-IP is never used here: Traefik does not delete
+#               it, and an older plugin reads its header from any sender. config/host/cloudflare-ranges.nft carries the
 #               ranges for the host firewall.
 #
 # Absent or empty means none. Before this switch existed every rendered

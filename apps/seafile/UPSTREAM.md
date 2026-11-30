@@ -17,8 +17,8 @@
 ## What we use
 
 - `seafileltd/seafile-mc` — main server (Seahub + file server + ccnet)
-- `mariadb:10.11.19` LTS as backend
-- `memcached:1.6.45-alpine` and `redis:8.10.3-alpine` for caching
+- `mariadb:10.11.20` LTS as backend
+- `memcached:1.6.45-alpine` and `redis:8.12.0-alpine` for caching
 - Optional: `sdoc-server`, `notification-server`, `seafile-md-server`, `thumbnail-server` (all official Seafile images)
 - Upstream's reference compose as a starting point, then adapted to Blueprint conventions
 
@@ -93,6 +93,12 @@
   https://github.com/redis/redis/releases/tag/8.10.3,
   https://github.com/redis/docker-library-redis/blob/release/8.10/alpine/docker-entrypoint.sh,
   https://manual.seafile.com/latest/setup/setup_ce_by_docker/
+- Moved `redis` to `8.12.0-alpine` on 2026-11-30 (released 2026-11-22), a new minor of
+  the same major. The release notes list new commands, more compact encodings and bug
+  fixes, and no breaking change. Redis does not load data files written by a newer
+  version, so a rollback needs the backup of the Redis data. 8.12.0 read an 8.10.3 data
+  directory unchanged: several key types, a TTL, RDB and AOF. Source:
+  https://github.com/redis/redis/releases/tag/8.12.0
 - Moved to `13.0.30` on 2026-11-26 (released 2026-11-20), with SeaDoc `2.0.14`
   (2026-11-20). A security release, without an upgrade step or SQL change
   (changelog: https://plus.seafile.com/wiki/publish/seafile-wiki/5L80/, security list:
@@ -122,10 +128,10 @@
   release is no longer marked beta.
 - **MariaDB 10.11 stays.** It is the line Seafile 13 and 14 ship in their own compose
   files, and it is supported until 2028-02-16 (https://mariadb.org/about/#maintenance-policy).
-  10.11.20 (2026-11-16, 13 CVEs, highest CVSS 7.5) is released but not on Docker Hub;
-  `10.11.19` was rebuilt there on 2026-11-20 — that rebuild is the update Dockhand and
-  similar tools report, a new digest of the same tag, not a new version. A
-  `docker compose pull` takes it. Move the pin when the `10.11.20` tag appears. A
+  The pin moved to `10.11.20` on 2026-11-30 (released 2026-11-16, on Docker Hub since
+  2026-11-28): 13 CVEs, highest CVSS 7.5. On data from 10.11.19 and Redis
+  8.10.3 the library was there, a file downloaded byte for byte and a wrong password
+  was refused. A
   move to 11.8 LTS is possible but neither named nor excluded by Seafile; it would
   be its own step with a dump, as `README.md` → *Backup* describes.
 
@@ -162,8 +168,8 @@ Downgrades are **not** supported once Seahub has written a newer schema. Rollbac
 
 ## Related images to keep in sync
 
-- `mariadb:10.11.19` — LTS, safe to update minor versions
-- `redis:8.10.3-alpine`, `memcached:1.6.45-alpine` — safe to update minor versions
+- `mariadb:10.11.20` — LTS, safe to update minor versions
+- `redis:8.12.0-alpine`, `memcached:1.6.45-alpine` — safe to update minor versions
 - `sdoc-server`, `notification-server`, `md-server`, `thumbnail-server` — should track the same Seafile major line as the main `seafile-mc` image
 
 ## Useful commands

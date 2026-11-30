@@ -18,7 +18,7 @@
 
 - Official `paperless-ngx` image, pinned tag
 - `postgres:18` as primary backend (upstream also supports MariaDB + SQLite; Postgres is the recommended production path)
-- `redis:8.10.3-alpine` for the Celery broker
+- `redis:8.12.0-alpine` for the Celery broker
 - Official `gotenberg/gotenberg` image and `apache/tika` for document conversion + text extraction
 - Native `_FILE` secret support (`PAPERLESS_DBPASS_FILE`, `PAPERLESS_SECRET_KEY_FILE`)
 
@@ -113,6 +113,12 @@
   https://github.com/redis/redis/releases/tag/8.0.0,
   https://github.com/redis/redis/releases/tag/8.10.3,
   https://github.com/redis/docker-library-redis/blob/release/8.10/alpine/docker-entrypoint.sh
+- Moved `redis` to `8.12.0-alpine` on 2026-11-30 (released 2026-11-22), a new minor of
+  the same major. The release notes list new commands, more compact encodings and bug
+  fixes, and no breaking change. Redis does not load data files written by a newer
+  version, so a rollback needs the backup of the Redis data. 8.12.0 read an 8.10.3 data
+  directory unchanged: several key types, a TTL, RDB and AOF. Source:
+  https://github.com/redis/redis/releases/tag/8.12.0
 - Moved to `3.5.1` on 2026-11-26 (3.5.0 released 2026-11-17, 3.5.1 2026-11-18;
   https://github.com/paperless-ngx/paperless-ngx/releases). **Breaking: allowed hosts.**
   With `PAPERLESS_URL` set — this stack sets it to `https://${APP_TRAEFIK_HOST}` —
@@ -150,7 +156,14 @@
   Small docx, xlsx and a mail were consumed as before.
 - Gotenberg stays at `8.40.0`, the last release of 8: Gotenberg 9 (2026-11-05)
   renames the PDF routes and fields Paperless calls, and Paperless does not support
-  it (paperless-ngx issue 14839, closed as not planned for now).
+  it (paperless-ngx issue 14839, closed as not planned for now). Three Gotenberg
+  advisories of 2026-11-22 cover 8.40.0, and 8 gets no fix for them:
+  - GHSA-2m5g-g83x-jqp7 (high) is a denial of service through the Markdown routes.
+    Paperless 3.5.1 calls only HTML to PDF, LibreOffice and merge.
+  - GHSA-vx35-gjgc-xcch (medium) concerns Windows drive-relative file names in ZIP
+    responses; this container runs on Linux.
+  - GHSA-f47w-2mr6-4rwm (low) lets LibreOffice's HTTPS requests skip the path
+    deny-list. Gotenberg is only on `app-internal`, which has no outbound route.
 
 ## Upgrade checklist
 
@@ -224,7 +237,7 @@ Paperless's Django migrations are forward-only. Rollback = restore the SQL dump 
 ## Related images to keep in sync
 
 - `postgres:18` — safe to update within 18.x
-- `redis:8.10.3-alpine` — safe to update within 8.x
+- `redis:8.12.0-alpine` — safe to update within 8.x
 - `gotenberg/gotenberg` — independent; follow its release cadence. Bump conservatively; new majors can change HTTP APIs that Paperless calls.
 - `apache/tika` — pinned in `.env.example` (`TIKA_TAG`); review its change notes before the next bump.
 

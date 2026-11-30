@@ -88,8 +88,7 @@
   dual-stack lab host (2026-11-01 to 2026-11-04) with the hardening round after
   its security audit; fourteen stacks `ops-proven`. Not verified on a host: the
   LAN columns of block A, IPv6-only (block O), CrowdSec's host-firewall blocking.
-  Open: FA-03 (the PostgreSQL client for backups), trusted proxies narrowed to
-  the Traefik hop (`ROADMAP.md`).
+  Open: trusted proxies narrowed to the Traefik hop (`ROADMAP.md`).
 - **Released: v0.9.8** — hosts carry only their stacks: a partial checkout
   with `stacks` and `scripts/stacks.sh`, the VPN described as a recommendation,
   the README headline and reader corrections. No stack or pin changed; no host run.

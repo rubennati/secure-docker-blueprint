@@ -25,7 +25,7 @@ PostgreSQL profile, pgvector as the vector store, minus what is listed below:
 - `ubuntu/squid:6.6-24.04_edge` — upstream uses `:latest`; a versioned tag of the
   same image
 - `postgres:15.20-alpine` (upstream: `15-alpine`), `pgvector/pgvector:0.8.7-pg16`
-  (upstream: `pg16`), `redis:8.10.3-alpine` (upstream: `6-alpine`)
+  (upstream: `pg16`), `redis:8.12.0-alpine` (upstream: `6-alpine`)
 - pgvector, not Weaviate: upstream supports both, and pgvector is one more
   PostgreSQL rather than a different product. No other stack (Qdrant included) is
   embedded; Dify can use any vector store it supports.
@@ -215,6 +215,12 @@ the model backend:
   https://github.com/redis/redis/releases/tag/8.10.3,
   https://github.com/redis/docker-library-redis/blob/release/8.10/alpine/docker-entrypoint.sh,
   https://github.com/langgenius/dify/blob/main/docker/docker-compose.yaml
+- Moved `redis` to `8.12.0-alpine` on 2026-11-30 (released 2026-11-22), a new minor of
+  the same major. The release notes list new commands, more compact encodings and bug
+  fixes, and no breaking change. Redis does not load data files written by a newer
+  version, so a rollback needs the backup of the Redis data. 8.12.0 read an 8.10.3 data
+  directory unchanged: several key types, a TTL, RDB and AOF. Source:
+  https://github.com/redis/redis/releases/tag/8.12.0
 - Moved `db` from `postgres:15.14-alpine` to `15.19-alpine` on 2026-11-05 (15.19
   released 2026-08-13). Minor releases within 15: no
   dump/restore. 15.19 restricts logical decoding output plugins to the new
