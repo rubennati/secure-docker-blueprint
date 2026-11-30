@@ -26,7 +26,7 @@
 | Change | Reason |
 |--------|--------|
 | Custom entrypoint wrapper (`config/entrypoint.sh`) | Reads `DB_PWD` and `ENCRYPTION_KEY` from Docker Secrets at runtime; Dockhand itself does not support `_FILE` env vars |
-| Socket proxy instead of direct socket mount | Dockhand requires Docker API access but must not get the raw socket; the proxy filters to only the required endpoints |
+| Socket proxy instead of direct socket mount | Dockhand requires Docker API access but must not get the raw socket; the proxy opens only some sections of the API. It does not make the access safe: README → *Security Model* |
 | `POSTGRES_INITDB_ARGS: --data-checksums` | Extra integrity checks on the PostgreSQL data files |
 | `read_only: true` + `tmpfs` on socket proxy | Defense in depth — the proxy container has no writable root filesystem |
 | `access-vpn`, `limit-standard` | Admin tool, VPN-only |

@@ -15,6 +15,14 @@ See also: [ROADMAP.md](ROADMAP.md) for what is coming next, and per-app CHANGELO
   the image scan, `docs/maintenance.md` when its data is committed. Earlier host
   plans and proposals state their outcome at the top. No stack changes.
 
+### Fixed
+
+- **Dockhand, Portainer, Obot:** `DELETE` is gone from the socket proxy settings. The
+  proxies do not know it, and `POST: "1"` already allows deleting, so the permissions
+  stay the same and no step is needed. The READMEs say what the proxy limits. For
+  Dockhand and Portainer, they now also say that the access is root on the host.
+  Portainer's README names the settings for read-only use correctly.
+
 ## [0.9.11] — 2026-11-30 — Security fixes for the stacks in use
 
 The stacks that run on real hosts move to current releases, most of them with

@@ -27,7 +27,6 @@ services:
       SYSTEM: "1"
       EXEC: "0"
       POST: "1"
-      DELETE: "0"
       ALLOW_START: "1"
       ALLOW_STOP: "1"
       ALLOW_RESTARTS: "1"

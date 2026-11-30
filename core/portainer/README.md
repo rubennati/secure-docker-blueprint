@@ -15,7 +15,7 @@ Two services:
 | `portainer-app` | `portainer/portainer-ce` | Portainer UI and API |
 | `socket-proxy` | `lscr.io/linuxserver/socket-proxy` | Filtered Docker API gateway |
 
-Portainer reaches Docker through `tcp://socket-proxy:2375` (configured via `--host` in the compose `command`). The socket proxy enforces which Docker API endpoints are allowed — Portainer never sees `/var/run/docker.sock`.
+Portainer reaches Docker through `tcp://socket-proxy:2375` (configured via `--host` in the compose `command`). The socket proxy enforces which sections of the Docker API are open — Portainer never sees `/var/run/docker.sock`. [Security Model](#security-model) says what that does not prevent.
 
 ## Try it locally
 
@@ -68,13 +68,16 @@ In the UI: after first-run admin setup, confirm you can list containers, view lo
 
 ## Security Model
 
-The socket proxy is the main hardening. Its environment variables in `docker-compose.yml` define what Portainer can do:
+**Portainer can create containers on this host. That is root on this host.** A container it creates can mount `/` and run as root. The socket proxy does not prevent that. Keep it at `access-vpn` and behind its own login.
 
-- `CONTAINERS`, `SERVICES`, `NETWORKS`, `VOLUMES`, `IMAGES`, `SYSTEM` — read access
-- `EXEC`, `POST`, `DELETE` — modifications
-- `ALLOW_START`, `ALLOW_STOP`, `ALLOW_RESTARTS` — container lifecycle
+The proxy keeps the Docker socket out of Portainer's container. Its environment variables in `docker-compose.yml` define which parts of the Docker API are open:
 
-This is a **full-access** set suitable for a trusted admin UI. If Portainer only needs read-only operation (e.g. monitoring), reduce `POST`, `DELETE`, `EXEC` to `"0"`.
+- `CONTAINERS`, `SERVICES`, `NETWORKS`, `VOLUMES`, `IMAGES`, `SYSTEM` — the open sections; on their own, read access
+- `POST` — every writing request in the open sections, deleting included; the proxy has no switch for `DELETE` alone
+- `EXEC` — running commands in containers
+- `ALLOW_START`, `ALLOW_STOP`, `ALLOW_RESTARTS` — start, stop, restart and kill, even with `POST: "0"`
+
+This is a set for a trusted admin UI. If Portainer only needs to read (e.g. monitoring), set `POST`, `EXEC` and the three `ALLOW_*` variables to `"0"`.
 
 ## Backup
 

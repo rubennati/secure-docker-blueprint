@@ -16,7 +16,7 @@ Three services:
 | `db` | `postgres:16.16-alpine` | Persistent state (stacks, users, Git repos config) |
 | `socket-proxy` | `tecnativa/docker-socket-proxy` | Filtered Docker API access — Dockhand never talks to the Docker socket directly |
 
-Dockhand reaches the Docker daemon via `DOCKER_HOST=tcp://socket-proxy:2375`. The proxy enforces which API endpoints are allowed — see `.env.example` / `docker-compose.yml` for the permission set.
+Dockhand reaches the Docker daemon via `DOCKER_HOST=tcp://socket-proxy:2375`. The proxy enforces which sections of the API are open (`docker-compose.yml`); [Security Model](#security-model) says what that does not prevent.
 
 ## Try it locally
 
@@ -163,9 +163,16 @@ Log in to the web UI, add the environment as described above, then add a stack p
 
 ## Security Model
 
-Socket proxy is the key hardening layer. Dockhand is granted only the API calls it needs. The environment variables in the `socket-proxy` service control this — the current set allows container management (start/stop/restart), network and volume operations, plus `POST`/`EXEC`/`DELETE` as needed for stack deployment.
+**Dockhand can create containers on this host. That is root on this host.** A container it creates can mount `/` and run as root. The socket proxy does not prevent that, and Dockhand needs this access to deploy stacks. Keep it at `access-vpn` and behind its own login.
 
-If Dockhand doesn't need a capability (e.g. no image management from the UI), set the corresponding variable to `"0"` and restart.
+The proxy keeps the Docker socket out of Dockhand's container and filters by section of the Docker API:
+
+- **Open:** the sections set to `"1"` in `docker-compose.yml`, among them containers, images, networks, volumes and services.
+- **Writing:** `POST: "1"` allows every writing request in the open sections, deleting included. The proxy has no switch for `DELETE` alone. With `POST: "0"`, Dockhand can only read and deploys nothing.
+- **`ALLOW_START`, `ALLOW_STOP`, `ALLOW_RESTARTS`:** no further limit here, because `CONTAINERS` and `POST` already allow these requests.
+- **Closed:** running commands through `exec`, and for example `secrets`, `configs`, `swarm`, `build` and `plugins`.
+
+To close a section Dockhand does not need, set its variable to `"0"` and run `docker compose up -d`.
 
 ## Backup
 

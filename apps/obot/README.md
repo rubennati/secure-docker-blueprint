@@ -18,11 +18,11 @@ A process that can call `ContainerCreate` can ask for a container that mounts
 `/` and runs as root, and the daemon will build it. No setting in this compose
 file changes that, and the socket proxy in front does not change it either.
 
-The proxy is still here and still worth having: it denies `exec`, `swarm`,
-`configs` and `secrets`, so the API surface obot reaches is the one it actually
-uses — create, start, stop, remove, inspect, list and logs on containers, pull
-and inspect on images, create and list on volumes. That is a narrower blast
-radius, not a boundary.
+The proxy is still here and still worth having: it denies running commands
+through `exec`, and the sections `swarm`, `configs`, `secrets` and `build`. It
+filters by section, not by call. `POST` allows every writing request, deleting
+included, in the sections that are open: containers, images, volumes and
+networks. That is a narrower blast radius, not a boundary.
 
 What follows from it:
 
@@ -111,8 +111,8 @@ local in the sense of "not routed", not in the sense of "harmless".
   port. Note what this does and does not buy: it stops a bug in obot from being
   a root bug in obot's own container. It does not stop obot from asking the
   daemon for a privileged container.
-- **The socket proxy's allow-list** is what `pkg/mcp/docker.go` actually calls,
-  and no verb beyond them. `EXEC` is off.
+- **The socket proxy opens only some sections of the Docker API**, with every
+  request in them, more than `pkg/mcp/docker.go` calls. `EXEC` is off.
 - **Hosted MCP servers cannot reach this host's own services** by upstream's
   default: `--disallow-localhost-mcp`, `--disallow-private-ipmcp` and
   `--disallow-link-local-mcp` are all on. Worth keeping.

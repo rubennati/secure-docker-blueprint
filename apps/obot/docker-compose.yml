@@ -37,14 +37,13 @@ services:
           memory: 32m
 
     # --- Configuration ---
-    # The allow-list is what obot's pkg/mcp/docker.go actually calls: create,
-    # start, stop, remove, inspect, list, logs and wait on containers; pull and
-    # inspect on images; create, inspect and list on volumes.
+    # What obot's pkg/mcp/docker.go calls: create, start, stop, remove, inspect,
+    # list, logs and wait on containers; pull and inspect on images; create,
+    # inspect and list on volumes.
     #
-    # DELETE is on because obot removes the containers it created — without it
-    # every stopped MCP server would stay on the host. EXEC stays off: obot
-    # never calls it, and it is the one verb that turns API access into a shell
-    # in someone else's container.
+    # The proxy filters by section, not by call: POST allows every writing
+    # request, DELETE included, in the sections set to "1". obot needs both to
+    # create and remove its containers. EXEC stays off: obot never calls it.
     environment:
       CONTAINERS: "1"
       IMAGES: "1"
@@ -55,7 +54,6 @@ services:
       VERSION: "1"
       EVENTS: "1"
       POST: "1"
-      DELETE: "1"
       ALLOW_START: "1"
       ALLOW_STOP: "1"
       ALLOW_RESTARTS: "1"
