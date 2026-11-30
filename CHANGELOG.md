@@ -8,6 +8,13 @@ See also: [ROADMAP.md](ROADMAP.md) for what is coming next, and per-app CHANGELO
 
 ## [Unreleased]
 
+### Changed
+
+- **Documentation:** the reason and risk of the `gosu` finding are in
+  `docs/shared-findings.md`; 51 READMEs link there. `docs/standards/ci.md` describes
+  the image scan, `docs/maintenance.md` when its data is committed. Earlier host
+  plans and proposals state their outcome at the top. No stack changes.
+
 ## [0.9.11] — 2026-11-30 — Security fixes for the stacks in use
 
 The stacks that run on real hosts move to current releases, most of them with

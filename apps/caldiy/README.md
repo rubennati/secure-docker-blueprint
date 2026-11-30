@@ -255,9 +255,7 @@ Cal.diy uses Next.js has not been checked. The Debian packages and kernel
 headers are not on that path. Keep the stack on the shipped `access-vpn`
 default, or behind the Cloudflare proxy described above.
 
-The PostgreSQL image, `postgres`, carries one CRITICAL finding, CVE-2025-68121, in the Go runtime of `gosu`, the helper that drops root privileges at start. Every current image of this line ships the same gosu build, and its maintainer has not rebuilt it with a fixed Go.
-
-**Risk:** the flaw is in TLS session resumption, and gosu opens no network connection, so it is not reached. The finding clears when upstream ships a rebuilt gosu.
+The PostgreSQL image, `postgres`, carries CVE-2025-68121 (CRITICAL) in `gosu`. **Risk:** gosu opens no network connection, so the affected code is not reached ([reason and details](../../docs/shared-findings.md#gosu)).
 
 ## Details
 

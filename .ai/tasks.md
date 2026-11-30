@@ -530,10 +530,9 @@ The core audit of 2026-10-15 proposes an answer to each as its decision D9.
       Genuinely upstream-limited: Laravel has no `_FILE` for `APP_KEY`/`DB_PASSWORD`.
       Done — `business/invoiceninja/ops/entrypoint.sh` reads the secrets and exports
       them before handing over to the image's entrypoint, since 2026-07-29
-- [ ] Decide the three questions in [`../docs/renovate-proposal.md`](../docs/renovate-proposal.md):
-      marker comments vs. normalising 28 outliers · Renovate App vs. self-hosted
-      Action · whether `site/` npm rides along. Nothing runs until then. Now D6 in
-      [`../docs/audits/core-v1-readiness-2026-10-15.md`](../docs/audits/core-v1-readiness-2026-10-15.md)
+- [ ] Implement [DEC-057](decisions.md#dec-057), which answered the questions of
+      [`../docs/renovate-proposal.md`](../docs/renovate-proposal.md): a marker on every
+      image pin, the proof of coverage, a test run, then the Renovate App
 - [x] **`docker-compose.local.yml` per stack** — the Local column in
       [`../LIFECYCLE.md`](../LIFECYCLE.md) holds the count. Eight have none,
       because run alone they show nothing: `apps/adminer`, `core/traefik`,

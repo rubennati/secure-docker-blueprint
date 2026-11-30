@@ -155,7 +155,7 @@ week and buries the change that matters among the ones that do not.
   next round.
 - **One branch, one pull request:** `maintenance/<YYYY-MM>`, one commit per stack so
   a regression points at its stack, and one commit with the data of the latest
-  weekly image scan (Version Chain step 7). The round starts no scan of its own.
+  weekly image scan (Version Chain step 7).
 - **Lab runs** follow the criticality in [`in-use.md`](in-use.md#criticality); a
   stack outside it needs its release notes read.
 - **Between rounds** `dev` takes fixes and documentation, grouped by topic. A new
@@ -179,10 +179,8 @@ tag. A minor version marks a milestone of [`ROADMAP.md`](../ROADMAP.md) instead.
 ([Maintenance round](#maintenance-round)). Steps 1 to 6 run per stack; step 7 runs
 once, at the end of the round.
 
-A check runs when its answer can have changed and someone needs it. A finding
-changes with the vulnerability database, which the weekly image scan covers, and it
-blocks nothing. A scan for each pin move or release costs about 30 minutes and
-decides nothing.
+The weekly run on `main` is the only regular image scan: a pin move and a release
+start none ([DEC-081](../.ai/decisions.md#dec-081)).
 
 | Step | File | Action |
 |---|---|---|
@@ -192,7 +190,7 @@ decides nothing.
 | 4 | `<app>/.env.local.example` | Bump the same pin, where the local stack runs the same image. `check-structure.py` fails on a local pin that lags production (`local-pin-drift`) |
 | 5 | `<app>/UPSTREAM.md` | Update version reference, release notes and migration requirements; preserve `Last verified` unless a new host test establishes it |
 | 6 | `<app>/docker-compose.yml` | Check if any compose changes are needed (new envs, removed features, healthcheck changes) |
-| 7 | Upstream data | Once per round, after the last pin, and without a new scan: take `upstream-status.json` from the latest weekly run on `main` (`gh run list --workflow trivy.yml --event schedule --status success --limit 1`, then `gh run download <run> -n stack-status`) to the repository root. Run `python3 scripts/ci/lifecycle-report.py --write`, also after an out-of-turn fix; it updates `LIFECYCLE.md` and the generated findings block under `## Open findings` in each stack README. The weekly run reads the pins on `main`, so a pin or image moved since reads as not checked or not scanned yet. Its findings appear after the release, with the next weekly run, and reach the repository with the next round. A CRITICAL finding a pin carries in that data is fixed by the newest upstream release that removes it. Only where none exists does it go into `.trivy-baseline.json` as an exception for that image — the stacks that use it, why the pin cannot move, the risk — and the README gets the reason in a sentence below the generated block. `trivy-gate.py --prune` removes what the scan no longer finds |
+| 7 | Upstream data | Once per round, after the last pin: take `upstream-status.json` from the latest weekly run on `main` (`gh run list --workflow trivy.yml --event schedule --status success --limit 1`, then `gh run download <run> -n stack-status`) to the repository root. Run `python3 scripts/ci/lifecycle-report.py --write`, also after an out-of-turn fix; it updates `LIFECYCLE.md` and the generated findings block under `## Open findings` in each stack README. The weekly run reads the pins on `main`, so a pin or image moved since reads as not checked or not scanned yet. Its findings appear after the release, with the next weekly run, and reach the repository with the next round. A CRITICAL finding a pin carries in that data is fixed by the newest upstream release that removes it. Only where none exists does it go into `.trivy-baseline.json` as an exception for that image — the stacks that use it, why the pin cannot move, the risk — and the README gets the reason in a sentence below the generated block. `trivy-gate.py --prune` removes what the scan no longer finds |
 | 8 | `docs/bugfixes/` | Record significant incidents, recovery steps or reusable lessons; routine corrections need no incident file |
 | 9 | `CHANGELOG.md` | Version bump documented |
 
@@ -247,7 +245,7 @@ Run the full Consistency Chain first, then:
 | 1 | `CHANGELOG.md` | Move `[Unreleased]` to `[X.Y.Z]` heading; update comparison links |
 | 2 | `ROADMAP.md` | Remove shipped items from the open lists; shipped work is in `CHANGELOG.md` |
 | 3 | `README.md` | Bump version badge (`v0.X.Y-blue`) |
-| 4 | `upstream-status.json` | Unchanged: the round committed the data of the latest weekly scan. A release starts no image scan |
+| 4 | `upstream-status.json` | Unchanged: the round committed the data of the latest weekly scan |
 | 5 | `LIFECYCLE.md` | Read the stacks whose pin moved since their last test: is any likely broken by a dependency update? |
 | 6 | [`in-use.md`](in-use.md) | **Every stack in use checked as of the round's cut-off** — new version, security fix, breaking change, lab upgrade test — with the version checked and the date. A release published after the cut-off belongs to the next round, unless it is an out-of-turn security fix |
 | 7 | Secret scan | Run CI by `workflow_dispatch` on `dev`: gitleaks scans the whole history. A finding is removed, or listed by fingerprint in `.gitleaksignore` with its reason, before the tag |

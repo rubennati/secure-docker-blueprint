@@ -458,28 +458,43 @@ runs inside job 4 on every pull request.
 ## Outside the ten — `Trivy` and `Stack status`
 
 `.github/workflows/trivy.yml` runs on a pull request into `main`, on a push to
-`main`, weekly and on manual dispatch. Only the IaC config scan runs on all four;
-the image scan and the stack status run weekly and by hand
-([DEC-081](../../.ai/decisions.md#dec-081)).
+`main`, weekly (Monday 04:00 UTC) and on manual dispatch. Only the IaC config scan
+runs on all four; the image scan and the stack status run weekly and by hand, and
+show as skipped otherwise ([DEC-081](../../.ai/decisions.md#dec-081)).
+[Version Chain](../maintenance.md#version-chain) step 7 says when their data is
+committed.
 
 - **IaC config scan** — `trivy config` over the repository, results to the GitHub
-  Security tab. Required on `main`.
-- **Image CVE scan** — weekly on `main` and by hand on any branch: every image
-  the checkers discover, CRITICAL and HIGH, each to its own report in the `trivy-image-scan-results` artifact, with a count-level
-  summary on the job page. A finding in an upstream image is information: it
-  appears in the summary, in the stack's `## Open findings` and in `LIFECYCLE.md`,
-  and blocks nothing ([DEC-079](../../.ai/decisions.md#dec-079)).
-  `scripts/ci/trivy-gate.py` names every CRITICAL finding that
-  `.trivy-baseline.json` does not record. The job fails only on the repository's
-  own errors: an exception without its reason, an unreadable report, an image
-  that left no trace. Not a required check.
-- **Stack status** — after the scan,
-  `scripts/ci/upstream-status.py` writes per stack the pin and its release date,
-  the newest upstream release, an archived or quiet upstream and the findings at
-  the pin: to the pinned issue labelled `stack-status` on `main`, and to the
-  `stack-status` artifact as `upstream-status.json`, which a
-  maintenance round commits from the latest weekly run
-  ([Version Chain](../maintenance.md#version-chain), step 7). It decides nothing.
+  Security tab. A finding does not fail the job. Required on `main`.
+- **Image CVE scan** — every image `scripts/ci/list-images.sh` finds through
+  `check-structure.py --list`. It counts CRITICAL and HIGH findings with a published
+  fix (`--ignore-unfixed`); a finding without one is not counted, which does not make
+  it safe to ignore. Not a required check.
+  - A finding in an upstream image blocks nothing
+    ([DEC-079](../../.ai/decisions.md#dec-079)). `scripts/ci/trivy-gate.py` names
+    every CRITICAL finding that `.trivy-baseline.json` does not record. The baseline
+    is keyed by image repository, not by tag, so a moved pin shows only what is new;
+    `trivy-gate.py --prune` removes what the scan no longer finds.
+  - The job fails only on the repository's own errors: an exception without its
+    reason, an unreadable report, an image with neither a report nor a recorded
+    failure.
+  - Pulls are anonymous. An image that cannot be scanned is named with Trivy's
+    reason, never counted as clean; `.trivy-baseline.json` can acknowledge one with a
+    reason. A registry that is a gateway in front of Docker Hub is limited by the
+    gateway's shared quota (`apps/n8n/UPSTREAM.md`).
+  - Each image has its own JSON report in the `trivy-image-scan-results` artifact.
+    The job page (`scripts/ci/trivy-summarize.py`) shows the images discovered,
+    scanned and not scanned, the totals, the images with the most CRITICAL findings
+    and the CVEs repeated across the most images.
+  - The vulnerability database is cached per UTC day. Trivy still decides whether the
+    copy is too old.
+- **Stack status** — after the image scan, `scripts/ci/upstream-status.py` writes per
+  stack the pin and its release date, the newest upstream release, an archived or
+  quiet upstream and the findings at the pin. On `main` the table replaces the body of
+  the pinned issue labelled `stack-status`; the `stack-status` artifact holds the data
+  as `upstream-status.json`. A tag that cannot be compared and a source that does not
+  answer read as not determinable, never as current. It decides nothing and commits
+  nothing.
 
 Locally built images (`*-local:*`) are not pulled and therefore not scanned
 ([`custom-application.md`](custom-application.md#what-verifies-this-and-what-does-not)).

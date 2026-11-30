@@ -1,10 +1,13 @@
 # Host session — the Priority 1 stacks
 
-What is left before the stacks added in the Priority 1 expansion can carry a
-`Last verified` line: each was run against its own real dependencies, none has run
-behind Traefik with TLS on a real host, and none has had a restore performed. This is
-that work in one ordered run. Every block is independent; if one fails, note it and
-move on.
+**Status: the five checks below ran on 2026-11-08 and 2026-11-09** for every stack
+named here except `apps/vllm`, which needs an NVIDIA GPU. Each stack's `Last verified`
+line and the
+[results](labs/stack-refresh/2026-11-08-results.md) say what was tested. The boxes are
+the original plan and were not ticked; a restore counts only where
+[the rehearsal log](../backup/borgmatic/RESTORE.md#rehearsal-log) has a row for it.
+
+Every block is independent; if one fails, note it and move on.
 
 > Add `Last verified` to a stack's `UPSTREAM.md` only after its block's Traefik/TLS
 > check passed, and update `docs/maintenance-log.md` as you go, not afterwards.

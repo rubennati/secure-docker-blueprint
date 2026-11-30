@@ -133,6 +133,4 @@ The pinned image, `ghcr.io/requarks/wiki:3.6.0`, ships with 5 CRITICAL vulnerabi
 
 **Risk:** Wiki.js in this stack talks to PostgreSQL and does not load the MariaDB client; nothing runs the kernel headers. Whether Wiki.js's image handling loads OpenEXR for uploaded files has not been checked, so keep editing rights to trusted accounts. Watch for the next release.
 
-The PostgreSQL image, `postgres`, carries one CRITICAL finding, CVE-2025-68121, in the Go runtime of `gosu`, the helper that drops root privileges at start. Every current image of this line ships the same gosu build, and its maintainer has not rebuilt it with a fixed Go.
-
-**Risk:** the flaw is in TLS session resumption, and gosu opens no network connection, so it is not reached. The finding clears when upstream ships a rebuilt gosu.
+The PostgreSQL image, `postgres`, carries CVE-2025-68121 (CRITICAL) in `gosu`. **Risk:** gosu opens no network connection, so the affected code is not reached ([reason and details](../../docs/shared-findings.md#gosu)).

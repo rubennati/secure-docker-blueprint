@@ -1,6 +1,7 @@
 # Host session — closing v0.8.0
 
-Six monitoring stacks are configured and none has ever run. This is that work in one ordered run.
+**Status: v0.8.0 closed on 2026-09-08.** The proof per stack is in
+[`monitoring/README.md`](../monitoring/README.md).
 
 **Ordered by dependency, not by importance.** Block 1 is the receiver everything else alerts into, so it comes first — a monitor verified before there is anywhere for its alert to go has to be revisited. Blocks 3–5 are independent of each other.
 

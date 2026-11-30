@@ -32,7 +32,7 @@ files), #235 (2c Authentik switch, 2d stack fixes, 2e administrative exemption).
 | | |
 |---|---|
 | Host | Debian 12 or 13, Docker 24+ with Compose v2, `envsubst`, `curl`, `jq`, `nft`; public IPv4, IPv6 where the hoster offers it; the hoster's console tested |
-| Checkout | `git clone`, then `git checkout feature/crowdsec-allowlist` (2c–2e on top of `dev` with 2a–2b) — or `dev` once #235 is merged; `./scripts/overview.sh` states the commit |
+| Checkout | `git clone`, then `git checkout dev`; `./scripts/overview.sh` states the commit |
 | DNS | one test zone with a wildcard or three names: `whoami`, `vault`, `matomo` — with Cloudflare DNS-01, or HTTP-01 on a host reachable on 80 and 443 |
 | VPN | the host joined to a test tailnet; one administrative device with an IPv4 and an IPv6 tailnet address, both known |
 | Stacks | `core/traefik`, `apps/whoami`, `core/crowdsec`, `core/authentik`, `apps/vaultwarden`, `business/matomo`, `backup/borgmatic` (host-installed) — each from its README, `.env` filled with test values, no real secret |
