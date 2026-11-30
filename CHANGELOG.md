@@ -8,16 +8,26 @@ See also: [ROADMAP.md](ROADMAP.md) for what is coming next, and per-app CHANGELO
 
 ## [Unreleased]
 
-The stacks that run on real hosts move to their newest stable releases, each
-upgraded on existing data with its local compose file. They are now listed in
-`docs/in-use.md`, and no release is tagged until each of them has been checked.
-The host baseline decides how Docker's own packages are updated, and adds
-`live-restore` and an update runbook. No host run is part of this change.
+## [0.9.11] — 2026-11-30 — Security fixes for the stacks in use
 
-### Upgrading a host from v0.9.9
+Seafile, Seafile Pro with ClamAV, Paperless-ngx's Tika, Immich and ntfy move to
+releases that fix security issues. Traefik, Paperless-ngx, Tymeslot, Dockhand and
+Hawser move to a newer stable release. `docs/in-use.md` lists the stacks that run on
+real hosts, with the state of each on 2026-11-28. The upgrades ran in a lab, with
+two limits: Hawser's release notes were read only, and Seafile Pro's Seafile part
+ran with the Community Edition image of the same release. The host baseline decides
+how Docker's own packages are updated, and adds `live-restore` and an update
+runbook. No host run is part of this release; `Last verified` dates are unchanged.
 
-Read v0.9.10's notes as well: a v0.9.9 host skipped them. Back up each database
-before an application move. In this order:
+### Upgrading a host
+
+From v0.9.10, take the steps below; step 3 and the key move in step 2 are done. From
+v0.9.9, read v0.9.10's notes as well and take every step.
+
+An existing host keeps its `.env`: a new tag takes effect only once it is written
+there. Where a step names a tag, set it, then run
+`docker compose pull && docker compose up -d` unless the step says otherwise. Back up
+each database before an application move. In this order:
 
 1. **The Docker host.** Add `"live-restore": true` to `/etc/docker/daemon.json`, then
    run `systemctl reload docker`; no container restarts. Take Docker's repository out
@@ -26,40 +36,47 @@ before an application move. In this order:
    along with the Docker and Tailscale updates still pending. Bring the Engine to the
    same release as the other hosts in a maintenance window
    (`docs/host-baseline.md`, *Updating Docker on a host*).
-2. **Traefik** to `v3.8.0`. If the CrowdSec bouncer is on, move its key first:
-   v0.9.10, *The CrowdSec bouncer key*. Then set `TRAEFIK_IMAGE`, run `render.sh` and
-   `validate.sh`, and run `docker compose pull && docker compose up -d`. Every router
-   is down for the few seconds of the restart.
-3. **Every stack with a PostgreSQL pin** moved in v0.9.10. After the restart run
-   `docker compose exec <db> reindexdb -U <user> --all --concurrently`. Here that
-   means Dockhand (16.16), Paperless-ngx (18.7) and Immich (step 9).
+2. **Traefik.** From v0.9.9 with the CrowdSec bouncer on, move its key first:
+   v0.9.10, *The CrowdSec bouncer key*. Then set `TRAEFIK_IMAGE=traefik:v3.8.0`, run
+   `render.sh` and `validate.sh`, and run `docker compose pull && docker compose up -d`.
+   Every router is down for the few seconds of the restart.
+3. **PostgreSQL, from v0.9.9 only.** Every stack whose PostgreSQL pin moved in
+   v0.9.10 takes the new `DB_TAG`. After the restart run
+   `docker compose exec <db> reindexdb -U <user> --all --concurrently`. Of the stacks
+   in use these are Dockhand (`16.16-alpine`), Paperless-ngx (`18.7`) and Tymeslot
+   (`18.7-alpine`). Immich has its own step 9.
 4. **Dockhand.** If authentication is still off, turn it on first (README,
    *Authentication*): `/api/auth/session` must answer `"authEnabled":true`. Then set
-   `APP_TAG=v1.0.60` and run `docker compose pull && docker compose up -d`; the
-   container is recreated with `ORIGIN`.
+   `APP_TAG=v1.0.60`; the container is recreated with `ORIGIN`.
 5. **Gatus.** Values in `.env` never reached the container. Write the alert tokens
    and webhook URLs into `config/config.yaml` itself, then `chmod 600` it.
-6. **Seafile Pro.** `app-internal` becomes internal, so Compose has to recreate the
-   network. Run `docker compose down`, then `docker compose up -d`, not a bare
-   `up -d`.
-7. **Paperless-ngx 3.5.1.** Take the new compose file together with the tag: 3.5
-   refuses the old healthcheck's request, and the container turns unhealthy. A
-   second hostname goes into `PAPERLESS_ALLOWED_HOSTS`. Tika 3.4 refuses an Office
-   file over 50 MiB; to keep larger ones, set `TIKA_MAX_ATTACHMENT_BYTES` in `.env`
-   and run `docker compose up -d --force-recreate tika`.
-8. **Tymeslot 1.51.0.** Behind a CDN, set `TRUSTED_PROXIES` to its ranges.
-   Payments (off by default) need the Stripe Connect settings of 1.43.
-9. **Immich v3.4.2.** Set `APP_TAG` and `REDIS_TAG`, pull and run `up -d`. The
-   database stays on PostgreSQL 14 until it moves: first set `DB_TAG` to the 14.25
-   digest,
+6. **Seafile Pro.** Set `APP_TAG=13.0.30`, `SEADOC_TAG=2.0.14` and
+   `CLAMAV_TAG=1.5.5`. `app-internal` becomes internal, so Compose has to recreate the
+   network. Run `docker compose pull`, `docker compose down`, then
+   `docker compose up -d`, not a bare `up -d`.
+7. **Paperless-ngx.** Set `APP_TAG=3.5.1` and `TIKA_TAG=3.4.0.0`, and take the new
+   compose file together with them: 3.5 refuses the old healthcheck's request, and the
+   container turns unhealthy. A second hostname goes into `PAPERLESS_ALLOWED_HOSTS`.
+   Tika 3.4 refuses an Office file over 50 MiB; to keep larger ones, set
+   `TIKA_MAX_ATTACHMENT_BYTES` in `.env` and run
+   `docker compose up -d --force-recreate tika`.
+8. **Tymeslot.** Set `APP_TAG` to the 1.51.0 value of `.env.example`, digest
+   included. Behind a CDN, set `TRUSTED_PROXIES` to its ranges. Payments (off by
+   default) need the Stripe Connect settings of 1.43.
+9. **Immich.** Set `APP_TAG=v3.4.2` and `REDIS_TAG=9.2.1`. The database stays on
+   PostgreSQL 14 until it moves: first set `DB_TAG` to the 14.25 digest,
    `14-vectorchord1.1.1@sha256:a363c71004f469d61b049703935da4725f90db793ba2efa7e451e6313f0e8dac`,
-   and reindex as in step 3, then move to 18 by the README's *Upgrading
+   and reindex with the command of step 3, then move to 18 by the README's *Upgrading
    PostgreSQL* — a dump and restore, not a tag change. Do not put the 18 digest into
    `.env` without that procedure: the database will not start.
-10. **Hawser, ntfy, Seafile, Vaultwarden, Photoprism.** Run
-    `docker compose pull && docker compose up -d`. For Vaultwarden and Photoprism
-    this pulls the MariaDB 12.3.3 rebuild, the update Dockhand reports. For Seafile
-    it pulls the 10.11.19 rebuild.
+10. **Seafile, ntfy, Hawser.** For Seafile set
+    `APP_IMAGE=seafileltd/seafile-mc:13.0.30` and
+    `SEADOC_IMAGE=seafileltd/sdoc-server:2.0.14`, for ntfy `APP_TAG=v2.38.3`, for
+    Hawser `APP_TAG=0.2.54`. For Seafile the pull also brings the MariaDB 10.11.19
+    rebuild.
+11. **Vaultwarden, Photoprism.** The tags stay. Run
+    `docker compose pull && docker compose up -d`; it brings the MariaDB 12.3.3
+    rebuild, the update Dockhand reports.
 
 CrowdSec, dnsmasq, OnlyOffice and whoami have no new release.
 
@@ -120,16 +137,16 @@ CrowdSec, dnsmasq, OnlyOffice and whoami have no new release.
 
 ### Added
 
-- **`docs/in-use.md`: the stacks in use, checked before every release.** For each
-  stack it lists:
+- **`docs/in-use.md`: the stacks in use, checked in every maintenance round.** For
+  each stack it lists:
   - its role, criticality and number of hosts
   - for each release: a new version, a security fix, a breaking change, a lab
     upgrade test
   - the version and date of the last check
 
   It also gives minimum and target versions for Docker Engine, containerd, the Compose
-  plugin and Tailscale. The Release Chain (`docs/maintenance.md`,
-  `.ai/domains/release.md`) does not tag while a row is older than the release.
+  plugin and Tailscale. A release carries the state of the round's cut-off; a later
+  upstream release waits for the next round (`docs/maintenance.md`).
 - **`scripts/overview.sh --host` reports the Docker and VPN packages.** It shows:
   - installed versions below their minimum
   - `live-restore` off
@@ -1635,7 +1652,8 @@ Initial public release.
 - No CI workflows yet (compose validate, markdown lint, secret scan) — planned for 0.2.0
 - No automatic backup orchestration — planned in Evaluating section of ROADMAP
 
-[Unreleased]: https://github.com/rubennati/secure-docker-blueprint/compare/v0.9.10...HEAD
+[Unreleased]: https://github.com/rubennati/secure-docker-blueprint/compare/v0.9.11...HEAD
+[0.9.11]: https://github.com/rubennati/secure-docker-blueprint/compare/v0.9.10...v0.9.11
 [0.9.10]: https://github.com/rubennati/secure-docker-blueprint/compare/v0.9.9...v0.9.10
 [0.9.9]: https://github.com/rubennati/secure-docker-blueprint/compare/v0.9.8...v0.9.9
 [0.9.8]: https://github.com/rubennati/secure-docker-blueprint/compare/v0.9.7...v0.9.8

@@ -23,7 +23,7 @@ that they were read, and when.
 
 ## Stacks
 
-Checked on 2026-11-28 for the release after v0.9.10. *Version checked* is the pin
+Checked on 2026-11-28 for v0.9.11. *Version checked* is the pin
 the check ended with.
 
 | Stack | Role | Criticality | Hosts | Version checked | New version | Security fix | Breaking change | Lab upgrade test |
