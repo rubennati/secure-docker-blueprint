@@ -60,10 +60,9 @@
   [`decisions.md`](decisions.md)). The targeted test decided on 2026-10-25 ran
   on 2026-10-30: the migration from v0.9.4 on a disposable installation, by
   [`../core/traefik/docs/middleware-model-migration.md`](../core/traefik/docs/middleware-model-migration.md)
-  §4, with no abort condition met. The proofs its §5 lists stay open for a
-  later host session, and so does a host with a global IPv6 address
-  (`core/traefik/README.md`, *Not verified on a host*, item 8); the release
-  says so.
+  §4, with no abort condition met. The proofs its §5 lists stayed open at that
+  release; the `cloudflare` run of 2026-11-04 settled part of them, the rest is
+  in `core/traefik/README.md`, *Host verification*.
 - **Decided (2026-10-31): the ingress target architecture**, after an audit of the
   whole ingress path and a lab run with three stacks
   ([`../docs/audits/ingress-architecture-2026-10-31.md`](../docs/audits/ingress-architecture-2026-10-31.md)):
