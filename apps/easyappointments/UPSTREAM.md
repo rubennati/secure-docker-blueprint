@@ -15,7 +15,7 @@
 ## What we use
 
 - Official `alextselegidis/easyappointments`
-- Official `mariadb:11.4.13`
+- Official `mariadb:11.4.14`
 - Docker Secrets for MariaDB user + root password
 - Bind-mount `./volumes/storage` for the app's uploads directory
 

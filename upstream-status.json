@@ -2,7 +2,7 @@
   "stacks": {
     "apps/adminer": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 0,
         "high": 7,
@@ -34,7 +34,7 @@
     },
     "apps/agentgateway": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 0,
         "high": 0,
@@ -61,7 +61,7 @@
     },
     "apps/bookstack": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 1,
         "high": 32,
@@ -72,7 +72,7 @@
               7
             ]
           },
-          "mariadb:12.3.3": {
+          "mariadb:12.3.4": {
             "programs": [
               1,
               25
@@ -83,7 +83,7 @@
       },
       "image": "lscr.io/linuxserver/bookstack:version-v26.09.3@sha256:5e44313f320a8a6f92f171b1beca4748f3e0a5110a4f4c19047cb4b4e43695a2",
       "images": [
-        "mariadb:12.3.3",
+        "mariadb:12.3.4",
         "lscr.io/linuxserver/bookstack:version-v26.09.3@sha256:5e44313f320a8a6f92f171b1beca4748f3e0a5110a4f4c19047cb4b4e43695a2"
       ],
       "last_release": "2026-11-11",
@@ -100,10 +100,10 @@
     },
     "apps/caldiy": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 3,
-        "high": 269,
+        "high": 270,
         "images": {
           "ghcr.io/rubennati/cal.diy:v6.2.0-9@sha256:bd6c53d80dcce24c2112c2878947d261f6bc825bda9fe93bf18e7e673d2f3034": {
             "libraries": [
@@ -116,7 +116,7 @@
             ],
             "system": [
               2,
-              159
+              160
             ]
           },
           "postgres:18.7": {
@@ -129,14 +129,14 @@
               1
             ]
           },
-          "redis:8.10.3-alpine": {}
+          "redis:8.12.0-alpine": {}
         },
         "unscanned": []
       },
       "image": "ghcr.io/rubennati/cal.diy:v6.2.0-9@sha256:bd6c53d80dcce24c2112c2878947d261f6bc825bda9fe93bf18e7e673d2f3034",
       "images": [
         "postgres:18.7",
-        "redis:8.10.3-alpine",
+        "redis:8.12.0-alpine",
         "ghcr.io/rubennati/cal.diy:v6.2.0-9@sha256:bd6c53d80dcce24c2112c2878947d261f6bc825bda9fe93bf18e7e673d2f3034"
       ],
       "last_release": "2026-03-01",
@@ -153,7 +153,7 @@
     },
     "apps/calnode": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 3,
         "high": 53,
@@ -185,7 +185,7 @@
     },
     "apps/calrs": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 0,
         "high": 2,
@@ -217,7 +217,7 @@
     },
     "apps/ciso-assistant": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 2,
         "high": 90,
@@ -253,9 +253,9 @@
         "ghcr.io/intuitem/ciso-assistant-community/frontend:v4.2.2",
         "postgres:16.16"
       ],
-      "last_release": "2026-11-21",
-      "newest": "v4.3.4",
-      "newest_date": "2026-11-21",
+      "last_release": "2026-11-29",
+      "newest": "v4.3.5",
+      "newest_date": "2026-11-29",
       "newest_date_source": "release",
       "pinned": "v4.2.2",
       "pinned_date": "2026-11-08",
@@ -267,7 +267,7 @@
     },
     "apps/collabora": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 0,
         "high": 0,
@@ -294,7 +294,7 @@
     },
     "apps/dashy": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 0,
         "high": 0,
@@ -308,8 +308,8 @@
         "lissy93/dashy:4.10.0"
       ],
       "last_release": "2026-11-22",
-      "newest": "4.10.3",
-      "newest_date": "2026-11-27",
+      "newest": "4.10.4",
+      "newest_date": "2026-11-30",
       "newest_date_source": "image",
       "pinned": "4.10.0",
       "pinned_date": "2026-11-22",
@@ -321,7 +321,7 @@
     },
     "apps/defectdojo": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 1,
         "high": 52,
@@ -377,7 +377,7 @@
     },
     "apps/dependency-track": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 1,
         "high": 32,
@@ -417,7 +417,7 @@
     },
     "apps/dfir-iris": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 31,
         "high": 1063,
@@ -471,7 +471,7 @@
     },
     "apps/dify": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 45,
         "high": 756,
@@ -483,7 +483,7 @@
             ],
             "system": [
               0,
-              2
+              3
             ]
           },
           "langgenius/dify-plugin-daemon:0.6.15-local": {
@@ -523,7 +523,7 @@
             ],
             "system": [
               0,
-              2
+              3
             ]
           },
           "postgres:15.20-alpine": {
@@ -536,7 +536,7 @@
               7
             ]
           },
-          "redis:8.10.3-alpine": {},
+          "redis:8.12.0-alpine": {},
           "ubuntu/squid:6.6-24.04_edge": {}
         },
         "unscanned": []
@@ -550,7 +550,7 @@
         "ubuntu/squid:6.6-24.04_edge",
         "postgres:15.20-alpine",
         "pgvector/pgvector:0.8.7-pg16",
-        "redis:8.10.3-alpine"
+        "redis:8.12.0-alpine"
       ],
       "last_release": "2026-11-18",
       "newest": "1.20.0",
@@ -566,7 +566,7 @@
     },
     "apps/docker-mailserver": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 0,
         "high": 22,
@@ -598,7 +598,7 @@
     },
     "apps/docling-serve": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 0,
         "high": 25,
@@ -630,7 +630,7 @@
     },
     "apps/easyappointments": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 5,
         "high": 142,
@@ -641,7 +641,7 @@
               117
             ]
           },
-          "mariadb:11.4.13": {
+          "mariadb:11.4.14": {
             "programs": [
               1,
               25
@@ -652,7 +652,7 @@
       },
       "image": "alextselegidis/easyappointments:1.6.1",
       "images": [
-        "mariadb:11.4.13",
+        "mariadb:11.4.14",
         "alextselegidis/easyappointments:1.6.1"
       ],
       "last_release": "2026-10-19",
@@ -669,7 +669,7 @@
     },
     "apps/euro-office": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 0,
         "high": 5,
@@ -701,7 +701,7 @@
     },
     "apps/ghost": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 2,
         "high": 45,
@@ -753,7 +753,7 @@
     },
     "apps/greenmail": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 1,
         "high": 3,
@@ -785,7 +785,7 @@
     },
     "apps/heimdall": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 0,
         "high": 0,
@@ -812,10 +812,10 @@
     },
     "apps/hemmelig": {
       "archived": true,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 7,
-        "high": 33,
+        "high": 34,
         "images": {
           "hemmeligapp/hemmelig:v7.6.1": {
             "libraries": [
@@ -824,7 +824,7 @@
             ],
             "system": [
               5,
-              15
+              16
             ]
           }
         },
@@ -848,7 +848,7 @@
     },
     "apps/heyform": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 14,
         "high": 144,
@@ -897,7 +897,7 @@
     },
     "apps/homarr": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 0,
         "high": 1,
@@ -915,9 +915,9 @@
       "images": [
         "ghcr.io/homarr-labs/homarr:v2.14.0"
       ],
-      "last_release": "2026-11-20",
-      "newest": "v2.14.0",
-      "newest_date": "2026-11-20",
+      "last_release": "2026-11-28",
+      "newest": "v2.15.0",
+      "newest_date": "2026-11-28",
       "newest_date_source": "release",
       "pinned": "v2.14.0",
       "pinned_date": "2026-11-20",
@@ -925,11 +925,11 @@
       "quiet": false,
       "reason": null,
       "repo": "homarr-labs/homarr",
-      "status": "current"
+      "status": "behind"
     },
     "apps/homepage": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 0,
         "high": 9,
@@ -961,7 +961,7 @@
     },
     "apps/httpbin": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 4,
         "high": 29,
@@ -997,7 +997,7 @@
     },
     "apps/immich": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 5,
         "high": 127,
@@ -1033,7 +1033,7 @@
             ],
             "system": [
               0,
-              2
+              3
             ]
           },
           "valkey/valkey:9.2.1": {
@@ -1066,7 +1066,7 @@
     },
     "apps/it-tools": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 2,
         "high": 27,
@@ -1098,7 +1098,7 @@
     },
     "apps/librephotos": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 1,
         "high": 43,
@@ -1145,9 +1145,9 @@
         "reallibrephotos/librephotos-frontend:1.6.0",
         "reallibrephotos/librephotos-proxy:1.6.0"
       ],
-      "last_release": "2026-11-09",
-      "newest": "1.6.0",
-      "newest_date": "2026-11-09",
+      "last_release": "2026-11-29",
+      "newest": "1.7.0",
+      "newest_date": "2026-11-29",
       "newest_date_source": "release",
       "pinned": "1.6.0",
       "pinned_date": "2026-11-09",
@@ -1155,11 +1155,11 @@
       "quiet": false,
       "reason": null,
       "repo": "LibrePhotos/librephotos",
-      "status": "current"
+      "status": "behind"
     },
     "apps/litellm": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 1,
         "high": 26,
@@ -1183,9 +1183,9 @@
         "postgres:18.7",
         "ghcr.io/berriai/litellm-non_root:v1.108.15@sha256:58f6d7c22857e2a755a3d3aee8d55d1662524a2a29b8035d58eafbbf45d88274"
       ],
-      "last_release": "2026-11-27",
-      "newest": "v1.108.20",
-      "newest_date": "2026-11-27",
+      "last_release": "2026-11-29",
+      "newest": "v1.108.21",
+      "newest_date": "2026-11-28",
       "newest_date_source": "release",
       "pinned": "v1.108.15",
       "pinned_date": "2026-11-21",
@@ -1197,7 +1197,7 @@
     },
     "apps/lycheeorg": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 2,
         "high": 124,
@@ -1208,20 +1208,20 @@
               99
             ]
           },
-          "mariadb:12.3.3": {
+          "mariadb:12.3.4": {
             "programs": [
               1,
               25
             ]
           },
-          "redis:8.10.3-alpine": {}
+          "redis:8.12.0-alpine": {}
         },
         "unscanned": []
       },
       "image": "lycheeorg/lychee:v7.13.0",
       "images": [
-        "mariadb:12.3.3",
-        "redis:8.10.3-alpine",
+        "mariadb:12.3.4",
+        "redis:8.12.0-alpine",
         "lycheeorg/lychee:v7.13.0"
       ],
       "last_release": "2026-11-20",
@@ -1238,7 +1238,7 @@
     },
     "apps/mailpit": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 0,
         "high": 0,
@@ -1251,7 +1251,7 @@
       "images": [
         "axllent/mailpit:v1.34.0"
       ],
-      "last_release": "2026-11-17",
+      "last_release": "2026-11-30",
       "newest": "v1.34.0",
       "newest_date": "2026-11-17",
       "newest_date_source": "release",
@@ -1265,7 +1265,7 @@
     },
     "apps/mailserver-jeboehm": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 2,
         "high": 101,
@@ -1310,7 +1310,7 @@
               25
             ]
           },
-          "redis:8.10.3-alpine": {}
+          "redis:8.12.0-alpine": {}
         },
         "unscanned": []
       },
@@ -1322,11 +1322,11 @@
         "ghcr.io/jeboehm/mailserver-web:8.1.2",
         "ghcr.io/jeboehm/mailserver-unbound:8.1.2",
         "mysql:9.7.4",
-        "redis:8.10.3-alpine"
+        "redis:8.12.0-alpine"
       ],
-      "last_release": "2026-11-24",
-      "newest": "8.1.12",
-      "newest_date": "2026-11-24",
+      "last_release": "2026-11-29",
+      "newest": "8.1.14",
+      "newest_date": "2026-11-29",
       "newest_date_source": "release",
       "pinned": "8.1.2",
       "pinned_date": "2026-11-07",
@@ -1338,12 +1338,12 @@
     },
     "apps/monicahq": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 4,
         "high": 49,
         "images": {
-          "mariadb:11.4.13": {
+          "mariadb:11.4.14": {
             "programs": [
               1,
               25
@@ -1364,7 +1364,7 @@
       },
       "image": "monica:4.1.2-apache",
       "images": [
-        "mariadb:11.4.13",
+        "mariadb:11.4.14",
         "monica:4.1.2-apache"
       ],
       "last_release": "2024-05-04",
@@ -1381,7 +1381,7 @@
     },
     "apps/n8n": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 0,
         "high": 22,
@@ -1403,9 +1403,9 @@
       "images": [
         "n8nio/n8n:2.48.7@sha256:fabce3e9678a07d2dde83bd8f5124017f3ec457d0a3fc6b63bb4cec465d63861"
       ],
-      "last_release": "2026-11-27",
-      "newest": "2.49.8",
-      "newest_date": "2026-11-27",
+      "last_release": "2026-11-30",
+      "newest": "2.49.9",
+      "newest_date": "2026-11-30",
       "newest_date_source": "release",
       "pinned": "2.48.7",
       "pinned_date": "2026-11-20",
@@ -1417,12 +1417,12 @@
     },
     "apps/nextcloud": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 1,
         "high": 72,
         "images": {
-          "mariadb:12.3.3": {
+          "mariadb:12.3.4": {
             "programs": [
               1,
               25
@@ -1439,14 +1439,14 @@
             ]
           },
           "nginx:1.31.10-alpine-slim": {},
-          "redis:8.10.3-alpine": {}
+          "redis:8.12.0-alpine": {}
         },
         "unscanned": []
       },
       "image": "nextcloud:35.0.2-fpm-alpine",
       "images": [
-        "mariadb:12.3.3",
-        "redis:8.10.3-alpine",
+        "mariadb:12.3.4",
+        "redis:8.12.0-alpine",
         "nextcloud:35.0.2-fpm-alpine",
         "nginx:1.31.10-alpine-slim"
       ],
@@ -1464,7 +1464,7 @@
     },
     "apps/nocodb": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 0,
         "high": 0,
@@ -1491,10 +1491,10 @@
     },
     "apps/obot": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 1,
-        "high": 39,
+        "high": 32,
         "images": {
           "ghcr.io/obot-platform/obot:v0.28.2": {},
           "postgres:18.7-alpine": {
@@ -1507,18 +1507,13 @@
               7
             ]
           },
-          "tecnativa/docker-socket-proxy:v0.5.0": {
-            "system": [
-              0,
-              7
-            ]
-          }
+          "tecnativa/docker-socket-proxy:3.4@sha256:027f9fa5ee70be5836eeaa10ce889d7a83f34a8db16a7f412818b92997e0beab": {}
         },
         "unscanned": []
       },
       "image": "ghcr.io/obot-platform/obot:v0.28.2",
       "images": [
-        "tecnativa/docker-socket-proxy:v0.5.0",
+        "tecnativa/docker-socket-proxy:3.4@sha256:027f9fa5ee70be5836eeaa10ce889d7a83f34a8db16a7f412818b92997e0beab",
         "postgres:18.7-alpine",
         "ghcr.io/obot-platform/obot:v0.28.2"
       ],
@@ -1536,7 +1531,7 @@
     },
     "apps/ollama": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 0,
         "high": 2,
@@ -1572,7 +1567,7 @@
     },
     "apps/onlyoffice": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 0,
         "high": 6,
@@ -1604,7 +1599,7 @@
     },
     "apps/open-webui": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 7,
         "high": 107,
@@ -1627,23 +1622,23 @@
         "ghcr.io/open-webui/open-webui:v0.13.0"
       ],
       "last_release": "2026-11-25",
-      "newest": "v0.13.0",
-      "newest_date": "2026-11-03",
-      "newest_date_source": "release",
+      "newest": null,
+      "newest_date": null,
+      "newest_date_source": null,
       "pinned": "v0.13.0",
       "pinned_date": "2026-11-03",
       "pinned_date_source": "release",
       "quiet": false,
-      "reason": null,
+      "reason": "ghcr.io did not answer (RemoteDisconnected)",
       "repo": "open-webui/open-webui",
-      "status": "current"
+      "status": "undetermined"
     },
     "apps/opencanary": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 10,
-        "high": 276,
+        "high": 277,
         "images": {
           "thinkst/opencanary:0.9.10": {
             "libraries": [
@@ -1656,7 +1651,7 @@
             ],
             "system": [
               8,
-              254
+              255
             ]
           }
         },
@@ -1680,7 +1675,7 @@
     },
     "apps/opnform": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 1,
         "high": 39,
@@ -1713,14 +1708,14 @@
               7
             ]
           },
-          "redis:8.10.3-alpine": {}
+          "redis:8.12.0-alpine": {}
         },
         "unscanned": []
       },
       "image": "jhumanj/opnform-api:2.8.6",
       "images": [
         "postgres:16.16-alpine",
-        "redis:8.10.3-alpine",
+        "redis:8.12.0-alpine",
         "jhumanj/opnform-api:2.8.6",
         "jhumanj/opnform-client:2.8.6",
         "nginx:1.31.10"
@@ -1739,7 +1734,7 @@
     },
     "apps/paperless-gpt": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 0,
         "high": 6,
@@ -1775,7 +1770,7 @@
     },
     "apps/paperless-ngx": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 6,
         "high": 422,
@@ -1807,14 +1802,14 @@
               1
             ]
           },
-          "redis:8.10.3-alpine": {}
+          "redis:8.12.0-alpine": {}
         },
         "unscanned": []
       },
       "image": "ghcr.io/paperless-ngx/paperless-ngx:3.5.1",
       "images": [
         "postgres:18.7",
-        "redis:8.10.3-alpine",
+        "redis:8.12.0-alpine",
         "gotenberg/gotenberg:8.40.0",
         "apache/tika:3.4.0.0",
         "ghcr.io/paperless-ngx/paperless-ngx:3.5.1"
@@ -1833,12 +1828,12 @@
     },
     "apps/photoprism": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 6,
         "high": 129,
         "images": {
-          "mariadb:12.3.3": {
+          "mariadb:12.3.4": {
             "programs": [
               1,
               25
@@ -1855,7 +1850,7 @@
       },
       "image": "photoprism/photoprism:261029",
       "images": [
-        "mariadb:12.3.3",
+        "mariadb:12.3.4",
         "photoprism/photoprism:261029"
       ],
       "last_release": "2026-10-29",
@@ -1872,12 +1867,12 @@
     },
     "apps/photoview": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 5,
-        "high": 55,
+        "high": 58,
         "images": {
-          "mariadb:12.3.3": {
+          "mariadb:12.3.4": {
             "programs": [
               1,
               25
@@ -1890,7 +1885,7 @@
             ],
             "system": [
               0,
-              2
+              5
             ]
           }
         },
@@ -1898,7 +1893,7 @@
       },
       "image": "photoview/photoview:2.4.0",
       "images": [
-        "mariadb:12.3.3",
+        "mariadb:12.3.4",
         "photoview/photoview:2.4.0"
       ],
       "last_release": "2024-06-23",
@@ -1915,7 +1910,7 @@
     },
     "apps/privatebin": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 0,
         "high": 6,
@@ -1947,7 +1942,7 @@
     },
     "apps/qdrant": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 0,
         "high": 2,
@@ -1979,19 +1974,19 @@
     },
     "apps/seafile": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 41,
         "high": 736,
         "images": {
-          "mariadb:10.11.19": {
+          "mariadb:10.11.20": {
             "programs": [
               1,
               25
             ]
           },
           "memcached:1.6.45-alpine": {},
-          "redis:8.10.3-alpine": {},
+          "redis:8.12.0-alpine": {},
           "seafileltd/notification-server:13.0.29": {
             "system": [
               0,
@@ -2042,9 +2037,9 @@
         "seafileltd/seafile-md-server:13.0.28",
         "seafileltd/notification-server:13.0.29",
         "seafileltd/sdoc-server:2.0.14",
-        "mariadb:10.11.19",
+        "mariadb:10.11.20",
         "memcached:1.6.45-alpine",
-        "redis:8.10.3-alpine",
+        "redis:8.12.0-alpine",
         "seafileltd/seafile-mc:13.0.30",
         "seafileltd/thumbnail-server:13.0.29"
       ],
@@ -2062,10 +2057,10 @@
     },
     "apps/seafile-pro": {
       "archived": null,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 62,
-        "high": 1484,
+        "high": 1485,
         "images": {
           "clamav/clamav:1.5.5": {},
           "elasticsearch:8.19.25": {
@@ -2074,13 +2069,13 @@
               1
             ]
           },
-          "mariadb:10.11.19": {
+          "mariadb:10.11.20": {
             "programs": [
               1,
               25
             ]
           },
-          "redis:8.10.3-alpine": {},
+          "redis:8.12.0-alpine": {},
           "seafileltd/notification-server:13.0.29": {
             "system": [
               0,
@@ -2100,7 +2095,7 @@
             ],
             "system": [
               12,
-              758
+              759
             ]
           },
           "seafileltd/seafile-md-server:13.0.28": {
@@ -2158,8 +2153,8 @@
         "seafileltd/notification-server:13.0.29",
         "seafileltd/sdoc-server:2.0.14",
         "seafileltd/seafile-ai:13.0.10",
-        "mariadb:10.11.19",
-        "redis:8.10.3-alpine",
+        "mariadb:10.11.20",
+        "redis:8.12.0-alpine",
         "seafileltd/seafile-pro-mc:13.0.30",
         "seafileltd/seasearch:1.0.8",
         "seafileltd/thumbnail-server:13.0.29"
@@ -2178,7 +2173,7 @@
     },
     "apps/shlink": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 2,
         "high": 43,
@@ -2232,7 +2227,7 @@
     },
     "apps/stalwart": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 0,
         "high": 16,
@@ -2250,9 +2245,9 @@
       "images": [
         "stalwartlabs/stalwart:v1.1.1"
       ],
-      "last_release": "2026-11-26",
-      "newest": "v1.2.1",
-      "newest_date": "2026-11-26",
+      "last_release": "2026-11-30",
+      "newest": "v1.2.2",
+      "newest_date": "2026-11-30",
       "newest_date_source": "release",
       "pinned": "v1.1.1",
       "pinned_date": "2026-11-16",
@@ -2264,7 +2259,7 @@
     },
     "apps/threat-dragon": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 2,
         "high": 30,
@@ -2300,12 +2295,12 @@
     },
     "apps/tymeslot": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 1,
         "high": 33,
         "images": {
-          "luka1thb/tymeslot:1.51.0-slim@sha256:5ecd760d0918681a4506a230ab2d1abc1aa2d80e686b424603c6ce53ad8f73c9": {
+          "luka1thb/tymeslot:1.52.0-slim@sha256:f1ded0be4b7308f3d21a0675f82f0c26461393594966536839f37fce6275cbf4": {
             "system": [
               0,
               1
@@ -2324,17 +2319,17 @@
         },
         "unscanned": []
       },
-      "image": "luka1thb/tymeslot:1.51.0-slim@sha256:5ecd760d0918681a4506a230ab2d1abc1aa2d80e686b424603c6ce53ad8f73c9",
+      "image": "luka1thb/tymeslot:1.52.0-slim@sha256:f1ded0be4b7308f3d21a0675f82f0c26461393594966536839f37fce6275cbf4",
       "images": [
         "postgres:18.7-alpine",
-        "luka1thb/tymeslot:1.51.0-slim@sha256:5ecd760d0918681a4506a230ab2d1abc1aa2d80e686b424603c6ce53ad8f73c9"
+        "luka1thb/tymeslot:1.52.0-slim@sha256:f1ded0be4b7308f3d21a0675f82f0c26461393594966536839f37fce6275cbf4"
       ],
-      "last_release": "2026-11-27",
-      "newest": "1.51.0-slim",
-      "newest_date": "2026-11-27",
+      "last_release": "2026-11-30",
+      "newest": "1.52.0-slim",
+      "newest_date": "2026-11-30",
       "newest_date_source": "release",
-      "pinned": "1.51.0-slim",
-      "pinned_date": "2026-11-27",
+      "pinned": "1.52.0-slim",
+      "pinned_date": "2026-11-30",
       "pinned_date_source": "release",
       "quiet": false,
       "reason": null,
@@ -2343,7 +2338,7 @@
     },
     "apps/unifi": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 12,
         "high": 56,
@@ -2386,12 +2381,12 @@
     },
     "apps/vaultwarden": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 3,
         "high": 88,
         "images": {
-          "mariadb:12.3.3": {
+          "mariadb:12.3.4": {
             "programs": [
               1,
               25
@@ -2408,7 +2403,7 @@
       },
       "image": "vaultwarden/server:1.37.5",
       "images": [
-        "mariadb:12.3.3",
+        "mariadb:12.3.4",
         "vaultwarden/server:1.37.5"
       ],
       "last_release": "2026-11-01",
@@ -2425,7 +2420,7 @@
     },
     "apps/velociraptor": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 0,
         "high": 1,
@@ -2457,7 +2452,7 @@
     },
     "apps/vllm": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 5,
         "high": 137,
@@ -2493,7 +2488,7 @@
     },
     "apps/whoami": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 0,
         "high": 16,
@@ -2525,7 +2520,7 @@
     },
     "apps/wikijs": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 6,
         "high": 175,
@@ -2558,9 +2553,9 @@
         "postgres:18.7-alpine",
         "ghcr.io/requarks/wiki:3.6.0"
       ],
-      "last_release": "2026-11-23",
-      "newest": "3.6.1",
-      "newest_date": "2026-11-23",
+      "last_release": "2026-11-29",
+      "newest": "3.7.0",
+      "newest_date": "2026-11-29",
       "newest_date_source": "release",
       "pinned": "3.6.0",
       "pinned_date": "2026-11-22",
@@ -2572,7 +2567,7 @@
     },
     "apps/windmill": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 2,
         "high": 97,
@@ -2609,9 +2604,9 @@
         "postgres:18.7",
         "ghcr.io/windmill-labs/windmill:1.864.1"
       ],
-      "last_release": "2026-11-27",
-      "newest": "1.887.0",
-      "newest_date": "2026-11-27",
+      "last_release": "2026-11-30",
+      "newest": "1.893.0",
+      "newest_date": "2026-11-30",
       "newest_date_source": "release",
       "pinned": "1.864.1",
       "pinned_date": "2026-11-06",
@@ -2623,12 +2618,12 @@
     },
     "apps/wordpress": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 3,
         "high": 90,
         "images": {
-          "mariadb:12.3.3": {
+          "mariadb:12.3.4": {
             "programs": [
               1,
               25
@@ -2645,7 +2640,7 @@
       },
       "image": "wordpress:7.1.4-php8.3-apache",
       "images": [
-        "mariadb:12.3.3",
+        "mariadb:12.3.4",
         "wordpress:7.1.4-php8.3-apache"
       ],
       "last_release": null,
@@ -2662,7 +2657,7 @@
     },
     "apps/yopass": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 0,
         "high": 1,
@@ -2696,7 +2691,7 @@
     },
     "backup/borgmatic": {
       "archived": null,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 0,
         "high": 0,
@@ -2719,7 +2714,7 @@
     },
     "backup/kopia": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 2,
         "high": 57,
@@ -2755,7 +2750,7 @@
     },
     "backup/rclone-web": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 0,
         "high": 0,
@@ -2782,7 +2777,7 @@
     },
     "backup/urbackup": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 4,
         "high": 33,
@@ -2814,7 +2809,7 @@
     },
     "business/akaunting": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 4,
         "high": 182,
@@ -2825,7 +2820,7 @@
               157
             ]
           },
-          "mariadb:11.4.13": {
+          "mariadb:11.4.14": {
             "programs": [
               1,
               25
@@ -2836,7 +2831,7 @@
       },
       "image": "akaunting/akaunting:3.3.0-v@sha256:6c5e9864dfe7f2e0b7c2f0b616d6d9933f69f6ae090c546629149f96885d2dcf",
       "images": [
-        "mariadb:11.4.13",
+        "mariadb:11.4.14",
         "akaunting/akaunting:3.3.0-v@sha256:6c5e9864dfe7f2e0b7c2f0b616d6d9933f69f6ae090c546629149f96885d2dcf"
       ],
       "last_release": "2026-11-20",
@@ -2853,14 +2848,14 @@
     },
     "business/chatwoot": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
-        "critical": 1,
-        "high": 35,
+        "critical": 2,
+        "high": 36,
         "images": {
           "chatwoot/chatwoot:v4.20.1": {
             "libraries": [
-              0,
+              1,
               1
             ],
             "system": [
@@ -2875,10 +2870,10 @@
             ],
             "system": [
               0,
-              2
+              3
             ]
           },
-          "redis:8.10.3-alpine": {}
+          "redis:8.12.0-alpine": {}
         },
         "unscanned": []
       },
@@ -2886,7 +2881,7 @@
       "images": [
         "chatwoot/chatwoot:v4.20.1",
         "pgvector/pgvector:0.8.7-pg16",
-        "redis:8.10.3-alpine"
+        "redis:8.12.0-alpine"
       ],
       "last_release": "2026-11-28",
       "newest": "v4.20.2",
@@ -2902,7 +2897,7 @@
     },
     "business/documenso": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 1,
         "high": 54,
@@ -2949,10 +2944,10 @@
     },
     "business/dolibarr": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 3,
-        "high": 158,
+        "high": 159,
         "images": {
           "dolibarr/dolibarr:24.0.2": {
             "libraries": [
@@ -2961,10 +2956,10 @@
             ],
             "system": [
               2,
-              126
+              127
             ]
           },
-          "mariadb:12.3.3": {
+          "mariadb:12.3.4": {
             "programs": [
               1,
               25
@@ -2975,7 +2970,7 @@
       },
       "image": "dolibarr/dolibarr:24.0.2",
       "images": [
-        "mariadb:12.3.3",
+        "mariadb:12.3.4",
         "dolibarr/dolibarr:24.0.2"
       ],
       "last_release": "2026-11-25",
@@ -2992,7 +2987,7 @@
     },
     "business/erpnext": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 8,
         "high": 424,
@@ -3011,25 +3006,25 @@
               314
             ]
           },
-          "mariadb:11.8.9": {
+          "mariadb:11.8.10": {
             "programs": [
               1,
               25
             ]
           },
-          "redis:8.10.3-alpine": {}
+          "redis:8.12.0-alpine": {}
         },
         "unscanned": []
       },
       "image": "frappe/erpnext:v16.60.0",
       "images": [
         "frappe/erpnext:v16.60.0",
-        "mariadb:11.8.9",
-        "redis:8.10.3-alpine"
+        "mariadb:11.8.10",
+        "redis:8.12.0-alpine"
       ],
-      "last_release": "2026-11-20",
+      "last_release": "2026-11-30",
       "newest": "v16.61.0",
-      "newest_date": "2026-11-27",
+      "newest_date": "2026-11-30",
       "newest_date_source": "image",
       "pinned": "v16.60.0",
       "pinned_date": "2026-11-23",
@@ -3041,7 +3036,7 @@
     },
     "business/facturascripts": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 3,
         "high": 90,
@@ -3052,7 +3047,7 @@
               65
             ]
           },
-          "mariadb:11.4.13": {
+          "mariadb:11.4.14": {
             "programs": [
               1,
               25
@@ -3063,7 +3058,7 @@
       },
       "image": "facturascripts/facturascripts:2026.72",
       "images": [
-        "mariadb:11.4.13",
+        "mariadb:11.4.14",
         "facturascripts/facturascripts:2026.72"
       ],
       "last_release": "2021-05-18",
@@ -3080,19 +3075,15 @@
     },
     "business/invoiceninja": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
-        "critical": 4,
-        "high": 81,
+        "critical": 2,
+        "high": 34,
         "images": {
-          "invoiceninja/invoiceninja-debian:5.13.56": {
+          "invoiceninja/invoiceninja-debian:5.14.1": {
             "libraries": [
               0,
               1
-            ],
-            "system": [
-              2,
-              47
             ]
           },
           "mysql:8.4.13": {
@@ -3106,32 +3097,32 @@
             ]
           },
           "nginx:1.31.10-alpine-slim": {},
-          "redis:8.10.3-alpine": {}
+          "redis:8.12.0-alpine": {}
         },
         "unscanned": []
       },
-      "image": "invoiceninja/invoiceninja-debian:5.13.56",
+      "image": "invoiceninja/invoiceninja-debian:5.14.1",
       "images": [
-        "invoiceninja/invoiceninja-debian:5.13.56",
+        "invoiceninja/invoiceninja-debian:5.14.1",
         "nginx:1.31.10-alpine-slim",
         "mysql:8.4.13",
-        "redis:8.10.3-alpine"
+        "redis:8.12.0-alpine"
       ],
       "last_release": "2026-11-27",
       "newest": "5.14.1",
       "newest_date": "2026-11-27",
       "newest_date_source": "release",
-      "pinned": "5.13.56",
-      "pinned_date": "2026-11-20",
+      "pinned": "5.14.1",
+      "pinned_date": "2026-11-27",
       "pinned_date_source": "release",
       "quiet": false,
       "reason": null,
       "repo": "invoiceninja/dockerfiles",
-      "status": "behind"
+      "status": "current"
     },
     "business/kimai": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 1,
         "high": 59,
@@ -3142,7 +3133,7 @@
               34
             ]
           },
-          "mariadb:11.4.13": {
+          "mariadb:11.4.14": {
             "programs": [
               1,
               25
@@ -3153,12 +3144,12 @@
       },
       "image": "kimai/kimai2:2.72.1",
       "images": [
-        "mariadb:11.4.13",
+        "mariadb:11.4.14",
         "kimai/kimai2:2.72.1"
       ],
-      "last_release": "2026-11-23",
-      "newest": "2.73.0",
-      "newest_date": "2026-11-23",
+      "last_release": "2026-11-28",
+      "newest": "2.74.0",
+      "newest_date": "2026-11-28",
       "newest_date_source": "release",
       "pinned": "2.72.1",
       "pinned_date": "2026-11-20",
@@ -3170,7 +3161,7 @@
     },
     "business/leantime": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 3,
         "high": 42,
@@ -3217,7 +3208,7 @@
     },
     "business/listmonk": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 2,
         "high": 60,
@@ -3250,7 +3241,7 @@
         "postgres:18.7-alpine",
         "listmonk/listmonk:v6.2.0"
       ],
-      "last_release": "2026-11-10",
+      "last_release": "2026-11-28",
       "newest": "v6.2.0",
       "newest_date": "2026-06-26",
       "newest_date_source": "release",
@@ -3263,13 +3254,13 @@
       "status": "current"
     },
     "business/matomo": {
-      "archived": null,
-      "checked": "2026-11-28",
+      "archived": false,
+      "checked": "2026-11-30",
       "findings": {
         "critical": 3,
         "high": 91,
         "images": {
-          "mariadb:12.3.3": {
+          "mariadb:12.3.4": {
             "programs": [
               1,
               25
@@ -3286,16 +3277,16 @@
       },
       "image": "matomo:5.14.2-apache",
       "images": [
-        "mariadb:12.3.3",
+        "mariadb:12.3.4",
         "matomo:5.14.2-apache"
       ],
-      "last_release": null,
+      "last_release": "2026-11-23",
       "newest": "6.0.0-apache",
-      "newest_date": "2026-11-24",
-      "newest_date_source": "image",
+      "newest_date": "2026-11-23",
+      "newest_date_source": "release",
       "pinned": "5.14.2-apache",
-      "pinned_date": "2026-11-09",
-      "pinned_date_source": "image",
+      "pinned_date": "2026-10-22",
+      "pinned_date_source": "release",
       "quiet": false,
       "reason": null,
       "repo": "matomo-org/matomo",
@@ -3303,7 +3294,7 @@
     },
     "business/openproject": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 2,
         "high": 52,
@@ -3352,10 +3343,10 @@
     },
     "business/opensign": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 35,
-        "high": 1177,
+        "high": 1180,
         "images": {
           "mongo:8.0.38": {
             "libraries": [
@@ -3374,7 +3365,7 @@
             ],
             "system": [
               30,
-              1109
+              1110
             ]
           },
           "opensign/opensignserver:main@sha256:49819bc883aa5b0053106f2d60d49334231c723cc37c01a304a9322e46bfc06f": {
@@ -3384,7 +3375,7 @@
             ],
             "system": [
               30,
-              1097
+              1100
             ]
           }
         },
@@ -3396,12 +3387,12 @@
         "opensign/opensignserver:main@sha256:49819bc883aa5b0053106f2d60d49334231c723cc37c01a304a9322e46bfc06f",
         "opensign/opensign:main@sha256:093910c698c135e272a794ec1df81324c584b0c1011bb95da0c04ff22adb45ac"
       ],
-      "last_release": "2026-11-20",
+      "last_release": "2026-11-28",
       "newest": null,
       "newest_date": null,
       "newest_date_source": null,
       "pinned": "main",
-      "pinned_date": "2026-11-20",
+      "pinned_date": "2026-11-28",
       "pinned_date_source": "image",
       "quiet": false,
       "reason": "`main` carries no comparable version",
@@ -3410,7 +3401,7 @@
     },
     "business/plane": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 2,
         "high": 128,
@@ -3498,7 +3489,7 @@
     },
     "business/plausible": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 1,
         "high": 58,
@@ -3543,7 +3534,7 @@
     },
     "business/solidinvoice": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 0,
         "high": 2,
@@ -3575,7 +3566,7 @@
     },
     "business/twenty": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 1,
         "high": 72,
@@ -3590,7 +3581,7 @@
               1
             ]
           },
-          "redis:8.10.3-alpine": {},
+          "redis:8.12.0-alpine": {},
           "twentycrm/twenty:v2.56.1": {
             "libraries": [
               0,
@@ -3608,7 +3599,7 @@
       "images": [
         "twentycrm/twenty:v2.56.1",
         "postgres:16.16",
-        "redis:8.10.3-alpine"
+        "redis:8.12.0-alpine"
       ],
       "last_release": "2026-11-27",
       "newest": "v2.65.1",
@@ -3624,7 +3615,7 @@
     },
     "business/vikunja": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 1,
         "high": 32,
@@ -3660,10 +3651,10 @@
     },
     "business/zammad": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
-        "critical": 1,
-        "high": 60,
+        "critical": 2,
+        "high": 64,
         "images": {
           "docker.elastic.co/elasticsearch/elasticsearch:9.5.6": {
             "libraries": [
@@ -3673,6 +3664,16 @@
             "system": [
               0,
               23
+            ]
+          },
+          "ghcr.io/zammad/zammad:7.2.3-0017": {
+            "libraries": [
+              1,
+              4
+            ],
+            "system": [
+              0,
+              15
             ]
           },
           "memcached:1.6.45": {
@@ -3691,23 +3692,21 @@
               7
             ]
           },
-          "redis:8.10.3-alpine": {}
+          "redis:8.12.0-alpine": {}
         },
-        "unscanned": [
-          "ghcr.io/zammad/zammad:7.2.3-0017"
-        ]
+        "unscanned": []
       },
       "image": "ghcr.io/zammad/zammad:7.2.3-0017",
       "images": [
         "ghcr.io/zammad/zammad:7.2.3-0017",
         "postgres:18.7-alpine",
-        "redis:8.10.3-alpine",
+        "redis:8.12.0-alpine",
         "memcached:1.6.45",
         "docker.elastic.co/elasticsearch/elasticsearch:9.5.6"
       ],
       "last_release": null,
-      "newest": "7.3.0-0011",
-      "newest_date": "2026-11-27",
+      "newest": "7.3.0-0015",
+      "newest_date": "2026-11-30",
       "newest_date_source": "image",
       "pinned": "7.2.3-0017",
       "pinned_date": "2026-11-20",
@@ -3719,7 +3718,7 @@
     },
     "core/acme-certs": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 0,
         "high": 7,
@@ -3751,7 +3750,7 @@
     },
     "core/authelia": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 1,
         "high": 33,
@@ -3772,14 +3771,14 @@
               7
             ]
           },
-          "redis:8.10.3-alpine": {}
+          "redis:8.12.0-alpine": {}
         },
         "unscanned": []
       },
       "image": "authelia/authelia:4.39.28",
       "images": [
         "postgres:18.7-alpine",
-        "redis:8.10.3-alpine",
+        "redis:8.12.0-alpine",
         "authelia/authelia:4.39.28"
       ],
       "last_release": "2026-09-17",
@@ -3796,7 +3795,7 @@
     },
     "core/authentik": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 2,
         "high": 111,
@@ -3822,7 +3821,7 @@
               7
             ]
           },
-          "redis:8.10.3-alpine": {}
+          "redis:8.12.0-alpine": {}
         },
         "unscanned": []
       },
@@ -3830,7 +3829,7 @@
       "images": [
         "alpine:3.24.3",
         "postgres:18.7-alpine",
-        "redis:8.10.3-alpine",
+        "redis:8.12.0-alpine",
         "ghcr.io/goauthentik/server:2026.8.5"
       ],
       "last_release": "2026-11-25",
@@ -3847,7 +3846,7 @@
     },
     "core/crowdsec": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 0,
         "high": 10,
@@ -3883,7 +3882,7 @@
     },
     "core/dnsmasq": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 0,
         "high": 0,
@@ -3910,10 +3909,10 @@
     },
     "core/dockhand": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 1,
-        "high": 39,
+        "high": 32,
         "images": {
           "fnsys/dockhand:v1.0.60": {},
           "postgres:16.16-alpine": {
@@ -3926,18 +3925,13 @@
               7
             ]
           },
-          "tecnativa/docker-socket-proxy:v0.5.0": {
-            "system": [
-              0,
-              7
-            ]
-          }
+          "tecnativa/docker-socket-proxy:3.4@sha256:027f9fa5ee70be5836eeaa10ce889d7a83f34a8db16a7f412818b92997e0beab": {}
         },
         "unscanned": []
       },
       "image": "fnsys/dockhand:v1.0.60",
       "images": [
-        "tecnativa/docker-socket-proxy:v0.5.0",
+        "tecnativa/docker-socket-proxy:3.4@sha256:027f9fa5ee70be5836eeaa10ce889d7a83f34a8db16a7f412818b92997e0beab",
         "postgres:16.16-alpine",
         "fnsys/dockhand:v1.0.60"
       ],
@@ -3955,7 +3949,7 @@
     },
     "core/hawser": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 0,
         "high": 1,
@@ -3987,7 +3981,7 @@
     },
     "core/headscale": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 0,
         "high": 4,
@@ -4023,7 +4017,7 @@
     },
     "core/host-watchdog": {
       "archived": null,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 0,
         "high": 0,
@@ -4046,7 +4040,7 @@
     },
     "core/infisical": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 1,
         "high": 49,
@@ -4096,7 +4090,7 @@
     },
     "core/jumpserver": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 5,
         "high": 154,
@@ -4136,7 +4130,7 @@
     },
     "core/keycloak": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 1,
         "high": 33,
@@ -4179,7 +4173,7 @@
     },
     "core/orion-belt": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 1,
         "high": 32,
@@ -4203,9 +4197,9 @@
         "postgres:16.16-alpine",
         "ghcr.io/orion-belt-dev/orion-belt-server:1.5.0"
       ],
-      "last_release": "2026-11-15",
-      "newest": "1.5.0",
-      "newest_date": "2026-11-15",
+      "last_release": "2026-11-29",
+      "newest": "1.6.0",
+      "newest_date": "2026-11-29",
       "newest_date_source": "release",
       "pinned": "1.5.0",
       "pinned_date": "2026-11-15",
@@ -4213,11 +4207,11 @@
       "quiet": false,
       "reason": null,
       "repo": "orion-belt-dev/orion-belt",
-      "status": "current"
+      "status": "behind"
     },
     "core/portainer": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 0,
         "high": 7,
@@ -4251,7 +4245,7 @@
     },
     "core/portainer-agent": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 0,
         "high": 7,
@@ -4283,7 +4277,7 @@
     },
     "core/shellhub": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 1,
         "high": 26,
@@ -4325,7 +4319,7 @@
     },
     "core/step-ca": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 4,
         "high": 70,
@@ -4361,7 +4355,7 @@
     },
     "core/teleport": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 0,
         "high": 3,
@@ -4397,24 +4391,19 @@
     },
     "core/traefik": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 0,
-        "high": 7,
+        "high": 0,
         "images": {
-          "tecnativa/docker-socket-proxy:v0.5.0": {
-            "system": [
-              0,
-              7
-            ]
-          },
+          "tecnativa/docker-socket-proxy:3.4@sha256:027f9fa5ee70be5836eeaa10ce889d7a83f34a8db16a7f412818b92997e0beab": {},
           "traefik:v3.8.0": {}
         },
         "unscanned": []
       },
       "image": "traefik:v3.8.0",
       "images": [
-        "tecnativa/docker-socket-proxy:v0.5.0",
+        "tecnativa/docker-socket-proxy:3.4@sha256:027f9fa5ee70be5836eeaa10ce889d7a83f34a8db16a7f412818b92997e0beab",
         "traefik:v3.8.0"
       ],
       "last_release": "2026-11-23",
@@ -4431,7 +4420,7 @@
     },
     "core/warpgate": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 0,
         "high": 1,
@@ -4449,9 +4438,9 @@
       "images": [
         "ghcr.io/warp-tech/warpgate:0.30.6"
       ],
-      "last_release": "2026-11-19",
-      "newest": "0.30.6",
-      "newest_date": "2026-11-19",
+      "last_release": "2026-11-30",
+      "newest": "0.31.0",
+      "newest_date": "2026-11-30",
       "newest_date_source": "release",
       "pinned": "0.30.6",
       "pinned_date": "2026-11-19",
@@ -4459,11 +4448,11 @@
       "quiet": false,
       "reason": null,
       "repo": "warp-tech/warpgate",
-      "status": "current"
+      "status": "behind"
     },
     "core/zot": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 0,
         "high": 2,
@@ -4495,10 +4484,10 @@
     },
     "monitoring/beszel": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 0,
-        "high": 8,
+        "high": 1,
         "images": {
           "henrygd/beszel-agent:0.21.1": {
             "programs": [
@@ -4512,19 +4501,14 @@
               1
             ]
           },
-          "tecnativa/docker-socket-proxy:v0.5.0": {
-            "system": [
-              0,
-              7
-            ]
-          }
+          "tecnativa/docker-socket-proxy:3.4@sha256:027f9fa5ee70be5836eeaa10ce889d7a83f34a8db16a7f412818b92997e0beab": {}
         },
         "unscanned": []
       },
       "image": "henrygd/beszel:0.21.1",
       "images": [
         "henrygd/beszel:0.21.1",
-        "tecnativa/docker-socket-proxy:v0.5.0",
+        "tecnativa/docker-socket-proxy:3.4@sha256:027f9fa5ee70be5836eeaa10ce889d7a83f34a8db16a7f412818b92997e0beab",
         "henrygd/beszel-agent:0.21.1"
       ],
       "last_release": "2026-11-12",
@@ -4541,10 +4525,10 @@
     },
     "monitoring/beszel-agent": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 0,
-        "high": 8,
+        "high": 1,
         "images": {
           "henrygd/beszel-agent:0.21.1": {
             "programs": [
@@ -4552,18 +4536,13 @@
               1
             ]
           },
-          "tecnativa/docker-socket-proxy:v0.5.0": {
-            "system": [
-              0,
-              7
-            ]
-          }
+          "tecnativa/docker-socket-proxy:3.4@sha256:027f9fa5ee70be5836eeaa10ce889d7a83f34a8db16a7f412818b92997e0beab": {}
         },
         "unscanned": []
       },
       "image": "henrygd/beszel-agent:0.21.1",
       "images": [
-        "tecnativa/docker-socket-proxy:v0.5.0",
+        "tecnativa/docker-socket-proxy:3.4@sha256:027f9fa5ee70be5836eeaa10ce889d7a83f34a8db16a7f412818b92997e0beab",
         "henrygd/beszel-agent:0.21.1"
       ],
       "last_release": "2026-11-12",
@@ -4580,10 +4559,10 @@
     },
     "monitoring/changedetection": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 1,
-        "high": 8,
+        "high": 9,
         "images": {
           "ghcr.io/dgtlmoon/changedetection.io:0.70.2": {
             "libraries": [
@@ -4592,7 +4571,7 @@
             ],
             "system": [
               0,
-              2
+              3
             ]
           }
         },
@@ -4602,9 +4581,9 @@
       "images": [
         "ghcr.io/dgtlmoon/changedetection.io:0.70.2"
       ],
-      "last_release": "2026-11-19",
-      "newest": "0.70.4",
-      "newest_date": "2026-11-19",
+      "last_release": "2026-11-30",
+      "newest": "0.71.1",
+      "newest_date": "2026-11-30",
       "newest_date_source": "release",
       "pinned": "0.70.2",
       "pinned_date": "2026-11-05",
@@ -4616,10 +4595,10 @@
     },
     "monitoring/checkmate": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 4,
-        "high": 54,
+        "high": 55,
         "images": {
           "ghcr.io/bluewave-labs/checkmate:v3.13.1": {
             "libraries": [
@@ -4632,7 +4611,7 @@
             ],
             "system": [
               0,
-              3
+              4
             ]
           },
           "mongo:8.0.38": {
@@ -4667,14 +4646,14 @@
     },
     "monitoring/ciao": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
-        "critical": 5,
+        "critical": 6,
         "high": 28,
         "images": {
           "brotandgames/ciao:1.12.0": {
             "libraries": [
-              2,
+              3,
               12
             ],
             "system": [
@@ -4703,7 +4682,7 @@
     },
     "monitoring/gatus": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 0,
         "high": 5,
@@ -4735,7 +4714,7 @@
     },
     "monitoring/gotify": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 2,
         "high": 31,
@@ -4767,7 +4746,7 @@
     },
     "monitoring/grafana-prometheus": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 0,
         "high": 7,
@@ -4811,7 +4790,7 @@
     },
     "monitoring/healthchecks": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 2,
         "high": 69,
@@ -4847,7 +4826,7 @@
     },
     "monitoring/langfuse": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 1,
         "high": 29,
@@ -4876,7 +4855,7 @@
               1
             ]
           },
-          "redis:8.10.3-alpine": {}
+          "redis:8.12.0-alpine": {}
         },
         "unscanned": []
       },
@@ -4886,12 +4865,12 @@
         "docker.langfuse.com/langfuse/langfuse-worker:4.83.0",
         "postgres:18.7",
         "clickhouse/clickhouse-server:26.10.3.7",
-        "redis:8.10.3-alpine",
+        "redis:8.12.0-alpine",
         "pgsty/silo:RELEASE.2026-11-12T00-00-00Z"
       ],
-      "last_release": "2026-11-26",
-      "newest": "4.88.0",
-      "newest_date": "2026-11-26",
+      "last_release": "2026-11-30",
+      "newest": "4.90.0",
+      "newest_date": "2026-11-30",
       "newest_date_source": "release",
       "pinned": "4.83.0",
       "pinned_date": "2026-11-19",
@@ -4903,7 +4882,7 @@
     },
     "monitoring/ntfy": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 0,
         "high": 0,
@@ -4930,7 +4909,7 @@
     },
     "monitoring/scrutiny": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 0,
         "high": 66,
@@ -4952,7 +4931,7 @@
             ],
             "system": [
               0,
-              2
+              3
             ]
           }
         },
@@ -4980,10 +4959,10 @@
     },
     "monitoring/uptime-kuma": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 8,
-        "high": 383,
+        "high": 387,
         "images": {
           "louislam/uptime-kuma:2.5.12": {
             "libraries": [
@@ -4996,7 +4975,7 @@
             ],
             "system": [
               2,
-              314
+              318
             ]
           }
         },
@@ -5020,7 +4999,7 @@
     },
     "monitoring/zabbix": {
       "archived": false,
-      "checked": "2026-11-28",
+      "checked": "2026-11-30",
       "findings": {
         "critical": 9,
         "high": 96,

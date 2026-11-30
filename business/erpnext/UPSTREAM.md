@@ -24,7 +24,7 @@ AGPL-3.0. The Frappe framework underneath is MIT.
 
 - `frappe/erpnext:v16.60.0` — one image for every role, published for amd64 and
   arm64. Upstream's compose pins `platform: linux/amd64`; this stack does not.
-- `mariadb:11.8.9` (upstream's compose pin) and `redis:8.10.3-alpine` (upstream pins `8.6-alpine`).
+- `mariadb:11.8.10` (upstream's compose uses `mariadb:11.8`) and `redis:8.12.0-alpine` (upstream pins `8.6-alpine`).
 - frappe_docker's `compose.yaml` with `overrides/compose.mariadb.yaml` and
   `overrides/compose.redis.yaml`: the same ten services.
 
@@ -260,6 +260,12 @@ documents, stock and reports; email; PDF printing (measured on 2026-11-15, above
   change. Sources: https://github.com/redis/redis/releases/tag/8.10.0,
   https://github.com/redis/redis/releases/tag/8.10.3,
   https://github.com/frappe/frappe_docker/blob/main/overrides/compose.redis.yaml
+- Moved `redis` to `8.12.0-alpine` on 2026-11-30 (released 2026-11-22), a new minor of
+  the same major. The release notes list new commands, more compact encodings and bug
+  fixes, and no breaking change. Redis does not load data files written by a newer
+  version, so a rollback needs the backup of the Redis data. 8.12.0 read an 8.10.3 data
+  directory unchanged: several key types, a TTL, RDB and AOF. Source:
+  https://github.com/redis/redis/releases/tag/8.12.0
 
 ## Upgrade checklist
 

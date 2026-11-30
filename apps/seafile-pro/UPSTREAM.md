@@ -213,6 +213,12 @@ If you need Elasticsearch instead of SeaSearch:
   https://github.com/redis/redis/releases/tag/8.10.3,
   https://github.com/redis/docker-library-redis/blob/release/8.10/alpine/docker-entrypoint.sh,
   https://manual.seafile.com/latest/setup/setup_ce_by_docker/
+- Moved `redis` to `8.12.0-alpine` on 2026-11-30 (released 2026-11-22), a new minor of
+  the same major. The release notes list new commands, more compact encodings and bug
+  fixes, and no breaking change. Redis does not load data files written by a newer
+  version, so a rollback needs the backup of the Redis data. 8.12.0 read an 8.10.3 data
+  directory unchanged: several key types, a TTL, RDB and AOF. Source:
+  https://github.com/redis/redis/releases/tag/8.12.0
 - Moved to `13.0.30` on 2026-11-26 (released 2026-11-20), with SeaDoc `2.0.14`
   (2026-11-20). A security release, without an upgrade step or SQL change
   (changelog: https://plus.seafile.com/wiki/publish/seafile-wiki/5L80/, security list:
@@ -242,10 +248,9 @@ If you need Elasticsearch instead of SeaSearch:
   release is no longer marked beta.
 - **MariaDB 10.11 stays.** It is the line Seafile 13 and 14 ship in their own compose
   files, and it is supported until 2028-02-16 (https://mariadb.org/about/#maintenance-policy).
-  10.11.20 (2026-11-16, 13 CVEs, highest CVSS 7.5) is released but not on Docker Hub;
-  `10.11.19` was rebuilt there on 2026-11-20 — that rebuild is the update Dockhand and
-  similar tools report, a new digest of the same tag, not a new version. A
-  `docker compose pull` takes it. Move the pin when the `10.11.20` tag appears. A
+  The pin moved to `10.11.20` on 2026-11-30 (released 2026-11-16, on Docker Hub since
+  2026-11-28): 13 CVEs, highest CVSS 7.5. Seafile CE 13.0.30 was run with
+  the same MariaDB and Redis tags on existing data; Pro itself was not. A
   move to 11.8 LTS is possible but neither named nor excluded by Seafile; it would
   be its own step with a dump, as `README.md` → *Backup* describes.
 - ClamAV moved to `1.5.5` on 2026-11-26 (released 2026-11-18,
