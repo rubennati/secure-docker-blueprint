@@ -938,39 +938,46 @@ static configuration. `validate.sh` afterwards refuses a rendered list that
 differs from the file — the weekly workflow changes the file, the host has to
 render again.
 
-**Not verified on a host** — kept open, never marked passed here:
+**Host verification.** The `cloudflare` mode passed on a dual-stack host
+behind Cloudflare on 2026-11-04, with the rendered `proxied` ruleset of
+[`docs/host-firewall.md`](docs/host-firewall.md) loaded
+([`docs/architecture.md`](../../docs/architecture.md#x4--the-proxied-profile-tested),
+row X4 of [`docs/host-verification-ingress.md`](../../docs/host-verification-ingress.md)).
+Check by check:
 
-1. The address at every hop through Cloudflare, IPv4 and IPv6: `whoami` behind
-   `access-public`, the access log's `ClientHost` (last element), the bouncer's
-   compared address (a manual decision answered `403`), Vaultwarden's lockout
-   address. Measured in `none` mode: `whoami` behind
-   `access-public` through Cloudflare over IPv4 and IPv6 answered 200 with
-   `X-Real-Ip` the edge and `CF-Connecting-IP` the client; the `cloudflare` mode
-   is not.
+1. The address at every hop through Cloudflare, IPv4 and IPv6 — **measured**:
+   the application's `X-Forwarded-For` reads `<client>, <edge>`, the access
+   log's `ClientHost` and CrowdSec see the client on both families, and a
+   CrowdSec ban through Cloudflare answered `403` on both. Vaultwarden's lockout
+   address: open.
 2. A closed route refusing a proxied request over IPv4 and over IPv6, with
-   `proxy-public` dual-stack and with it IPv4-only.
-3. Forged `CF-Connecting-IP` and `X-Forwarded-For` from a direct client in both
-   modes, with the origin firewall in place and absent.
+   `proxy-public` dual-stack and with it IPv4-only — open.
+3. Forged headers from a direct client — **in part**: in `none` mode a forged
+   `X-Forwarded-For` and `X-Real-Ip` from outside changed nothing (A7); in
+   `cloudflare` mode one from a tailnet client was ignored, and one sent through
+   Cloudflare travelled in the chain while CrowdSec's parser and the bouncer took
+   the real client. A forged `CF-Connecting-IP`, and the `cloudflare` mode
+   without the origin firewall: open.
 4. A Worker subrequest and a second zone pointing at the origin — what arrives,
-   what the bouncer compares, whether `Host` can be made to match a router.
-5. The forward-hook table above on a running Docker host: Traefik unreachable
-   from a non-Cloudflare address, reachable from the VPN, the CrowdSec tables
-   intact after the reload.
-6. `scripts/host-files.sh check` and `overview.sh --host` on a `none`-mode
-   host.
-7. The parser version on the host carries the last-element split
-   (`traefik-logs` from the hub).
+   what the bouncer compares, whether `Host` can be made to match a router —
+   open.
+5. The origin firewall on a running Docker host — **measured** with the
+   rendered ruleset, not the hand-written table above: direct 80/443 from
+   outside dropped on both families, the tailnet path unchanged, applied with
+   `systemctl reload nftables`. The CrowdSec tables after the reload: open — the
+   firewall bouncer was not installed (F1).
+6. `scripts/host-files.sh check` on a `none`-mode host — **measured**
+   (`identical`, F9). `overview.sh --host` there: open.
+7. The parser on the host takes the last element of `X-Forwarded-For` —
+   **measured** (`cscli explain`).
 8. A direct IPv6 client from the Internet, on a host with a global IPv6
-   address and the table installed — refused on an IPv4-only `proxy-public`,
-   evaluated as its own address after the dual-stack overlay. Both were measured
-   without the table, with a client in a network namespace on a test host.
+   address — **in part**: with the dual-stack overlay it is evaluated as its own
+   address (A7, and with the ruleset loaded F6). Refused on an IPv4-only
+   `proxy-public` with the table installed: open.
 9. The address a WARP client arrives from, inside or outside the published
-   ranges, and what the bouncer compares for it.
+   ranges, and what the bouncer compares for it — open.
 10. The migration guard on a real pre-switch host: `render.sh` with the switch
-    absent over the installed `config/traefik.yml` from a v0.9.x release.
-
-These checks follow the shape of `docs/host-verification-phase-2.md`; a plan of
-their own is still to be written.
+    absent over the installed `config/traefik.yml` from a v0.9.x release — open.
 
 ## Incident Quickmoves
 
