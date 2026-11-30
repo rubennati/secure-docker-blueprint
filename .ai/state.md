@@ -2,14 +2,14 @@
 
 > If this file conflicts with git (branch, commits, tags), trust git.
 
-**Last updated:** 2026-11-26
+**Last updated:** 2026-11-30
 
-- **Phase:** pre-1.0. Latest tag `v0.9.10` (2026-11-26), which is where `main`
-  stands; what `dev` carries beyond it is `git rev-list --count v0.9.10..dev`, and
+- **Phase:** pre-1.0. Latest tag `v0.9.11` (2026-11-30), which is where `main`
+  stands; what `dev` carries beyond it is `git rev-list --count v0.9.11..dev`, and
   it is not repeated here. Work happens on a
   short-lived branch and reaches `dev` through a pull request; `dev` reaches
   `main` the same way. Both branches reject a direct push.
-- **Last completed:** the security releases of November 2026, released as v0.9.10 — see
+- **Last completed:** security fixes for the stacks in use, released as v0.9.11 — see
   `CHANGELOG.md`. Actionable items are GitHub Issues; [`tasks.md`](tasks.md) holds
   only what no issue owns.
 - **Earlier:** the stabilization programme (PRs #115, #119, #124, #125, #126, then
@@ -104,6 +104,12 @@
   and PostgreSQL, Valkey, MongoDB, Silo and Elasticsearch at their security
   releases, each upgraded on data locally; no host run. Not moved: MariaDB (tags
   not on Docker Hub) and LibrePhotos' PostgreSQL (no `pgautoupgrade` 18.7).
+- **Released: v0.9.11 (2026-11-30) — security fixes for the stacks in use.** Seafile,
+  ClamAV, Tika, Immich, ntfy and MariaDB at releases that fix security issues;
+  Traefik v3.8.0 with bouncer plugin v1.8.2; docker-socket-proxy 3.4; Redis 8.12.0;
+  Immich's database image on PostgreSQL 18. `docs/in-use.md` names the stacks in use;
+  no host run. Pins now move in a monthly maintenance round (DEC-083); the first
+  cut-off is 2026-12-07. The weekly run is the only regular image scan (DEC-081).
 - **Current milestone:** v0.10.0 — Measured resource limits. Whether
   it stays a release is open (D4 in the audit): the measurement needs the same
   host session as the verification backlog.

@@ -8,16 +8,36 @@ See also: [ROADMAP.md](ROADMAP.md) for what is coming next, and per-app CHANGELO
 
 ## [Unreleased]
 
-The stacks that run on real hosts move to their newest stable releases, each
-upgraded on existing data with its local compose file. They are now listed in
-`docs/in-use.md`, and no release is tagged until each of them has been checked.
-The host baseline decides how Docker's own packages are updated, and adds
-`live-restore` and an update runbook. No host run is part of this change.
+## [0.9.11] — 2026-11-30 — Security fixes for the stacks in use
 
-### Upgrading a host from v0.9.9
+The stacks that run on real hosts move to current releases, most of them with
+security fixes. MariaDB, Redis and docker-socket-proxy move in every stack that pins
+them. `docs/in-use.md` lists the stacks in use, with the state of each on 2026-11-30.
+Each stack's `UPSTREAM.md` has the details and the tests.
 
-Read v0.9.10's notes as well: a v0.9.9 host skipped them. Back up each database
-before an application move. In this order:
+The upgrades ran in a lab on existing data, with these limits:
+
+- Hawser: only the release notes were read.
+- Seafile Pro: tested with the Community Edition image of the same release.
+- ERPNext, the only stack on MariaDB 11.8: only the database was tested.
+- MariaDB and Redis: only the applications named in their entries below were run.
+- CrowdSec bouncer in `cloudflare` mode: the trusted sender was a lab address, not
+  Cloudflare.
+- Tymeslot with the production compose file, and Dockhand on the new socket proxy:
+  new installations only.
+
+No host run is part of this release; `Last verified` dates are unchanged.
+
+### Upgrading a host
+
+From v0.9.10, take the steps below; step 3 and the key move in step 2 are done. From
+v0.9.9, read v0.9.10's notes as well and take every step.
+
+An existing host keeps its `.env`: a new tag takes effect only once it is written
+there. Where a step names a tag, set it, then run
+`docker compose pull && docker compose up -d` unless the step says otherwise. Back up
+each database before an application or database move. A stack not named here takes
+its new tags from its `.env.example`. In this order:
 
 1. **The Docker host.** Add `"live-restore": true` to `/etc/docker/daemon.json`, then
    run `systemctl reload docker`; no container restarts. Take Docker's repository out
@@ -26,256 +46,152 @@ before an application move. In this order:
    along with the Docker and Tailscale updates still pending. Bring the Engine to the
    same release as the other hosts in a maintenance window
    (`docs/host-baseline.md`, *Updating Docker on a host*).
-2. **Traefik** to `v3.8.0`. If the CrowdSec bouncer is on, move its key first:
-   v0.9.10, *The CrowdSec bouncer key*, and set
-   `CROWDSEC_BOUNCER_PLUGIN_VERSION=v1.8.2`. Set `TRAEFIK_IMAGE=traefik:v3.8.0` and
+2. **Traefik.** From v0.9.9 with the CrowdSec bouncer on, move its key first:
+   v0.9.10, *The CrowdSec bouncer key*. Then set `TRAEFIK_IMAGE=traefik:v3.8.0` and
    `SOCKET_PROXY_IMAGE=tecnativa/docker-socket-proxy:3.4@sha256:027f9fa5ee70be5836eeaa10ce889d7a83f34a8db16a7f412818b92997e0beab`.
-   Run `render.sh` and `validate.sh`, then
-   `docker compose pull && docker compose up -d`. Every router is down for the few
-   seconds of the restart. From v1.8.2 a rejected AppSec key no longer blocks
-   requests, so with AppSec on, check it once afterwards: on a route that opens for
-   you, `/.env` must answer `403`. Repeated matches can ban your address.
-3. **Every stack with a PostgreSQL pin** moved in v0.9.10. After the restart run
-   `docker compose exec <db> reindexdb -U <user> --all --concurrently`. Here that
-   means Dockhand (16.16), Paperless-ngx (18.7) and Immich (step 9).
+   With the bouncer on, also set `CROWDSEC_BOUNCER_PLUGIN_VERSION=v1.8.2`. Run
+   `render.sh` and `validate.sh`, then `docker compose pull && docker compose up -d`.
+   Every router is down for the few seconds of the restart. From v1.8.2 a rejected
+   AppSec key no longer blocks requests, so with AppSec on, check it once afterwards:
+   on a route that opens for you, `/.env` must answer `403`. Repeated matches can ban
+   your address.
+3. **PostgreSQL, from v0.9.9 only.** Every stack whose PostgreSQL pin moved in
+   v0.9.10 takes the new `DB_TAG`. After the restart run
+   `docker compose exec <db> reindexdb -U <user> --all --concurrently`. Of the stacks
+   in use these are Dockhand (`16.16-alpine`), Paperless-ngx (`18.7`) and Tymeslot
+   (`18.7-alpine`). Immich has its own step 9.
 4. **Dockhand.** If authentication is still off, turn it on first (README,
    *Authentication*): `/api/auth/session` must answer `"authEnabled":true`. Then set
-   `APP_TAG=v1.0.60` and `SOCKET_PROXY_TAG` to the value in `.env.example`, and run
-   `docker compose pull && docker compose up -d`; the
-   container is recreated with `ORIGIN`.
+   `APP_TAG=v1.0.60` and
+   `SOCKET_PROXY_TAG=3.4@sha256:027f9fa5ee70be5836eeaa10ce889d7a83f34a8db16a7f412818b92997e0beab`;
+   the container is recreated with `ORIGIN`.
 5. **Gatus.** Values in `.env` never reached the container. Write the alert tokens
    and webhook URLs into `config/config.yaml` itself, then `chmod 600` it.
-6. **Seafile Pro.** `app-internal` becomes internal, so Compose has to recreate the
-   network. Run `docker compose down`, then `docker compose up -d`, not a bare
-   `up -d`.
-7. **Paperless-ngx 3.5.1.** Take the new compose file together with the tag: 3.5
-   refuses the old healthcheck's request, and the container turns unhealthy. A
-   second hostname goes into `PAPERLESS_ALLOWED_HOSTS`. Tika 3.4 refuses an Office
-   file over 50 MiB; to keep larger ones, set `TIKA_MAX_ATTACHMENT_BYTES` in `.env`
-   and run `docker compose up -d --force-recreate tika`.
-8. **Tymeslot 1.52.0.** Set `APP_TAG` to the value in `.env.example`. Behind a CDN,
-   set `TRUSTED_PROXIES` to its ranges.
-   Payments (off by default) need the Stripe Connect settings of 1.43.
-9. **Immich v3.4.2.** Set `APP_TAG` and `REDIS_TAG`, pull and run `up -d`. The
-   database stays on PostgreSQL 14 until it moves: first set `DB_TAG` to the 14.25
-   digest,
+6. **Seafile Pro.** Set `APP_TAG=13.0.30`, `SEADOC_TAG=2.0.14` and
+   `CLAMAV_TAG=1.5.5`. `app-internal` becomes internal, so Compose has to recreate the
+   network. Run `docker compose pull`, `docker compose down`, then
+   `docker compose up -d`, not a bare `up -d`.
+7. **Paperless-ngx.** Set `APP_TAG=3.5.1` and `TIKA_TAG=3.4.0.0`, and take the new
+   compose file together with them: 3.5 refuses the old healthcheck's request, and the
+   container turns unhealthy. A second hostname goes into `PAPERLESS_ALLOWED_HOSTS`.
+   Tika 3.4 refuses an Office file over 50 MiB; to keep larger ones, set
+   `TIKA_MAX_ATTACHMENT_BYTES` in `.env` and run
+   `docker compose up -d --force-recreate tika`.
+8. **Tymeslot.** Set `APP_TAG` to the 1.52.0 value of `.env.example`, digest
+   included. Behind a CDN, set `TRUSTED_PROXIES` to its ranges. Payments (off by
+   default) need the Stripe Connect settings of 1.43.
+9. **Immich.** Set `APP_TAG=v3.4.2` and `REDIS_TAG=9.2.1`. The database stays on
+   PostgreSQL 14 until it moves: first set `DB_TAG` to the 14.25 digest,
    `14-vectorchord1.1.1@sha256:a363c71004f469d61b049703935da4725f90db793ba2efa7e451e6313f0e8dac`,
-   and reindex as in step 3, then move to 18 by the README's *Upgrading
+   and reindex with the command of step 3, then move to 18 by the README's *Upgrading
    PostgreSQL* — a dump and restore, not a tag change. Do not put the 18 digest into
    `.env` without that procedure: the database will not start.
-10. **Invoice Ninja 5.14.1.** Back up the database: three migrations run. Set
-    `APP_TAG=5.14.1` and `REDIS_TAG=8.12.0-alpine`, then run
-    `docker compose pull && docker compose up -d`.
+10. **Invoice Ninja.** Back up the database: three migrations run. Set
+    `APP_TAG=5.14.1` and `REDIS_TAG=8.12.0-alpine`.
 11. **MariaDB and Redis.** Back up both first; Redis does not load files written by a
-    newer version, so the way back needs that backup. Set the database tag to
-    `12.3.4`, `11.8.10`, `11.4.14` or `10.11.20`, within the line the stack already
-    runs, and Redis to `8.12.0-alpine`. The variables are `DB_TAG` and `REDIS_TAG`;
-    Seafile (Community Edition) uses `DB_IMAGE` and `REDIS_IMAGE`. Then run
-    `docker compose pull && docker compose up -d`.
-12. **Hawser, ntfy, Seafile, Vaultwarden, Photoprism.** Set the tags from
-    `.env.example`, step 11's among them, and run
-    `docker compose pull && docker compose up -d`.
+    newer version, so the way back needs that backup. Stay on the MariaDB line the
+    stack already runs: `12.3.4`, `11.8.10`, `11.4.14` or `10.11.20`. Redis goes to
+    `8.12.0-alpine`. The variables are `DB_TAG` and `REDIS_TAG`; Seafile (Community
+    Edition) uses `DB_IMAGE` and `REDIS_IMAGE`. The stacks in use:
+    - Vaultwarden and Photoprism: `DB_TAG=12.3.4`. Their application tags stay.
+    - Seafile: `DB_IMAGE=mariadb:10.11.20` and `REDIS_IMAGE=redis:8.12.0-alpine`.
+    - Seafile Pro: `DB_TAG=10.11.20` and `REDIS_TAG=8.12.0-alpine`.
+    - Paperless-ngx: `REDIS_TAG=8.12.0-alpine`.
+12. **Seafile, ntfy, Hawser.** For Seafile set
+    `APP_IMAGE=seafileltd/seafile-mc:13.0.30` and
+    `SEADOC_IMAGE=seafileltd/sdoc-server:2.0.14`, for ntfy `APP_TAG=v2.38.3`, for
+    Hawser `APP_TAG=0.2.54`.
 
 CrowdSec, dnsmasq, OnlyOffice and whoami have no new release.
 
 ### Security
 
-- **MariaDB `12.3.4`, `11.8.10`, `11.4.14` and `10.11.20`** (17 stacks). 13 CVEs,
-  three of them HIGH, the highest CVSS 7.5.
-  - In each line the server started on the previous release's data and needed no
-    upgrade. 20,000 rows kept their checksum, and `mariadb-check` found nothing.
-  - Vaultwarden, Photoprism, Seafile (Community Edition) and Kimai were upgraded as
-    applications. 11.8, which only ERPNext uses, was tested on the database alone.
-- **CrowdSec bouncer plugin `v1.8.2`** (`core/traefik`, `core/crowdsec`). With a list of
-  trusted senders, it reads the client header only from those. This configuration was
-  not exposed: Traefik already deletes `X-Forwarded-For` from every other sender.
-  - **A rejected AppSec key no longer blocks.** `crowdsecAppsecFailureBlock: false` now
-    covers the `401` too: requests pass uninspected, and the plugin logs
-    `statusCode:401`. v1.7.1 answered them with `403`. Bans still apply.
-  - In a lab with CrowdSec v1.8.2, bans and AppSec blocked. A forged `X-Forwarded-For`
-    changed nothing in either proxy mode. `cloudflare` ran with a lab address as the
-    trusted sender, not with real Cloudflare traffic.
-- **docker-socket-proxy `3.4`, pinned by digest** (`core/traefik`, `core/dockhand`,
-  `apps/obot`, `monitoring/beszel`, `monitoring/beszel-agent`). Upstream deprecated the
-  version tags. HAProxy moves from 3.4.2 to 3.4.7. With the settings of Dockhand,
-  Obot and Beszel, every API path tested answers as on v0.5.0. With Traefik's, only
-  the paths its configuration allows answer, and every write is refused.
-- **Immich `v3.4.2`, Valkey `9.2.1`, PostgreSQL `18.7`** (`apps/immich`).
-  - v3.4.0 fixes GHSA-7j23-rprg-3g5q (high, an OAuth state cookie leading to account
-    takeover) and five further advisories. Its Content Security Policy drops
-    `unsafe-inline`.
-  - The `DB_TAG` digest had stayed on PostgreSQL 14.23, because a digest pin does not
-    follow a rebuilt tag, so v0.9.10's PostgreSQL batch missed it. It is now 14.25.
-  - Valkey skips 9.2.0, which refuses to start with a TLS certificate outside its
-    validity.
-  - PostgreSQL 14 reached its end of life with 14.25, so the database image moves to
-    `18-vectorchord1.1.1` (PostgreSQL 18.7, the same VectorChord 1.1.1). A fresh
-    installation starts on 18. An existing one keeps its 14 digest in `.env` until it
-    moves by the README's *Upgrading PostgreSQL*: dump, a new data directory, restore,
-    and the way back. Set to 18 before that, the database refuses the 14 data
-    directory and leaves it as it was.
-  - The move was run on data from v3.4.2: the restore exited 0, accounts, assets and
-    metadata were there, an original downloaded byte for byte and a new upload was
-    stored.
-- **Seafile and Seafile Pro `13.0.30`, SeaDoc `2.0.14`** (`apps/seafile`,
-  `apps/seafile-pro`).
-  - Seafile closes a shared Markdown image endpoint that could expose files outside
-    the share.
-  - It closes WOPI writes without an edit check.
-  - It closes an OnlyOffice save callback without JWT validation. That is the path
-    `onlyoffice-callback.yml` opens publicly.
-  - It also fixes several medium checks.
-  - SeaDoc fixes SQL injection, path tampering and SSRF in download links.
-  - Seafile 14 stays out while every 14.0 release is labelled beta. Its upgrade steps
-    are listed in `UPSTREAM.md`.
-- **ClamAV `1.5.5`** (`apps/seafile-pro`). Ten CVEs in the parsers, among them
-  out-of-bounds writes in the LZX and UPX/PE unpackers, which any uploaded file can
-  reach.
-- **Apache Tika `3.4.0.0`** (`apps/paperless-ngx`). Fixes CVE-2026-49875, CRITICAL, in
-  Apache CXF.
-  - A multipart upload over 50 MiB is now refused. Paperless sends every Office file
-    that way: a 49 MiB docx was consumed, a 55 MiB docx failed with "Could not parse …
-    with tika server". Mails are not affected; only their HTML body reaches Tika.
-  - `TIKA_MAX_ATTACHMENT_BYTES` raises the cap (default 52428800, `-1` removes it). At
-    200 MiB a 150 MiB docx passed inside Tika's 1G memory limit.
-  - The embedding depth Paperless gets text from rises from 9 to 20 levels.
-- **ntfy `v2.38.3`** (`monitoring/ntfy`). Two security releases. v2.38.2: go-smtp's
-  CRLF requirement, every `X-Forwarded-For` line read, wildcard reservations and the
-  tier reservation limit. v2.38.3: web push endpoints are checked by their parsed
-  host, so a topic reader can no longer make the server call a host of their choosing
-  (web push is off in the example). Cached messages survive the upgrade.
-- **Seafile Pro's `app-internal` is internal** (`apps/seafile-pro`). It was a plain
-  bridge, which gave the database, Redis, SeaSearch and the metadata server a way to
-  the internet.
-  - ClamAV and Seafile AI now reach the internet through their own `app-egress`
-    network.
-  - Checked: ClamAV loads its signatures through `app-egress` and finds the EICAR
-    string sent over `app-internal`.
-  - A container on `app-internal` alone resolves no outside name.
+- **MariaDB `12.3.4`, `11.8.10`, `11.4.14` and `10.11.20`** (17 stacks): 13 CVEs, three
+  of them HIGH. All four lines started on the previous release's data. Vaultwarden,
+  Photoprism, Seafile (Community Edition) and Kimai were run on it.
+- **CrowdSec bouncer plugin `v1.8.2`** (`core/traefik`): reads the client header only
+  from trusted senders. This configuration was not exposed. **A rejected AppSec key
+  (`401`) no longer blocks:** requests pass uninspected and the plugin logs
+  `statusCode:401`. v1.7.1 answered `403`. Bans already loaded still apply.
+- **docker-socket-proxy `3.4`, pinned by digest** (Traefik, Dockhand, Obot, Beszel,
+  Beszel agent): HAProxy 3.4.7. Upstream deprecated the version tags. With the
+  settings of Dockhand, Obot and Beszel, the API paths tested answer as before. With
+  Traefik's, only its allowed paths answer.
+- **Immich `v3.4.2`, Valkey `9.2.1`** (`apps/immich`): fixes GHSA-7j23-rprg-3g5q (high,
+  account takeover through OAuth) and five further advisories.
+- **Immich's database on PostgreSQL `18.7`**: 14 reached its end of life. A new
+  installation starts on 18. An existing one moves by dump and restore (step 9). The
+  previous 14 digest was still on 14.23; the one in step 9 is 14.25.
+- **Seafile and Seafile Pro `13.0.30`, SeaDoc `2.0.14`**: fixes files exposed outside a
+  share, WOPI writes without an edit check and an OnlyOffice callback without JWT
+  validation, which `onlyoffice-callback.yml` opens publicly. SeaDoc fixes SQL
+  injection, path tampering and SSRF.
+- **Seafile Pro's `app-internal` is internal**: the database, Redis, SeaSearch and the
+  metadata server no longer reach the internet. ClamAV and Seafile AI use
+  `app-egress`.
+- **ClamAV `1.5.5`** (`apps/seafile-pro`): ten parser CVEs, among them out-of-bounds
+  writes that an uploaded file can reach.
+- **Apache Tika `3.4.0.0`** (`apps/paperless-ngx`): fixes CVE-2026-49875 (CRITICAL). It
+  refuses uploads over 50 MiB; `TIKA_MAX_ATTACHMENT_BYTES` changes the limit.
+- **ntfy `v2.38.3`**: two security releases. A topic reader can no longer make the
+  server call a host of their choice through web push, which is off in the example.
 
 ### Added
 
-- **`docs/in-use.md`: the stacks in use, checked before every release.** For each
-  stack it lists:
-  - its role, criticality and number of hosts
-  - for each release: a new version, a security fix, a breaking change, a lab
-    upgrade test
-  - the version and date of the last check
-
-  It also gives minimum and target versions for Docker Engine, containerd, the Compose
-  plugin and Tailscale. The Release Chain (`docs/maintenance.md`,
-  `.ai/domains/release.md`) does not tag while a row is older than the release.
-- **`scripts/overview.sh --host` reports the Docker and VPN packages.** It shows:
-  - installed versions below their minimum
-  - `live-restore` off
-  - a `docker.service` bound to `tailscaled`
-  - the updates `apt` has pending for `docker-ce`, `containerd.io`, the Compose and
-    Buildx plugins and Tailscale
-
-  All of these are hints; the exit status does not change.
-- **`docs/host-baseline.md`: Docker updates, `live-restore` and an update runbook.**
-  - Docker's packages update together in a maintenance window, not through
-    `unattended-upgrades`: at least monthly, and within a week of a security release.
-    An Engine update restarts the daemon. `live-restore` covers patch releases only.
-    A partial automatic update leaves the Engine on a containerd it was not released
-    with.
-  - The VPN client may update automatically, as long as `docker.service` does not
-    require it.
-  - `live-restore` joins SHOULD 4, with its limits: patch releases only, no reboot,
-    no changed daemon options, no Swarm services, and a 64 KB log buffer while the
-    daemon is down.
-  - The runbook covers the checks before the update, the update itself and the
-    checks after it. It also shows how to find the event when every container
-    stopped at once. `deployment-lifecycle.md` §1 and the operator site's server
-    setup point to it.
-- **Optional IPv6 per edge network** (`core/traefik`). `EDGE_NETWORKS_IPV6` is a
-  subset of `EDGE_NETWORKS` and gives those networks IPv6, for a stack that has to
-  reach IPv6 destinations through its edge network.
-  - Changing the list recreates the network, so the stack on it has to be stopped
-    first. With the stack still attached, Compose disconnects Traefik, fails, and
-    leaves Traefik stopped. This was reproduced in a lab.
-  - `docs/edge-networks.md` gives the order to follow.
-  - `validate.sh` reports a difference between an existing network and the list as
-    pending.
-- **ntfy from the same host** (`monitoring/gatus/ntfy.yml`, `core/dockhand/ntfy.yml`).
-  ntfy's publishing router is `access-vpn`. A container that calls its public name
-  from the same host is refused with `403`.
-  - The opt-in files join the publisher to ntfy's edge network, so it publishes to
-    `ntfy-app:80` by name with a token.
-  - Gatus's alert and Dockhand's channel test arrived in a lab. Without the file the
-    name does not resolve. Without the token ntfy answers `403`.
-  - `monitoring/ntfy/README.md` describes the pattern for any publisher.
+- **`docs/in-use.md`**: the stacks in use, with role, criticality, number of hosts and
+  the last check, and the minimum and target versions for Docker and Tailscale.
+- **`scripts/overview.sh --host`** reports outdated Docker and VPN packages, pending
+  updates, `live-restore` off and a `docker.service` bound to `tailscaled`. These are
+  hints; the exit status does not change.
+- **`docs/host-baseline.md`**: Docker's packages update together in a maintenance
+  window, not through `unattended-upgrades`. It adds `live-restore` with its limits
+  and an update runbook.
+- **Optional IPv6 per edge network** (`EDGE_NETWORKS_IPV6`, `core/traefik`). Stop the
+  stack on the network before changing the list: otherwise Compose fails and leaves
+  Traefik stopped. The order is in `core/traefik/docs/edge-networks.md`.
+- **ntfy from the same host** (`monitoring/gatus/ntfy.yml`, `core/dockhand/ntfy.yml`):
+  opt-in files for publishing over ntfy's edge network with a token. Its public name
+  answers `403` from the same host.
 
 ### Changed
 
-- **Releases come from a monthly maintenance round** (`docs/maintenance.md`,
-  `docs/in-use.md`, `ROADMAP.md`, `SECURITY.md`).
-  - Pins move once a month, at a cut-off on the first Monday, in one pull request
-    without an image scan of its own: the scan runs weekly, and its data is taken
-    over once per round. Findings for a new pin appear after its release. An
-    upstream release published later waits for the next round.
-  - A CRITICAL or HIGH flaw reachable in the shipped configuration of a stack in
-    `docs/in-use.md` is fixed out of turn.
-  - A round that changed something an operator would take ends in a patch tag; a
-    month without such a change has none. A minor version marks a milestone of
-    `ROADMAP.md`.
-  - Every tag gets a Release page with its CHANGELOG section.
-- **Traefik `v3.8.0`** (`core/traefik`). 3.8 has been the current line since
-  2026-11-23. It brings no security fix beyond 3.7.20's.
-  - In a lab, 3.7.20 and 3.8.0 answered identically: public and VPN routes, `404`
-    for an unknown host, the redirect, the security headers and compression.
-  - The CrowdSec plugin loads under 3.8.0.
-  - The 3.8 migration notes name nothing this configuration uses.
-- **Paperless-ngx `3.5.1`** (`apps/paperless-ngx`).
-  - 3.5 admits only `PAPERLESS_URL`'s host and `localhost`. The healthcheck now sends
-    `Host: localhost`.
-  - Migrations 0028–0030 rebuild the tag tree. Documents, text and tags were there
-    afterwards, and a new upload was consumed.
-  - Gotenberg stays at 8.40.0, the last release of 8: Paperless does not support 9.
-- **Tymeslot `1.52.0`** (`apps/tymeslot`). From 1.41.0 to 1.51.0, 43 migrations ran on
-  data and the user was kept. 1.50 and 1.51 fix bookings and payments and change no
-  setting this stack uses. 1.52 keeps Erlang distribution inside the container and adds
-  no migration; a new installation runs with the production compose file's read-only
-  file system and dropped capabilities.
-- **Invoice Ninja `5.14.1`** (`business/invoiceninja`). Three migrations ran; the client,
-  invoices and PDF were kept. It joins `docs/in-use.md`.
-- **Redis `8.12.0`** (17 stacks), a new minor with no breaking change listed. It read an
-  8.10.3 data directory unchanged. Invoice Ninja, Seafile (Community Edition) and
-  Paperless-ngx ran on it with existing data.
-- **Gotenberg's open advisories are listed** (`apps/paperless-ngx/UPSTREAM.md`). Three
-  cover 8.40.0 and have no fix in 8. The HIGH one is in the Markdown routes, which
-  Paperless does not call.
-- **Hawser `0.2.54`** (`core/hawser`). Proxy environment variables and the managed
-  `.env` removal.
-- **Dockhand `v1.0.60`** (`core/dockhand`). No schema migration. A stack recreate no
-  longer restarts every container afterwards. The user and authentication were kept,
-  and the API still answers `401` without a login.
-- **Dockhand sets `ORIGIN: https://${APP_TRAEFIK_HOST}`** (`core/dockhand`). The
-  README gains:
-  - *Authentication*: a user first, then the switch.
-  - The check from outside: the session reports `authEnabled:true` and the API answers
-    `401`. Both were measured on v1.0.59.
-  - When the access policy stops being the only gate: as soon as Dockhand shares a
-    network with another container.
-  - *Notifications*.
+- **Pins move in a monthly maintenance round** (`docs/maintenance.md`), with a cut-off
+  on the first Monday. A reachable CRITICAL or HIGH flaw in a stack in use that
+  upstream has fixed moves out of turn. A round or an out-of-turn fix that changes something for operators ends in a
+  patch tag. Every tag gets a Release page.
+- **The weekly run is the only regular image scan** (DEC-081). Findings for a new pin
+  appear after its release; until then it reads as not checked or not scanned yet.
+- **Traefik `v3.8.0`**, the current line. No security fix beyond 3.7.20's, and no
+  migration note applies to this configuration.
+- **Paperless-ngx `3.5.1`** accepts only `PAPERLESS_URL`'s host and `localhost`, so the
+  healthcheck sends `Host: localhost`. Three migrations rebuild the tag tree.
+- **Gotenberg stays at 8.40.0**, because Paperless does not support 9. Three advisories
+  have no fix in 8; Paperless does not call the routes of the HIGH one
+  (`apps/paperless-ngx/UPSTREAM.md`).
+- **Tymeslot `1.52.0`**: 43 migrations run between 1.41.0 and 1.51.0, none in 1.52.
+  Erlang distribution stays inside the container.
+- **Invoice Ninja `5.14.1`**: three migrations. It joins `docs/in-use.md`.
+- **Redis `8.12.0`** (17 stacks): no breaking change listed. It read an 8.10.3 data
+  directory. Invoice Ninja, Seafile (Community Edition) and Paperless-ngx were run on
+  it.
+- **Dockhand `v1.0.60`**: no schema migration. A stack recreate no longer restarts
+  every container. `ORIGIN` is set to the public address. The README explains how to
+  turn on and check authentication, when the access policy stops being the only gate,
+  and notifications.
+- **Hawser `0.2.54`**: proxy environment variables and the managed `.env` removal.
 
 ### Fixed
 
-- **Gatus secrets never reached the container** (`monitoring/gatus`). The README said
-  a `${NAME}` in `config.yaml` reads its value from `.env`. Gatus expands it from its
-  own environment, and the compose file passes no secret into it, so the reference
-  expanded to nothing. `config/config.yaml` is now the secret file: owner-only,
-  gitignored and mounted read-only. `config.example.yaml` has an ntfy example.
+- **Gatus secrets never reached the container** (`monitoring/gatus`). They now belong
+  in `config/config.yaml`, which is owner-only, gitignored and mounted read-only.
+  `config.example.yaml` has an ntfy example.
+- **A moved companion image kept the old image's findings.** A README now names a moved
+  database or cache as not scanned yet, and the stack shows no total until it is
+  scanned.
 - **Dockhand's README named PostgreSQL 16.15**; the pin is 16.16.
-- **A moved companion image kept the old image's findings**
-  (`scripts/ci/lifecycle-report.py`). Only the primary pin was compared. The README
-  now names a moved database or cache as not scanned yet, and the stack shows no
-  total until it is scanned.
-- **The Cloudflare host checks read as all open** (`core/traefik/README.md`,
-  `.ai/decisions.md` DEC-060). The `cloudflare` mode with the rendered `proxied`
-  ruleset passed on a host on 2026-11-04. Each of the ten checks now says
-  measured, in part, or open. Still open: a Worker or second zone, WARP, the
-  migration guard on a pre-switch host, a closed route over the proxy.
+- **The Cloudflare host checks read as all open** (`core/traefik/README.md`, DEC-060).
+  Each of the ten now says measured, in part, or open. Still open: a Worker or second
+  zone, WARP, the migration guard on a pre-switch host, a closed route over the proxy.
 
 ## [0.9.10] — 2026-11-26 — Security releases of November 2026
 
@@ -1685,7 +1601,8 @@ Initial public release.
 - No CI workflows yet (compose validate, markdown lint, secret scan) — planned for 0.2.0
 - No automatic backup orchestration — planned in Evaluating section of ROADMAP
 
-[Unreleased]: https://github.com/rubennati/secure-docker-blueprint/compare/v0.9.10...HEAD
+[Unreleased]: https://github.com/rubennati/secure-docker-blueprint/compare/v0.9.11...HEAD
+[0.9.11]: https://github.com/rubennati/secure-docker-blueprint/compare/v0.9.10...v0.9.11
 [0.9.10]: https://github.com/rubennati/secure-docker-blueprint/compare/v0.9.9...v0.9.10
 [0.9.9]: https://github.com/rubennati/secure-docker-blueprint/compare/v0.9.8...v0.9.9
 [0.9.8]: https://github.com/rubennati/secure-docker-blueprint/compare/v0.9.7...v0.9.8
