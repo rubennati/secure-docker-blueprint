@@ -131,7 +131,7 @@ Portainer's database migrations are generally one-way. To roll back: restore `./
 docker compose exec app sh
 
 # Inspect socket proxy permissions currently in effect
-docker compose exec socket-proxy env | grep -E "^(CONTAINERS|SERVICES|NETWORKS|VOLUMES|IMAGES|SYSTEM|EXEC|POST|DELETE|ALLOW_)"
+docker compose exec socket-proxy env | grep -E "^(CONTAINERS|SERVICES|NETWORKS|VOLUMES|IMAGES|SYSTEM|EXEC|POST|ALLOW_)"
 
 # Backup the Portainer data directory
 tar czf portainer-backup-$(date +%Y%m%d).tgz ./volumes/data/
