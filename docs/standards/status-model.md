@@ -49,9 +49,10 @@ Everything else is in the stack folder, which is the detail page:
   where an image's versions are released elsewhere than its source.
 - **Newest means the same kind of tag as the pin.** A tag that cannot be compared
   is shown as not determinable, never as current.
-- **Upstream data is written into the repository** once per maintenance round, from
-  the latest weekly image scan, with the date it was checked. A pin or image moved
-  since reads as not checked or not scanned yet. Between rounds, the weekly issue labelled `stack-status` is the early warning
+- **Upstream data carries the date it was checked**; a pin or image moved since reads
+  as not checked or not scanned yet. It is committed once per maintenance round
+  ([Version Chain](../maintenance.md#version-chain), step 7). Between rounds, the
+  weekly issue labelled `stack-status` is the early warning
   ([DEC-079](../../.ai/decisions.md#dec-079)).
 - **A finding is information.** It fails no job
   ([DEC-079](../../.ai/decisions.md#dec-079)); it is fixed by moving the pin or
@@ -76,7 +77,7 @@ disagree, the owner wins, and the derived file was generated from stale input.
 | Last test date and version, and what the run established | `<stack>/UPSTREAM.md`, `Last verified` |
 | What stands in the way of a host run, where something particular does | `<stack>/UPSTREAM.md` |
 | Restore evidence | `backup/borgmatic/RESTORE.md`, rehearsal log |
-| Reasons for findings left in place | `<stack>/README.md`, `## Open findings`; the exceptions in `.trivy-baseline.json` |
+| Reasons for findings left in place | `<stack>/README.md`, `## Open findings`; [`shared-findings.md`](../shared-findings.md) for a finding several stacks share; the exceptions in `.trivy-baseline.json` |
 | Security baseline alignment | `<stack>/docker-compose.yml`, checked by `check-baseline.py` and `check-structure.py` |
 | Backup and restore documentation | `<stack>/README.md` |
 

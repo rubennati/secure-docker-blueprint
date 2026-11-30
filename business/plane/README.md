@@ -165,9 +165,7 @@ The Plane images carry CRITICAL findings that have published fixes: `plane-live`
 
 **Risk:** `proxy-addr` affects only trusted-proxy entries written in IPv4-mapped IPv6 form; whether Plane's token handling is affected by the PyJWT flaw has not been checked. Keep the stack behind the proxy and watch for the next release.
 
-The PostgreSQL image, `postgres`, carries one CRITICAL finding, CVE-2025-68121, in the Go runtime of `gosu`, the helper that drops root privileges at start. Every current image of this line ships the same gosu build, and its maintainer has not rebuilt it with a fixed Go.
-
-**Risk:** the flaw is in TLS session resumption, and gosu opens no network connection, so it is not reached. The finding clears when upstream ships a rebuilt gosu.
+The PostgreSQL image, `postgres`, carries CVE-2025-68121 (CRITICAL) in `gosu`. **Risk:** gosu opens no network connection, so the affected code is not reached ([reason and details](../../docs/shared-findings.md#gosu)).
 
 The RabbitMQ image carries one CRITICAL OpenSSL finding, CVE-2026-31789. The application has not documented support for RabbitMQ 4, the only line that is still rebuilt, so the broker stays on the last 3.x release.
 

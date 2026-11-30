@@ -1,7 +1,8 @@
 # Proposal — automated dependency updates
 
-**Status: `renovate.json` is committed at the repository root; the Renovate
-GitHub App is not yet installed.** Until it is, nothing here runs — see
+**Status: decided by [DEC-057](../.ai/decisions.md#dec-057) (2026-10-15), not
+implemented.** `renovate.json` is committed at the repository root; the Renovate
+GitHub App is not yet installed. Until it is, nothing here runs — see
 [Activation](#activation) for the one action left. The configuration below
 now describes what is actually committed, with two corrections found while
 implementing it (`baseBranches` → `baseBranchPatterns`, a rename Renovate's

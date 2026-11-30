@@ -4,10 +4,10 @@ State of `dev` at `24dd7a2`, 2026-09-20. The filesystem and the checkers are the
 evidence; every count, roadmap entry and status claim here was compared with them.
 
 This file is the findings register for the stabilization programme. A finding
-carries its resolution and the pull request that closed it, and the descriptive
-sections are rewritten as findings close, so nothing here describes a fixed
-problem as a current one. A resolved finding keeps the figures it was found with —
-those are the record of what was wrong. Open findings carry current figures.
+carries its resolution and the pull request that closed it, and keeps the figures it
+was found with — those are the record of what was wrong. Sections A, B and D to G
+describe September 2026; [`LIFECYCLE.md`](../LIFECYCLE.md) has the current figures per
+stack, [`.ai/state.md`](../.ai/state.md) the present state.
 
 Actionable work lives in GitHub Issues, strategy in `ROADMAP.md`, present state in
 `.ai/state.md`. This file holds what none of those owns: the evidence behind a

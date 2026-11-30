@@ -1,11 +1,11 @@
 # Host session — plan and backlog
 
-The working plan for taking stacks from "configured" to "verified in production
-use", and the backlog this session produced. One place to tick things off.
-
-Findings that need a decision before they can be worked on live in
-[`host-session-findings.md`](host-session-findings.md); this file is what happens
-next.
+**Status: a record, last updated 2026-09-07.** An open box shows the state of that day,
+not today's work. Open work is in [`../.ai/tasks.md`](../.ai/tasks.md) and
+[`../ROADMAP.md`](../ROADMAP.md), test dates in [`../LIFECYCLE.md`](../LIFECYCLE.md),
+current rules in [`standards/`](standards/).
+Findings that needed a decision are in
+[`host-session-findings.md`](host-session-findings.md).
 
 **Status keys:** `[ ]` open · `[x]` done · `[~]` in progress · `[?]` needs a
 decision from the maintainer.

@@ -13,23 +13,13 @@ name: Trivy
 #      pinned tag, the newest upstream tag in the same shape, both release dates,
 #      whether upstream is archived or quiet, and the findings of this scan
 #      (scripts/ci/upstream-status.py), written on main to the pinned issue
-#      labelled `stack-status`. The same data, as upstream-status.json, is the
-#      artifact the maintainer commits once per maintenance round, from the
-#      latest weekly run (DEC-080).
+#      labelled `stack-status`, and as upstream-status.json to the artifact.
 #
-# Triggers: PR to main, push to main, weekly Monday 04:00 UTC, manual
-# dispatch (DEC-081). The IaC config scan runs on every trigger: it takes
-# seconds, is a required check on main and uploads main's SARIF. The image
-# scan and the stack status run on the weekly schedule and on manual dispatch
-# only. Their answer changes with the calendar, not with a merge: a CVE is
-# published against an image whose pin has not moved. The weekly run finds
-# those on main, and its artifact is the upstream data a maintenance round
-# commits (docs/maintenance.md, Version Chain step 7). A pin move and a
-# release start no scan: it takes about 30 minutes and changes no outcome,
-# since a finding does not block (DEC-079). On a pull request and a push the
-# image job shows as skipped.
+# The IaC config scan runs on every trigger below and uploads main's SARIF. The
+# image scan and the stack status run on the schedule and by hand only; the
+# reason is DEC-081, the procedure docs/maintenance.md, Version Chain step 7.
 #
-# Limitations (documented in docs/security-verification.md):
+# Limitations (see docs/standards/ci.md):
 #   - Image scanning covers every compose file check-structure.py --list reports.
 #   - Images are pulled at scan time; new CVEs only detected on next scheduled run.
 #   - Tags are pinned to versions but not to digest.
@@ -251,8 +241,7 @@ jobs:
   # table overwrites the body of the one open issue labelled `stack-status`,
   # created and pinned on the first run; a manual run from another branch
   # writes the table to its summary only. Nothing is committed by the job: both
-  # branches reject a direct push. The maintainer commits upstream-status.json
-  # from the latest weekly run's artifact, once per maintenance round.
+  # branches reject a direct push.
   stack-status:
     name: Stack status
     needs: image-scan

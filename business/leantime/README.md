@@ -165,6 +165,4 @@ The pinned image, `leantime/leantime:3.16.0`, ships with 1 CRITICAL vulnerabilit
 
 **Risk:** the jmespath issue needs its opt-in compiler, which is off by default. Watch for the next release.
 
-The MySQL image, `mysql`, carries one CRITICAL finding, CVE-2025-68121, in the Go runtime of `gosu`, the helper that drops root privileges at start. Every current image of this line ships the same gosu build, and its maintainer has not rebuilt it with a fixed Go.
-
-**Risk:** the flaw is in TLS session resumption, and gosu opens no network connection, so it is not reached. The finding clears when upstream ships a rebuilt gosu. MySQL images also bundle certifi 2026.2.25 in MySQL Shell (GHSA-6q48-6c7w-9gw2), which the database server does not use.
+The MySQL image, `mysql`, carries CVE-2025-68121 (CRITICAL) in `gosu`. **Risk:** gosu opens no network connection, so the affected code is not reached ([reason and details](../../docs/shared-findings.md#gosu)). MySQL images also bundle certifi 2026.2.25 in MySQL Shell (GHSA-6q48-6c7w-9gw2), which the database server does not use.

@@ -133,9 +133,8 @@
   carries no state since DEC-080. Read it for any current figure — it is
   generated from the owners in `docs/standards/status-model.md`, and no count is
   repeated in this file. After a pin move, regenerate it with
-  `python3 scripts/ci/lifecycle-report.py --write`. New scan data comes once per
-  round, from the latest weekly run (`docs/maintenance.md`, Version Chain step 7);
-  do not start an image scan for a pin move or a release.
+  `python3 scripts/ci/lifecycle-report.py --write`. Start no image scan for a pin
+  move or a release (`docs/maintenance.md`, Version Chain step 7).
 - Monitoring verified on a host on 2026-09-08 (v0.8.0): ntfy, Healthchecks,
   Uptime Kuma, Beszel and changedetection.io, each with an alert that reached a
   phone outside the tailnet. ntfy is public and read-only on its topics, the

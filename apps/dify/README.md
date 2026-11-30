@@ -180,6 +180,4 @@ The sandbox image, `langgenius/dify-sandbox:0.2.15`, carries 5 CRITICAL findings
 
 **Risk:** sandboxed code runs in Python and Node, not Perl, and reaches the network only through the stack's proxy. Watch for the next release.
 
-The PostgreSQL (pgvector) image, `pgvector/pgvector`, carries one CRITICAL finding, CVE-2025-68121, in the Go runtime of `gosu`, the helper that drops root privileges at start. Every current image of this line ships the same gosu build, and its maintainer has not rebuilt it with a fixed Go.
-
-**Risk:** the flaw is in TLS session resumption, and gosu opens no network connection, so it is not reached. The finding clears when upstream ships a rebuilt gosu.
+The PostgreSQL (pgvector) image, `pgvector/pgvector`, carries CVE-2025-68121 (CRITICAL) in `gosu`. **Risk:** gosu opens no network connection, so the affected code is not reached ([reason and details](../../docs/shared-findings.md#gosu)).

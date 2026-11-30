@@ -4,11 +4,11 @@
 logged in [`backup/borgmatic/RESTORE.md`](../backup/borgmatic/RESTORE.md#rehearsal-log),
 what the run corrected is in [`host-session-findings.md`](host-session-findings.md).
 Left open on purpose: append-only enforcement, which is a property of the remote
-connection and cannot be established against a local repository, and the timer,
-which stays off until Healthchecks or Uptime Kuma exists to notice a failed run.
-**Blocks 3 to 5 remain open** and still need the host.
+connection and cannot be established against a local repository, and the timer.
+**Blocks 3 to 5 are covered by later runs**; what each established, and what is still
+open, is in [`../.ai/tasks.md`](../.ai/tasks.md#blocked-on-a-host).
 
-Everything left for v0.7.0 needs a reachable host. This is that work in one ordered run, so it happens once instead of four times. The checklists stay as written: they are the procedure for repeating this, not only the record of one run.
+The checklists stay as written: they are the procedure for repeating this, not only the record of one run.
 
 **Ordered so a failure blocks as little as possible.** Each block is independent — if one fails, note it and move on; only Block 2 depends on Block 1.
 

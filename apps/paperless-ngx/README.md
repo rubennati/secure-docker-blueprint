@@ -291,9 +291,7 @@ Gotenberg 8.40.0, the last release of 8, carries 2 in Chromium (CVE-2026-118333,
 
 **Risk:** Gotenberg renders the mail and office documents Paperless consumes, on the internal network; a crafted document is the path. Consume only from trusted sources.
 
-The PostgreSQL image, `postgres`, carries one CRITICAL finding, CVE-2025-68121, in the Go runtime of `gosu`, the helper that drops root privileges at start. Every current image of this line ships the same gosu build, and its maintainer has not rebuilt it with a fixed Go.
-
-**Risk:** the flaw is in TLS session resumption, and gosu opens no network connection, so it is not reached. The finding clears when upstream ships a rebuilt gosu.
+The PostgreSQL image, `postgres`, carries CVE-2025-68121 (CRITICAL) in `gosu`. **Risk:** gosu opens no network connection, so the affected code is not reached ([reason and details](../../docs/shared-findings.md#gosu)).
 
 ## Details
 

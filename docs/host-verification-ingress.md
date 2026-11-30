@@ -4,9 +4,11 @@ The test plan for what steps 1–7 of the ingress programme changed and no test 
 CI can establish: the endpoint Docker gives an IPv6 port, what the internet
 reaches, how each access policy and auth gate behaves against real clients over
 both address families, the host ruleset loaded on a host, and the migrations of
-an existing installation. Every result below is **not run** until a row says
-otherwise, with the date and the evidence beside it. The plan is written before
-the host exists; it changes no host.
+an existing installation.
+
+**Status: run from 2026-11-01 to 2026-11-04, released in v0.9.7.** The results table
+below has the date and the evidence per row. A later row for the same test supersedes
+an earlier one; a test without a row was not run.
 
 What it covers, by decision: DEC-063 (dual-stack default), DEC-075 (published
 ports, edge networks, bindings), DEC-076 (`access-trusted`), DEC-077 (auth
