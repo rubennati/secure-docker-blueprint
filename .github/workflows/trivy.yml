@@ -14,8 +14,8 @@ name: Trivy
 #      whether upstream is archived or quiet, and the findings of this scan
 #      (scripts/ci/upstream-status.py), written on main to the pinned issue
 #      labelled `stack-status`. The same data, as upstream-status.json, is the
-#      artifact the maintainer commits at a pin move and before a release
-#      (DEC-080).
+#      artifact the maintainer commits once per maintenance round, from the
+#      latest weekly run (DEC-080).
 #
 # Triggers: PR to main, push to main, weekly Monday 04:00 UTC, manual
 # dispatch (DEC-081). The IaC config scan runs on every trigger: it takes
@@ -23,11 +23,9 @@ name: Trivy
 # scan and the stack status run on the weekly schedule and on manual dispatch
 # only. Their answer changes with the calendar, not with a merge: a CVE is
 # published against an image whose pin has not moved. The weekly run finds
-# those on main; a pin move or a release is scanned by hand on its branch
-# (docs/maintenance.md, Version Chain step 7 and Release Chain step 4), and
-# that run's artifact is the upstream data the change commits. A scan on the
-# pull request into main and again on the push after its merge would repeat
-# that run on the same tree, about 25 minutes each, and change no outcome,
+# those on main, and its artifact is the upstream data a maintenance round
+# commits (docs/maintenance.md, Version Chain step 7). A pin move and a
+# release start no scan: it takes about 30 minutes and changes no outcome,
 # since a finding does not block (DEC-079). On a pull request and a push the
 # image job shows as skipped.
 #
@@ -99,7 +97,7 @@ jobs:
           exit-code: '0'
 
       - name: Upload results to GitHub Security tab
-        uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+        uses: github/codeql-action/upload-sarif@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
         if: always()
         with:
           sarif_file: trivy-config.sarif
@@ -254,7 +252,7 @@ jobs:
   # created and pinned on the first run; a manual run from another branch
   # writes the table to its summary only. Nothing is committed by the job: both
   # branches reject a direct push. The maintainer commits upstream-status.json
-  # from the artifact with the pull request that moves a pin or cuts a release.
+  # from the latest weekly run's artifact, once per maintenance round.
   stack-status:
     name: Stack status
     needs: image-scan

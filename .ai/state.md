@@ -2,14 +2,14 @@
 
 > If this file conflicts with git (branch, commits, tags), trust git.
 
-**Last updated:** 2026-11-26
+**Last updated:** 2026-11-30
 
-- **Phase:** pre-1.0. Latest tag `v0.9.10` (2026-11-26), which is where `main`
-  stands; what `dev` carries beyond it is `git rev-list --count v0.9.10..dev`, and
+- **Phase:** pre-1.0. Latest tag `v0.9.11` (2026-11-30), which is where `main`
+  stands; what `dev` carries beyond it is `git rev-list --count v0.9.11..dev`, and
   it is not repeated here. Work happens on a
   short-lived branch and reaches `dev` through a pull request; `dev` reaches
   `main` the same way. Both branches reject a direct push.
-- **Last completed:** the security releases of November 2026, released as v0.9.10 — see
+- **Last completed:** security fixes for the stacks in use, released as v0.9.11 — see
   `CHANGELOG.md`. Actionable items are GitHub Issues; [`tasks.md`](tasks.md) holds
   only what no issue owns.
 - **Earlier:** the stabilization programme (PRs #115, #119, #124, #125, #126, then
@@ -60,10 +60,9 @@
   [`decisions.md`](decisions.md)). The targeted test decided on 2026-10-25 ran
   on 2026-10-30: the migration from v0.9.4 on a disposable installation, by
   [`../core/traefik/docs/middleware-model-migration.md`](../core/traefik/docs/middleware-model-migration.md)
-  §4, with no abort condition met. The proofs its §5 lists stay open for a
-  later host session, and so does a host with a global IPv6 address
-  (`core/traefik/README.md`, *Not verified on a host*, item 8); the release
-  says so.
+  §4, with no abort condition met. The proofs its §5 lists stayed open at that
+  release; the `cloudflare` run of 2026-11-04 settled part of them, the rest is
+  in `core/traefik/README.md`, *Host verification*.
 - **Decided (2026-10-31): the ingress target architecture**, after an audit of the
   whole ingress path and a lab run with three stacks
   ([`../docs/audits/ingress-architecture-2026-10-31.md`](../docs/audits/ingress-architecture-2026-10-31.md)):
@@ -89,8 +88,7 @@
   dual-stack lab host (2026-11-01 to 2026-11-04) with the hardening round after
   its security audit; fourteen stacks `ops-proven`. Not verified on a host: the
   LAN columns of block A, IPv6-only (block O), CrowdSec's host-firewall blocking.
-  Open: FA-03 (the PostgreSQL client for backups), trusted proxies narrowed to
-  the Traefik hop (`ROADMAP.md`).
+  Open: trusted proxies narrowed to the Traefik hop (`ROADMAP.md`).
 - **Released: v0.9.8** — hosts carry only their stacks: a partial checkout
   with `stacks` and `scripts/stacks.sh`, the VPN described as a recommendation,
   the README headline and reader corrections. No stack or pin changed; no host run.
@@ -106,6 +104,12 @@
   and PostgreSQL, Valkey, MongoDB, Silo and Elasticsearch at their security
   releases, each upgraded on data locally; no host run. Not moved: MariaDB (tags
   not on Docker Hub) and LibrePhotos' PostgreSQL (no `pgautoupgrade` 18.7).
+- **Released: v0.9.11 (2026-11-30) — security fixes for the stacks in use.** Seafile,
+  ClamAV, Tika, Immich, ntfy and MariaDB at releases that fix security issues;
+  Traefik v3.8.0 with bouncer plugin v1.8.2; docker-socket-proxy 3.4; Redis 8.12.0;
+  Immich's database image on PostgreSQL 18. `docs/in-use.md` names the stacks in use;
+  no host run. Pins now move in a monthly maintenance round (DEC-083); the first
+  cut-off is 2026-12-07. The weekly run is the only regular image scan (DEC-081).
 - **Current milestone:** v0.10.0 — Measured resource limits. Whether
   it stays a release is open (D4 in the audit): the measurement needs the same
   host session as the verification backlog.
@@ -128,9 +132,10 @@
   release, findings, last test date: [`../LIFECYCLE.md`](../LIFECYCLE.md). A stack
   carries no state since DEC-080. Read it for any current figure — it is
   generated from the owners in `docs/standards/status-model.md`, and no count is
-  repeated in this file. After a pin move, copy `upstream-status.json` from the
-  image scan's `stack-status` artifact and regenerate with
-  `python3 scripts/ci/lifecycle-report.py --write`.
+  repeated in this file. After a pin move, regenerate it with
+  `python3 scripts/ci/lifecycle-report.py --write`. New scan data comes once per
+  round, from the latest weekly run (`docs/maintenance.md`, Version Chain step 7);
+  do not start an image scan for a pin move or a release.
 - Monitoring verified on a host on 2026-09-08 (v0.8.0): ntfy, Healthchecks,
   Uptime Kuma, Beszel and changedetection.io, each with an alert that reached a
   phone outside the tailnet. ntfy is public and read-only on its topics, the

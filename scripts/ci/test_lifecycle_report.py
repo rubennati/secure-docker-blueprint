@@ -12,6 +12,8 @@ pin. These tests hold the pieces that decide what the row says:
   date, never hidden and never a reason to drop the date.
 - `pin_tag()` — the tag upstream-status.json is keyed by; a row written for
   another pin is not shown as the current one.
+- `findings_now()` — a companion image that moved is not shown with the old
+  image's findings, and the total is unknown rather than partial.
 - `named_gap()`, `findings_block()`, `readme_with_block()` and the cells.
 
 Run:
@@ -262,6 +264,42 @@ class FindingsBlock(unittest.TestCase):
         block = lr.findings_block("apps/vaultwarden", UP, False, "1.38.0")
         self.assertIn("Not scanned at the pin `1.38.0` yet.", block)
         self.assertNotIn("mariadb", block)
+
+    def test_unchanged_images_keep_the_stored_findings(self):
+        current = {"mariadb:12.3.3", "vaultwarden/server:1.37.5"}
+        self.assertIs(lr.findings_now(UP["findings"], current), UP["findings"])
+
+    def test_a_moved_companion_is_named_and_the_total_unknown(self):
+        """Only the database moved: the primary pin still matches."""
+        f = lr.findings_now(UP["findings"], {"mariadb:12.3.4", "vaultwarden/server:1.37.5"})
+        self.assertIsNone(f["critical"])
+        self.assertIsNone(f["high"])
+        block = lr.findings_block("apps/vaultwarden", {**UP, "findings": f}, True, "1.37.5")
+        self.assertIn("| `vaultwarden/server:1.37.5` | 0 · 3 | — | — |", block)
+        self.assertIn("Not scanned yet: `mariadb:12.3.4`.", block)
+        self.assertNotIn("12.3.3", block)
+
+    def test_a_moved_companion_with_no_findings_left_is_not_reported_clean(self):
+        stored = {"critical": 0, "high": 7, "unscanned": [],
+                  "images": {"proxy:1": {"system": [0, 7]}, "app:1": {}}}
+        f = lr.findings_now(stored, {"proxy:2", "app:1"})
+        self.assertFalse(lr.has_counts(f))
+        block = lr.findings_block("core/app", {**UP, "findings": f}, True, "1")
+        self.assertIn("None in the images scanned.\n\nNot scanned yet: `proxy:2`.", block)
+        self.assertNotIn("None at this pin", block)
+
+    def test_an_image_that_was_never_scannable_stays_unscanned(self):
+        stored = {"critical": 0, "high": 0, "unscanned": ["app:1"], "images": {"db:1": {}}}
+        self.assertIs(lr.findings_now(stored, {"app:1", "db:1"}), stored)
+
+    def test_the_stack_images_are_resolved_from_compose_and_env(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            stack = Path(tmp)
+            (stack / ".env.example").write_text("APP_TAG=2.0\n")
+            (stack / "docker-compose.yml").write_text(
+                "services:\n  app:\n    image: vendor/app:${APP_TAG}\n"
+                "  db:\n    image: postgres:18\n")
+            self.assertEqual(lr.stack_images(stack), {"vendor/app:2.0", "postgres:18"})
 
     def test_the_block_is_replaced_and_the_text_around_it_kept(self):
         readme = "# W\n\n## Open findings\n\nWhy it stays.\n"

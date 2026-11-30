@@ -19,9 +19,9 @@
 
 | Component | Tag | Notes |
 |---|---|---|
-| Invoice Ninja | `5.13.56` | Latest release 2026-11-20 |
+| Invoice Ninja | `5.14.1` | Latest release 2026-11-27 |
 | MySQL | `8.4` | LTS — upstream target DB |
-| Redis | `8.10-alpine` | |
+| Redis | `8.12.0-alpine` | |
 | Nginx | `1.31.10-alpine-slim` | |
 
 ## What We Use From Upstream
@@ -174,6 +174,14 @@ docker compose up -d
   https://github.com/invoiceninja/invoiceninja/releases/tag/v5.13.54,
   https://github.com/invoiceninja/invoiceninja/releases/tag/v5.13.55,
   https://github.com/invoiceninja/invoiceninja/releases/tag/v5.13.56
+- Moved to `5.14.1` on 2026-11-30 (5.14.0 released 2026-11-24, 5.14.1 on 2026-11-27).
+  New features and fixes for payments and rounding; on a self-hosted installation, exact
+  private webhook URLs can be allowed. No published advisory found, and PHP stays at
+  8.5.13. Three migrations run: an installation with data went from 320 to 323. The
+  client, three invoices and an invoice PDF were there afterwards, with Redis 8.12.0,
+  and a wrong API token got 403 (local stack). Sources:
+  https://github.com/invoiceninja/invoiceninja/releases/tag/v5.14.0,
+  https://github.com/invoiceninja/invoiceninja/releases/tag/v5.14.1
 - nginx `1.31.10` (2026-11-23) fixes CVE-2026-132779, excessive CPU use with
   `ssl_early_data`. This nginx terminates no TLS, so it does not reach this stack; the pin
   moves to the newest release. Source: https://nginx.org/en/security_advisories.html
@@ -211,6 +219,12 @@ docker compose up -d
   https://github.com/redis/redis/releases/tag/8.10.0,
   https://github.com/redis/redis/releases/tag/8.10.3,
   https://github.com/invoiceninja/dockerfiles/blob/debian/debian/docker-compose.yml
+- Moved `redis` to `8.12.0-alpine` on 2026-11-30 (released 2026-11-22), a new minor of
+  the same major. The release notes list new commands, more compact encodings and bug
+  fixes, and no breaking change. Redis does not load data files written by a newer
+  version, so a rollback needs the backup of the Redis data. 8.12.0 read an 8.10.3 data
+  directory unchanged: several key types, a TTL, RDB and AOF. Source:
+  https://github.com/redis/redis/releases/tag/8.12.0
 
 ## Upgrade Checklist
 

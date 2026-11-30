@@ -27,7 +27,7 @@ a refresh.
 
 - `ghcr.io/obot-platform/obot:v0.28.2`, one container.
 - `postgres:18.7-alpine`, which **replaces the PostgreSQL the image bundles**.
-- `tecnativa/docker-socket-proxy:v0.5.0` between obot and the Docker daemon.
+- `tecnativa/docker-socket-proxy:3.4`, pinned by digest, between obot and the Docker daemon.
 
 ## What we changed and why
 

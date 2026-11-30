@@ -16,7 +16,7 @@
 - **Domain:** Infrastructure
 - **Role:** Reverse proxy: TLS, access policies and security headers in front of every other service
 - **Last verified:** 2026-11-01 (v3.7.17, socket-proxy v0.5.0) — dual-stack `direct` profile: ACME DNS-01 wildcard, the published ports per family with the IPv6 DNAT on `proxy-public`, the access policies from outside over IPv4 and IPv6, edge networks moved and back, the v0.9.5 `.env` migrated and rolled back in both shapes, the CrowdSec bouncer and AppSec at the entrypoint (docs/labs/ingress/2026-11-01-results.md). The pin names this release since 2026-11-02
-- **Support window:** upstream policy since 3.6 is six months of support from a minor's GA date, with the last minor of a major supported for two years after the next major — https://doc.traefik.io/traefik/deprecation/releases/. 3.7 went GA 2026-05-05 and is the current line. **3.6 left security support on 2026-08-16** and 2.11 on 2026-09-07; neither is a pin target. Check this date before the next bump, not the version number alone.
+- **Support window:** upstream policy since 3.6 is six months of support from a minor's GA date, with the last minor of a major supported for two years after the next major — https://doc.traefik.io/traefik/deprecation/releases/. 3.7 went GA 2026-05-05; 3.8 went GA 2026-11-23 and is the current line. **3.6 left security support on 2026-08-16** and 2.11 on 2026-09-07; neither is a pin target. Check this date before the next bump, not the version number alone.
 
 ## What we use
 
@@ -51,6 +51,25 @@
 
 ## Version / tag notes
 
+- **Moved to `v3.8.0` on 2026-11-26** (released 2026-11-23, the first release of
+  the 3.8 line; https://github.com/traefik/traefik/releases/tag/v3.8.0,
+  https://doc.traefik.io/traefik/v3.8/migrate/v3/). It carries the same three
+  advisories as v3.7.20 below, so the move adds no security fix — it moves the
+  installation onto the line upstream now supports. The migration notes of 3.8.0
+  are Kubernetes and Gateway API apart from four points: BasicAuth's 1024-byte
+  password limit and the dot-segment resolution with path parameters (both already
+  in 3.7.18, see the checklist table), `**.example.com` in `Host`/`HostSNI` (ACME
+  issues no certificate for it; no rule here uses it) and `peerCertURI` deprecated
+  for `peerCertSANs` (not set here). Nothing listed for the Docker provider,
+  headers, `ipAllowList`, `rateLimit`, `compress` or the static configuration; no
+  data migration. New and opt-in: ACME `reusePrivateKey`, per-router
+  `respondingTimeouts`, buffering switches, a tap middleware. Measured with the
+  rendered configuration of this tree, before and after: the same log lines at
+  start (the alias-headers and encoded-characters warnings), the same answers —
+  200 through `access-public`, 403 on the dashboard under `access-vpn`, 404 for an
+  unknown host, 301 on port 80 — the same security headers, Brotli still
+  negotiated, `/foo/..;x/` still resolved; plugin v1.7.1 loads and reads its key
+  from the secret.
 - **Moved to `v3.7.20` on 2026-11-26** (released 2026-11-23). Three advisories:
   - GHSA-3rh5-223h-cpwr (high): the Brotli writer of the Compress middleware held megabytes
     of state per response in flight, unbounded, and any client selects Brotli with
@@ -156,9 +175,14 @@
   hostname could be tested without either using a domain outside `*.example.com` or
   disabling wildcard coverage, neither of which this verification did. The change was
   reverted afterward: `whoami` back to `cloudflare-dns`, template unaffected.
-- `tecnativa/docker-socket-proxy:v0.5.0` is pinned, moved from `v0.4.2` on 2026-09-13. Minor releases change the set of default-enabled endpoints — re-confirm `CONTAINERS`/`NETWORKS`/`ALLOW_*` flags after each bump. v0.5.0 updates the HAProxy base and adds `ALLOW_PAUSE` / `ALLOW_UNPAUSE`, both in upstream's revoked-by-default group, so the permitted surface is unchanged.
-- CrowdSec bouncer plugin version comes from `CROWDSEC_BOUNCER_PLUGIN_VERSION` in `.env`; `.env.example` ships `v1.7.1`, and `render.sh` falls back to that when the variable is absent. Releases: https://github.com/maxlerebourg/crowdsec-bouncer-traefik-plugin/releases
+- `tecnativa/docker-socket-proxy:3.4` is pinned by digest (`sha256:027f9fa5ee70be5836eeaa10ce889d7a83f34a8db16a7f412818b92997e0beab`), moved from `v0.5.0` on 2026-11-30. Upstream deprecated its version tags on 2026-11-16 and keeps `lts`, `latest` and `3.4`, which is the HAProxy line (https://github.com/Tecnativa/docker-socket-proxy/discussions/197). Those tags are rebuilt, so the digest fixes the build, and a refresh means a new digest. HAProxy goes from 3.4.2 to 3.4.7. The template inside the image is unchanged, and this stack mounts its own. With the compose file's settings the proxy was healthy and answered 200 only for `_ping`, `version`, `info`, `containers`, `networks` and `events`; every other path tested and every write got 403. With the settings of Dockhand, Obot and Beszel, both versions gave the same answers.
+- The previous move, `v0.4.2` to `v0.5.0`, was on 2026-09-13. Minor releases change the set of default-enabled endpoints — re-confirm `CONTAINERS`/`NETWORKS`/`ALLOW_*` flags after each bump. v0.5.0 updates the HAProxy base and adds `ALLOW_PAUSE` / `ALLOW_UNPAUSE`, both in upstream's revoked-by-default group, so the permitted surface is unchanged.
+- CrowdSec bouncer plugin version comes from `CROWDSEC_BOUNCER_PLUGIN_VERSION` in `.env`; `.env.example` ships `v1.8.2`, and `render.sh` falls back to that when the variable is absent. Releases: https://github.com/maxlerebourg/crowdsec-bouncer-traefik-plugin/releases
   - The options this blueprint uses — `crowdsecMode`, `crowdsecLapiScheme`, `crowdsecLapiHost`, `crowdsecLapiKey`, `updateIntervalSeconds`, `crowdsecAppsecEnabled`, `crowdsecAppsecHost`, `crowdsecAppsecFailureBlock`, `crowdsecAppsecUnreachableBlock` — are unchanged from `v1.4.5` through `v1.7.1`. The only deprecations in that range are `BanHTMLFilePath` → `BanFilePath` and `CaptchaHTMLFilePath` → `CaptchaFilePath` (v1.7.0), neither of which this blueprint sets.
+  - Moved to `v1.8.2` on 2026-11-30. Two changes matter here:
+    - With `forwardedHeadersTrustedIPs` set, the plugin reads the client header only from a listed sender (security fix, https://github.com/maxlerebourg/crowdsec-bouncer-traefik-plugin/pull/415). This blueprint was not exposed: it uses `X-Forwarded-For`, which Traefik deletes from any other sender.
+    - `crowdsecAppsecFailureBlock` now decides for every unexpected AppSec status, a `401` for a rejected key included (pull request 435). It is `false` here. With a rejected key, v1.8.2 let every request pass, a `/.env` probe included, and logged `statusCode:401`; v1.7.1 answered 403 to both. Bans already loaded stayed in force. An AppSec ban now uses the status AppSec returns (pull request 436).
+  - Checked in a lab with Traefik v3.8.0 and CrowdSec v1.8.2: the plugin loads, a banned address gets 403 and AppSec blocks `/.env`. In `none`, a forged `X-Forwarded-For` neither lifted a ban nor banned another client, and a forged `CF-Connecting-IP` lifted no ban. In `cloudflare`, with a lab address added to the trusted ranges, the client that sender appended decided, and a forged header from any other sender changed nothing. Real Cloudflare traffic was not part of it.
   - Verified against the upstream release notes only for `v1.7.1`. `v1.4.5` is the release that has run: a host carried it through Traefik 3.6.10 and then 3.7.13 (2026-09-13), and it loaded under both. Pin a newer tag only after verifying it compiles against the running Traefik version — the preflight in the upgrade checklist answers that without touching the live container. Traefik fetches and interprets the plugin at startup, so a bump takes effect on restart, not on reload.
 
 ## Upgrade checklist
@@ -167,10 +191,12 @@
 
 A minor bump inside v3 still changes request handling. Read the per-version migration
 notes, not only the release notes — https://doc.traefik.io/traefik/migrate/v3/ carries a
-section per patch release. Between 3.6 and 3.7.20 these apply to this blueprint:
+section per patch release. Between 3.6 and 3.8.0 these apply to this blueprint:
 
 | Version | Change | What it touches here |
 |---|---|---|
+| 3.8.0 | `**.example.com` matches nested subdomains in `Host`/`HostSNI`; ACME refuses such names | no rule here uses `**` |
+| 3.8.0 | `peerCertURI` on a ServersTransport deprecated for `peerCertSANs` | not set in `servers-transports.yml` |
 | 3.7.18 | a `..`, `.` or empty segment with path parameters is resolved like a plain dot-segment (`/foo/..;x/bar` → `/bar`) | routing now sees the path the backend resolves; legitimate paths with `;` or `..` inside a name are unchanged (measured 2026-11-23) |
 | 3.7.18 | BasicAuth refuses passwords longer than 1024 bytes with 401, not configurable | stacks with their own `basicAuth` middleware |
 | 3.7.13 | `Upgrade: h2c` and `HTTP2-Settings` are no longer forwarded; use the `h2c://` scheme | any backend negotiating cleartext HTTP/2 |

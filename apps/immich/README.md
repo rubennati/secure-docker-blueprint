@@ -8,10 +8,10 @@ Project, source, licence and origin: [`UPSTREAM.md`](UPSTREAM.md).
 
 | Service | Image | Purpose |
 |---------|-------|---------|
-| `immich-app` | `ghcr.io/immich-app/immich-server:v3.3.6` | Web UI + REST API + upload handler |
-| `machine-learning` | `ghcr.io/immich-app/immich-machine-learning:v3.3.6` | CLIP embeddings, face detection, object recognition |
-| `db` | `ghcr.io/immich-app/postgres:14-vectorchord1.1.1` (digest-pinned) | Postgres with vector extensions for similarity search |
-| `redis` | `valkey/valkey:9.1.3` | Background job queue (Bull/BullMQ) |
+| `immich-app` | `ghcr.io/immich-app/immich-server:v3.4.2` | Web UI + REST API + upload handler |
+| `machine-learning` | `ghcr.io/immich-app/immich-machine-learning:v3.4.2` | CLIP embeddings, face detection, object recognition |
+| `db` | `ghcr.io/immich-app/postgres:18-vectorchord1.1.1` (digest-pinned) | Postgres with vector extensions for similarity search |
+| `redis` | `valkey/valkey:9.2.1` | Background job queue (Bull/BullMQ) |
 
 ## Try it locally
 
@@ -75,7 +75,7 @@ curl -fsSI https://<APP_TRAEFIK_HOST>/api/server/ping   # 200 OK, {"res":"pong"}
 
 ## Security Model
 
-- **First-user-wins admin** — until an admin exists, `POST /api/auth/admin-sign-up` makes the first caller the admin, with no setup secret; afterwards it answers `Admin setup is not available` (v3.3.6). With a public route that is whoever arrives first, which is why the route ships at `access-vpn`: create the admin over the VPN, then open it.
+- **First-user-wins admin** — until an admin exists, `POST /api/auth/admin-sign-up` makes the first caller the admin, with no setup secret; afterwards it answers `Admin setup is not available` (v3.3.6, v3.4.2). With a public route that is whoever arrives first, which is why the route ships at `access-vpn`: create the admin over the VPN, then open it.
 - **`DB_PASSWORD` restricted to `[A-Za-z0-9]`** — Immich does not support special characters in the DB password. Keep generation aligned (see Setup step 2).
 - **`DB_PWD_INLINE` duplicates the DB password** — see Known Issues.
 - **Postgres on `app-internal` (`internal: true`)** — only the Immich services can reach it.
@@ -146,7 +146,7 @@ with every row count and the originals intact. The upstream page's `pg_dumpall
 --clean` dump stops it at once — `DROP DATABASE cannot run inside a transaction
 block`. The `postgresql_databases` entry under Backup runs the server's own client
 through `docker exec`; the host's client 17 stopped on `transaction_timeout` against
-this PostgreSQL 14, the container's did not (2026-11-08: 73 tables,
+PostgreSQL 14, the container's did not (2026-11-08: 73 tables,
 233,636 rows identical).
 
 Two preconditions upstream states, both of which invalidate a restore if missed:
@@ -155,6 +155,50 @@ Two preconditions upstream states, both of which invalidate a restore if missed:
 - **Restore only into a fresh install** — a database the Immich server has never started against. If the server has run, recreate the volume first. Where the database cannot be started on its own, set `DB_SKIP_MIGRATIONS=true` before bringing the stack up, so the server does not migrate a database that is about to be replaced.
 
 **Restore order:** database first, then the library, then the app.
+
+## Upgrading PostgreSQL
+
+The stack ships PostgreSQL 18. An installation started on PostgreSQL 14 stays there
+until it moves: its `.env` keeps the 14 digest. Set to 18 before the move, the
+database does not start (`holds no PostgreSQL 18 cluster, but it is not empty: 14`)
+and leaves the 14 data as it was. PostgreSQL 14 left support with 14.25 on 2026-11-12,
+so move. Immich runs on 14 to 19 (its own compose still ships 14), and
+`18-vectorchord1.1.1` carries the same extension version and the same data path
+(`PGDATA=/var/lib/postgresql/data`), so the volume line stays. The move is a dump and
+a restore into an empty directory, with the procedure of *Restore* above.
+
+1. Back up as under *Backup*, the library included.
+2. Stop the server and take the dump:
+
+   ```bash
+   docker compose stop immich-app machine-learning
+   docker compose exec -T db sh -c 'pg_dump --username="$POSTGRES_USER" "$POSTGRES_DB"' | gzip > dump-pg14.sql.gz
+   docker compose stop db
+   ```
+
+3. Keep the old data directory as the way back, and start the new major on an
+   empty one:
+
+   ```bash
+   sudo mv volumes/postgres volumes/postgres-14
+   # .env: DB_TAG=18-vectorchord1.1.1@sha256:f7388adc1e3414800a71506528917f4f5615249f5fe7a872b1e1431e01b72ad7
+   docker compose up -d db
+   ```
+
+4. Restore with the pipeline under *Restore* (the `sed`, `--single-transaction`,
+   `ON_ERROR_STOP=on`), from `dump-pg14.sql.gz`.
+5. `docker compose up -d`, then sign in and open an original.
+
+**Way back:** stop the stack, move `volumes/postgres-14` back to `volumes/postgres`, set
+the 14 digest again and start. Delete `volumes/postgres-14` only once the new major
+has run through a backup and a restore of its own.
+
+Checked on data from v3.4.2: the restore exits 0 under `ON_ERROR_STOP`, the server
+starts on 18.7, accounts, assets and their metadata are there, an original
+downloads byte for byte and a new upload is stored. VectorChord stays at 1.1.1, so
+no `REINDEX` is due. A fresh installation on 18 starts, migrates and stores an
+upload the same way. The machine-learning container was not part of the run; its
+embeddings live in the same database and move with it.
 
 ## Known Issues
 
@@ -217,24 +261,24 @@ curl -L https://github.com/simulot/immich-go/releases/latest/download/immich-go_
 
 <!-- findings:start — generated by scripts/ci/lifecycle-report.py from upstream-status.json; edit the text around it -->
 
-**Findings in the upstream images** at the pin `v3.3.6` — the newest upstream release. Scanned 2026-11-26; counted are findings with a published fix, as CRITICAL · HIGH. They come with the images as upstream publishes them.
+**Findings in the upstream images** at the pin `v3.4.2` — the newest upstream release. Scanned 2026-11-30; counted are findings with a published fix, as CRITICAL · HIGH. They come with the images as upstream publishes them.
 
 | Image | Base system | Libraries | Programs |
 |---|---|---|---|
-| `ghcr.io/immich-app/immich-machine-learning:v3.3.6` | 0 · 3 | 7 · 36 | — |
-| `ghcr.io/immich-app/immich-server:v3.3.6` | 3 · 65 | 4 · 30 | — |
-| `ghcr.io/immich-app/postgres:14-vectorchord1.1.1@sha256:b38cad4a8bdb…` | 3 · 10 | — | 1 · 25 |
-| `valkey/valkey:9.1.4` | 0 · 2 | — | — |
+| `ghcr.io/immich-app/immich-machine-learning:v3.4.2` | 0 · 3 | 2 · 12 | — |
+| `ghcr.io/immich-app/immich-server:v3.4.2` | 2 · 65 | 0 · 15 | 0 · 11 |
+| `ghcr.io/immich-app/postgres:18-vectorchord1.1.1@sha256:f7388adc1e34…` | 0 · 3 | — | 1 · 25 |
+| `valkey/valkey:9.2.1` | 0 · 1 | — | — |
 
 <!-- findings:end -->
 
-The Immich server image, `immich-server:v3.3.6`, carries 5 CRITICAL findings that have published fixes: brotli from its Debian base and the Node packages handlebars, `proxy-addr` and `tar`. The machine-learning image, `immich-machine-learning:v3.3.6`, carries 7, five of them in Pillow 12.3.0, plus anyio and certifi. v3.3.6 is the newest stable release.
+The server image, `immich-server:v3.4.2`, carries 2 CRITICAL findings with published fixes: OpenEXR 3.1 from its Debian base (CVE-2026-42216, CVE-2026-42217, malformed EXR files). The machine-learning image, `immich-machine-learning:v3.4.2`, carries 2: anyio (CVE-2026-63374, TLS name checks) and certifi (GHSA-6q48-6c7w-9gw2, root certificates with compromised intermediates). v3.4.2 is the newest release; the Pillow, handlebars, `proxy-addr` and `tar` findings of v3.3.6 are gone.
 
-**Risk:** the machine-learning service decodes uploaded photos with Pillow, so allow uploads only from trusted users. The server's findings need admin-set templates, unusual proxy settings or crafted archives. Watch for v3.4.0.
+**Risk:** OpenEXR is reached when an uploaded EXR image is decoded, so allow uploads only from trusted users. The machine-learning service downloads its models over TLS; anyio and certifi matter on that path, not for uploads.
 
-The Immich database image, `ghcr.io/immich-app/postgres:14-vectorchord1.1.1`, carries 4 CRITICAL findings: Perl 5.36 from its Debian 12 base (CVE-2026-13221, CVE-2026-42496, CVE-2026-8376) and the `gosu` Go runtime (CVE-2025-68121). Every current Immich PostgreSQL build, on any supported major, ships the same packages.
+The database image, `ghcr.io/immich-app/postgres:18-vectorchord1.1.1` (PostgreSQL 18.7), carries 1 CRITICAL finding: the `gosu` Go runtime (CVE-2025-68121), as every PostgreSQL image of this kind does. An installation still on the 14 image runs a PostgreSQL without support since 14.25; README → *Upgrading PostgreSQL*.
 
-**Risk:** PostgreSQL does not run Perl on user data, and gosu makes no network connection. Keep the database on the internal network and watch for a rebuilt image.
+**Risk:** gosu only drops privileges at start and makes no network connection. Keep the database on the internal network.
 
 ## Details
 

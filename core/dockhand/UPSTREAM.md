@@ -30,6 +30,8 @@
 | `POSTGRES_INITDB_ARGS: --data-checksums` | Extra integrity checks on the PostgreSQL data files |
 | `read_only: true` + `tmpfs` on socket proxy | Defense in depth — the proxy container has no writable root filesystem |
 | `access-vpn`, `limit-standard` | Admin tool, VPN-only |
+| `ORIGIN: https://${APP_TRAEFIK_HOST}` (since 2026-11-26) | Behind Traefik the container sees plain HTTP. Dockhand's manual: passkey sign-in needs `ORIGIN` (since 1.0.52) and is hidden without it, and the cross-site check trusts it. Checked 2026-11-26 on v1.0.59: with and without it, a form `POST` carrying the public origin passes the cross-site check and one from another origin is refused with `403`; the passkey sign-in itself was not exercised. With `ORIGIN` set, a form from `http://localhost:3000` is refused too, so the local compose file leaves it out |
+| Opt-in `ntfy.yml` joins Dockhand to ntfy's edge network | ntfy's publishing router is `access-vpn`, and a container on the same host calling the public name is refused with `403`. Checked 2026-11-26 on v1.0.59 with ntfy v2.38.2: the channel test with `ntfy://ntfy-app:80/<topic>?auth=<token>` arrived; without `auth` ntfy answered `403` |
 
 ## Version / tag notes
 
@@ -69,6 +71,19 @@
   https://github.com/Finsys/dockhand/releases/tag/v1.0.58,
   https://github.com/Finsys/dockhand/releases/tag/v1.0.59,
   https://github.com/Finsys/dockhand/security/advisories
+- Moved to `v1.0.60` on 2026-11-28 (released the same day). No breaking change, new
+  required variable or schema migration. New: re-pulling an image from the edit
+  dialog, Bitwarden `bws://` references, `EXTRA_STACK_ROOTS` for stack directories
+  outside `DATA_DIR` (optional, unset here), a scheduled build-cache prune. Fixed: a
+  stack recreate no longer restarts every container afterwards, concurrent Trivy
+  scans no longer fail on the database lock, and an offline Hawser host no longer
+  floods the log. Three HIGH advisories published on 2026-11-25 —
+  GHSA-v84w-wfwr-xv8p, GHSA-cqff-2v78-x7qx, GHSA-jx5f-24p2-3m39, each needing an
+  account with `settings:edit` — affect v1.0.58 and older; v1.0.59 already carried
+  the fix. From v1.0.59 with a user and authentication on: after the move the session
+  answered `authEnabled:true`, the API `401` without a login and `200` with it, a
+  login from another origin `403`, and the same after `down`/`up`.
+  https://github.com/Finsys/dockhand/releases/tag/v1.0.60
 
 ## Upgrade checklist
 
@@ -83,7 +98,10 @@
 ## Related images to keep in sync
 
 - `postgres:16.16-alpine` — upgrade within minor versions is safe; major upgrades (15 → 16) require a manual `pg_upgrade` procedure, not covered here
-- `tecnativa/docker-socket-proxy` — safe to update within the same major version
+- `tecnativa/docker-socket-proxy` — `3.4`, pinned by digest since 2026-11-30, because
+  upstream deprecated its version tags (details in `core/traefik/UPSTREAM.md`). With this
+  stack's settings the endpoints answer as on v0.5.0, and Dockhand v1.0.60 starts healthy
+  on it
 
 ## Useful commands
 

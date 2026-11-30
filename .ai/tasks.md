@@ -14,7 +14,7 @@ The facts per stack are `upstream-status.json`, the findings block in each stack
 README and the site catalogue (DEC-079, DEC-080); every stack ships closed, checked
 by `check-structure.py` `public-default` (DEC-043 addendum). Issue #249 (the
 2026-10-19 baseline pairs) is answered by the same: findings are shown per stack
-and rewritten at every pin move.
+and updated once per maintenance round.
 
 ### 2. A host run for every stack (audit S1, DEC-080) — closed 2026-11-09
 

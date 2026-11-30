@@ -52,8 +52,8 @@ Where a tag's version is read from:
   through the OCI distribution API, from the image config's `created`.
 
 The data file (--json) is what the repository commits as upstream-status.json:
-the maintainer writes it at a pin move and before a release, and
-lifecycle-report.py renders it. With --stack, an existing file is updated for
+the maintainer takes it over once per maintenance round from the latest weekly
+run, and lifecycle-report.py renders it. With --stack, an existing file is updated for
 the named stacks only.
 
 Usage:

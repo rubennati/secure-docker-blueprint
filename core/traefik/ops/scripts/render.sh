@@ -43,7 +43,7 @@ case "${CROWDSEC_BOUNCER_ENABLED}" in
     exit 1
     ;;
 esac
-export CROWDSEC_BOUNCER_PLUGIN_VERSION="${CROWDSEC_BOUNCER_PLUGIN_VERSION:-v1.7.1}"
+export CROWDSEC_BOUNCER_PLUGIN_VERSION="${CROWDSEC_BOUNCER_PLUGIN_VERSION:-v1.8.2}"
 
 # AppSec inspection is a second switch inside the same plugin: true places
 # threat-crowdsec-appsec at the entrypoint instead of threat-crowdsec. It needs
@@ -199,9 +199,10 @@ rendered_trusts_ranges() {  # <traefik.yml>
 #               sender outside the ranges, so the bouncer compares a direct
 #               client by its connection and, on a request from Cloudflare,
 #               the last X-Forwarded-For entry outside the ranges — the client
-#               Cloudflare appended. CF-Connecting-IP is never used here: the
-#               plugin reads its header from any sender, and Traefik does not
-#               delete that one. config/host/cloudflare-ranges.nft carries the
+#               Cloudflare appended. From v1.8.2 the plugin also reads the
+#               header only when the connection comes from these ranges.
+#               CF-Connecting-IP is never used here: Traefik does not delete
+#               it, and an older plugin reads its header from any sender. config/host/cloudflare-ranges.nft carries the
 #               ranges for the host firewall.
 #
 # Absent or empty means none. Before this switch existed every rendered
@@ -300,6 +301,18 @@ for edge in ${EDGE_NETWORKS}; do
   seen_edges="${seen_edges}${edge} "
 done
 n_edges=$(printf '%s\n' ${EDGE_NETWORKS} | grep -c . || true)
+# EDGE_NETWORKS_IPV6, optional: the edge networks that also carry IPv6 — for a
+# stack whose only way out is its edge network and which has to reach IPv6
+# destinations. Each name has to be in EDGE_NETWORKS; Docker allocates the IPv6
+# subnet (a ULA /64, or from an IPv6 default-address-pool).
+seen_v6=" "
+for edge in ${EDGE_NETWORKS_IPV6:-}; do
+  case "${seen_edges}" in *" ${edge} "*) ;; *)
+    echo "ERROR: EDGE_NETWORKS_IPV6: '${edge}' is not in EDGE_NETWORKS — list the network there first."; exit 1 ;;
+  esac
+  case "${seen_v6}" in *" ${edge} "*) echo "ERROR: EDGE_NETWORKS_IPV6: '${edge}' is listed twice."; exit 1 ;; esac
+  seen_v6="${seen_v6}${edge} "
+done
 
 # ---------------------------------------------------------------------------
 # Wildcard certificates. ACME_WILDCARD_DOMAIN, quoted and space-separated, names
@@ -447,9 +460,11 @@ render_edge_networks() {
   for edge in ${EDGE_NETWORKS}; do printf '%s\n' "      ${edge}: {}"; done
   printf '%s\n' "networks:"
   for edge in ${EDGE_NETWORKS}; do
-    # IPv4 only, like app-internal: Traefik dials a backend over IPv4 and no
-    # client address is carried on this network.
+    # IPv4 only by default, like app-internal: Traefik dials a backend over IPv4
+    # and no client address is carried on this network. A network named in
+    # EDGE_NETWORKS_IPV6 carries IPv6 as well, for the stack's own way out.
     printf '%s\n' "  ${edge}:" "    name: ${edge}" "    driver: bridge"
+    case " ${EDGE_NETWORKS_IPV6:-} " in *" ${edge} "*) printf '%s\n' "    enable_ipv6: true" ;; esac
   done
 }
 
@@ -730,7 +745,7 @@ for f in "${TPL_DIR}/dynamic/"*.yml.tmpl; do
 done
 
 render_edge_networks | place "${CFG_DIR}/edge-networks.yml"
-echo " -> edge-networks.yml (${n_edges} edge network(s))"
+echo " -> edge-networks.yml (${n_edges} edge network(s), $(printf '%s\n' ${EDGE_NETWORKS_IPV6:-} | grep -c . || true) with IPv6)"
 render_published_ports | place "${CFG_DIR}/published-ports.yml"
 echo " -> published-ports.yml (IPv4: ${BIND_V4_EFFECTIVE:-not published}, IPv6: ${BIND_V6_EFFECTIVE:-not published})"
 
